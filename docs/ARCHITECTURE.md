@@ -37,7 +37,9 @@ sequenceDiagram
 |---|---|---|
 | `profiles` | user id, role, first name | The user; for the other side, only through search and requests |
 | `contacts` | user id, phone | The user; the other side only when an accepted request connects them |
-| `sitter_profiles` | user id, area, neighborhood (optional), experience, description, hourly rate | Signed-in users, once complete |
+| `sitter_profiles` | user id, experience, description, hourly rate | Signed-in users, once complete |
+| `sitter_cities` | sitter id, city | Signed-in users, once the profile is complete |
+| `sitter_neighborhoods` | sitter id, city, neighborhood | The babysitter; parents never, search uses it only for ordering |
 | `availability` | id, sitter id, start, end | The babysitter; parents only through search |
 | `requests` | id, parent id, sitter id, area, start, end, note, status, created at, cancelled by, cancellation notice closed at | The two sides of the request |
 | `ai_usage` | user id, day, count | Server only |

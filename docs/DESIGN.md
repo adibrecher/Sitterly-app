@@ -32,7 +32,7 @@ flowchart TD
 | S2 | Sign up / sign in | Parent or babysitter choice | Create account | Error next to the field; email already used |
 | S3 | Search (parent) | Sentence box, with the regular form below | Search | AI working; AI unavailable; details missing |
 | S4 | Results (parent) | The search in words, then babysitter cards | Open profile | Loading; no results; connection error |
-| S5 | Babysitter profile (parent) | Name, area, experience, rate, requested hours | Send request | Hours just taken; request already sent |
+| S5 | Babysitter profile (parent) | Name, cities, experience, rate, requested hours | Send request | Hours just taken; request already sent |
 | S6 | My requests (parent) | Newest first, status in words | Call or cancel, once accepted | No requests; declined; expired; no longer available; cancelled |
 | S7 | My profile and free hours (babysitter) | First name from sign-up, profile details, then upcoming free hours | Save | Incomplete profile; overlapping hours; hours with a booking |
 | S8 | Requests received (babysitter) | Waiting requests first | Accept; cancel, once accepted | No requests; hours already booked; expired; cancelled |
