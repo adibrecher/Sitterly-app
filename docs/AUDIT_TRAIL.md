@@ -177,4 +177,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Actions, changed files, branch: `SPEC.md`, `DESIGN.md`, two new images and three updated ones in `docs/sketches/`, on `claude/project-thread-vuf879`. The babysitter's age was added to the S4 and S5 images, as decided above.
 - Decisions, alternatives and reasons: the agent added that the server also rejects other hours, so the rule cannot be bypassed.
 - Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all seven images. December 2026 in the calendar starts on a Tuesday, as it should.
+- Owner feedback: did not want the hours to open over the whole page, and asked for a list that opens downward and scrolls. Changed in AC3.10 and `S3-choose-time.png` (commit before this run: `3d50a31`). Rendered in Chromium, page width 390; the list opened scrolled to 20:00. Opening at the chosen hour is the agent's addition.
 - Owner review: pending for the images
