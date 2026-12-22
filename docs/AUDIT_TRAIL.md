@@ -69,4 +69,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Product summary, approved as drafted: the demo scenario, the out-of-scope list (its heading stays "Out of scope"), and what to drop first if time is short.
   - Sign-up (AC1.1 to AC1.3), approved as drafted, including the self-declared age and the fixed account type.
   - Hourly rate (AC2.1), changed by the owner: 1 to 300 shekels instead of 1 to 500, because 500 is not a realistic rate.
+  - Overlapping or touching free hours (AC2.3), kept as drafted. The owner considered a ten-minute gap or no limit, for jobs in neighbouring apartments. The rule limits only how free hours are entered: two back-to-back bookings inside one block are still possible.
 - Owner review: in progress
