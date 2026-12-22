@@ -131,6 +131,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Specification / acceptance criteria: `DESIGN.md` S3 and S4.
 - Commit before the run (SHA and message): `7d09f96` "Show the screen sketches in rainbow colors".
 - Actions, changed files, branch: added `docs/sketches/pastel-options.png` and linked it in `DESIGN.md`, on `claude/project-thread-vuf879`.
-- Decisions, alternatives and reasons: four options, each with a different leading color and the other colors as small accents. Only search and results are drawn; the other screens follow after the owner chooses. Text is dark brown in all options.
+- Decisions, alternatives and reasons: four options, each with a different leading color and the other colors as small accents. Only search and results are drawn; the other screens follow after the owner chooses. Text is dark brown, except white text on the main button of the brown option.
 - Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all eight screens. Lowest contrast among the text and background pairs that were computed: 5.79 to 1.
+- Owner feedback: asked for one more example, pink leading on a light brown background. Added as option 5 in `docs/sketches/pastel-option-5.png` (commit before this run: `5481268`). Rendered in Chromium, page width 390 on both screens; lowest contrast of text on the new background: 5.36 to 1.
 - Owner review: pending

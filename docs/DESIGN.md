@@ -60,6 +60,8 @@ Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with 
 
 ![Pastel options](sketches/pastel-options.png)
 
+![Option 5: pink on light brown](sketches/pastel-option-5.png)
+
 ### Sketches, version 2 (rainbow colors)
 **Status:** colors rejected by the owner. The layout is still waiting for review. All names, numbers and texts are invented.
 
