@@ -222,7 +222,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Specification / acceptance criteria: `ARCHITECTURE.md`, decision D7 in `PRD.md`.
 - Context and constraints given to the agent: one part at a time, in simple words, with free alternatives and a recommendation. The documents change only after the owner decides. No code.
 - Commit before the run (SHA and message): `4b949d1` "Log the merge of the translated examples".
-- Decisions, alternatives and reasons:
-  - Screens and server: Next.js, as before. The owner has written Python, so the agent first recommended Django. The owner then asked about a possible phone app in the future, and what is most convenient to build. The recommendation changed to Next.js: one project, ready-made sign-up with Supabase, and React screens that are closest to a store app. The owner said the language is not critical, and chose Next.js after this discussion. The price: the code is in a language new to the owner, so the agent explains each part as it is built.
-  - Database and sign-in: Supabase on the free plan, as before, compared with Neon and Firebase. Reasons: SQL, which the owner has studied, with sign-in and access rules in one place. Known limitation: the project pauses after a week without use and is resumed by hand, so it must be checked before the lecturer looks at it.
+- Decisions, alternatives and reasons: only changes to the stack are recorded, at the owner's request. The notes that the agent had added about parts that stayed the same were removed from `ARCHITECTURE.md`, `PRD.md` and this entry. No changes so far.
 - Owner review: in progress
