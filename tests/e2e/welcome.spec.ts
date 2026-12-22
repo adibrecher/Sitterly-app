@@ -7,7 +7,14 @@ test.beforeEach(async ({ page }) => {
 test("S1 shows the name and says in short what Sitterly does", async ({ page }) => {
   await expect(page).toHaveTitle("Sitterly");
   await expect(page.getByRole("heading", { level: 1, name: "Sitterly" })).toBeVisible();
-  await expect(page.getByText("מוצאים בייביסיטר בלי לשאול את כל השכונה. מחפשים, שולחים בקשה, ויוצאים.")).toBeVisible();
+  await expect(page.getByText("מוצאים בייביסיטר בלי לשאול את כל השכונה.", { exact: true })).toBeVisible();
+  await expect(page.getByText("מחפשים, שולחים בקשה, ויוצאים.", { exact: true })).toBeVisible();
+});
+
+test("S1 starts each sentence on a new line", async ({ page }) => {
+  const first = await page.getByText("מוצאים בייביסיטר בלי לשאול את כל השכונה.", { exact: true }).boundingBox();
+  const second = await page.getByText("מחפשים, שולחים בקשה, ויוצאים.", { exact: true }).boundingBox();
+  expect(second!.y).toBeGreaterThanOrEqual(first!.y + first!.height);
 });
 
 test("AC5.1 the page is in Hebrew and right to left", async ({ page }) => {
