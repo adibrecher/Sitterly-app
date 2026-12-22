@@ -113,6 +113,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Plan, and who approved it: the owner's answer started this change.
 - Decisions, alternatives and reasons:
   - Required: city, years of experience, age, hourly rate, short description, first name and last name. Age and last name are new; the draft did not have them.
+  - Last name: parents see it only after the babysitter accepts the request, together with her phone number, because a full name makes it easy to find a person online. The owner accepted this suggestion.
 - Owner review: in progress
 
 ## 2026-12-22: sketches in rainbow colors
