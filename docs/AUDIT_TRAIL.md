@@ -58,6 +58,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Commit before the run (SHA and message): `58f333f` "Close the log entry for decisions D1 to D8".
 - Plan, and who approved it: product summary, sign-up, profile, search, requests and cancellation, screens. The owner asked for the walk-through; the order is the agent's.
 - Decisions, alternatives and reasons:
+  - Re-checked the rest of the documents in a new conversation; no changes.
   - Hourly rate (AC2.1), changed by the owner: 1 to 300 shekels instead of 1 to 500, because 500 is not a realistic rate.
   - AI search time limit (AC3.7), changed by the owner: 10 seconds instead of 8.
   - Where the phone appears (AC4.12), decided by the owner: only inside an accepted booking, so cancelling one booking hides it there, and another accepted booking still shows it. The draft did not cover two bookings between the same people.
@@ -203,3 +204,6 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons: translating the inputs themselves was rejected, because it would not test what parents really write. `NEIGHBORHOODS.md` stays in Hebrew, because it is the list shown on screen; it already says so in English.
 - Verification (commands, real output, screenshots): a script confirmed that all 13 Hebrew sentences are identical to the ones before the change.
 - Owner review: accepted; the owner approved merging pull request 2 into `main` (`a31ccfd`)
+
+## 2026-12-22: technology re-check
+- Re-checked the screens and server, and the database and sign-in, in a new conversation; no changes.
