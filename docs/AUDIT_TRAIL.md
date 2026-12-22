@@ -154,4 +154,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons: the owner gave three shapes. The three colors (pink, light blue, green) are the agent's proposal, from the pastel colors the owner named. S7 was added because the choice is made there.
 - Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all five screens. An eight-letter name fits inside all three shapes.
 - Failures, limitations and open risks: names longer than eight letters were not tried. The sketches are pictures, so choosing a shape does not change them.
+- Owner feedback: on S7, asked for three small color dots instead of the color boxes. Changed in `S7-my-profile.png` (commit before this run: `2c704d7`); rendered in Chromium, page width 390. The dots have no visible names, so each one needs a name for screen readers when it is built (AC5.2).
 - Owner review: pending
