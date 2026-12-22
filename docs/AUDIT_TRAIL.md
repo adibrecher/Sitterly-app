@@ -49,4 +49,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - D2: free hours are entered as a specific date with start and end time, one at a time. Rejected: a fixed weekly timetable, which takes longer to build and test.
   - D3: an area is one city from the fixed list of ten in `ARCHITECTURE.md`. Rejected: free text, because spelling differences would hide matching babysitters.
   - D4: a babysitter appears in results only when free for the whole request. Rejected: partial matches, which would need explaining on the screen.
+  - D5: other requests for hours that were just booked stay visible but cannot be accepted, and the parent sees "no longer available". Rejected: declining them automatically, which would show a decline the babysitter never made.
 - Owner review: in progress
