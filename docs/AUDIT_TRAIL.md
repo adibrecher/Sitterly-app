@@ -206,3 +206,13 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Failures, limitations and open risks: the owner asked why `main` had been created without their approval. The agent had announced it as the step after document approval, but did not ask separately. From now on, every write to `main` needs the owner's explicit yes.
 - Owner review: accepted
 - Next step: the owner decides whether to start writing code.
+
+## 2026-12-22: English translations for the Hebrew examples
+- Intent and why: the owner noticed that all the examples in the AI evaluation table are in Hebrew, which the lecturer may not be able to follow.
+- Specification / acceptance criteria: the evaluation set in `SPEC.md`; the Hebrew inputs and expected answers must not change.
+- Commit before the run (SHA and message): `dd42061` "Log the merge into main and the sketch review".
+- Plan, and who approved it: keep the Hebrew sentences as the real input, and add a translation column and a line that explains why. The owner approved.
+- Actions, changed files, branch: `SPEC.md` (evaluation table, AC3.10) and `DESIGN.md` (cancellation notice), on `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: translating the inputs themselves was rejected, because it would not test what parents really write. `NEIGHBORHOODS.md` stays in Hebrew, because it is the list shown on screen; it already says so in English.
+- Verification (commands, real output, screenshots): a script confirmed that all 13 Hebrew sentences are identical to the ones before the change.
+- Owner review: pending
