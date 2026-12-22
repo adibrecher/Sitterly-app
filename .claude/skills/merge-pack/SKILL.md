@@ -14,8 +14,8 @@ Gather real evidence and write it as the pull request description. The owner rea
 4. **Secrets.** Read the whole diff and look for passwords, keys, tokens, `.env` files and real personal data. Then run this; every line it prints needs an explanation:
    `git diff origin/main...HEAD | grep -nEi '^\+.*(api[_-]?key|secret|password|token|service_role|BEGIN .*PRIVATE KEY)'`
 5. **Documents.** Check that `docs/AUDIT_TRAIL.md`, the test table in `docs/SPEC.md` and `README.md` match the change.
-6. **Fresh reviewer.** Save the diff to a temporary file outside the repository. Run the `reviewer` agent with that path and the list of criteria, and nothing about your own reasoning. If the change touches no criterion, say so and list what it claims to do. Fix every **must fix**, then repeat steps 2 to 6. After two failed attempts at the same fix, stop and ask the owner.
-7. **Pull request.** Fill in the format below and open the pull request, or update the existing one. Then send the owner a short summary in Hebrew with the link, and wait for an explicit yes.
+6. **Fresh reviewer.** Save the diff to a temporary file outside the repository. Run the `reviewer` agent with that path and the list of criteria, and nothing about your own reasoning. If the change touches no criterion, say so and list what it claims to do. Fix every **must fix** and commit the fixes, so the next diff includes them. Then repeat steps 2 to 6. After two failed attempts at the same fix, stop and ask the owner.
+7. **Pull request.** Push the branch. Fill in the format below and open the pull request, or update the existing one. Then send the owner a short summary in Hebrew with the link, and wait for an explicit yes.
 
 If a part is missing or failed, say so at the top of the description. Missing evidence means the change is not ready.
 

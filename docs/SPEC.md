@@ -88,17 +88,17 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC3.3 | browser | |
 | AC3.4 | unit, browser | |
 | AC3.5 | browser with a fake AI, AI evaluation | |
-| AC3.6 | unit, AI evaluation | |
+| AC3.6 | unit, browser with a fake AI, AI evaluation | |
 | AC3.7 | unit, browser with a fake AI | |
 | AC3.8 | unit, database | |
 | AC3.9 | unit, database | |
 | AC3.10 | unit, browser | |
 | AC4.1, AC4.2, AC4.3 | database, browser for the main path | |
-| AC4.4 | database, broken on purpose | |
+| AC4.4 | database, browser (nothing private in the server's answer), broken on purpose | |
 | AC4.5 | database | |
 | AC4.6 | database with two attempts at the same moment, broken on purpose | |
 | AC4.7, AC4.9 | database, browser | |
-| AC4.8, AC4.10 | database |
+| AC4.8, AC4.10 | database | |
 | AC4.11 | database, browser | |
 | AC4.12 | database, browser | |
 | AC4.13 | database, browser | |
