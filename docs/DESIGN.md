@@ -40,17 +40,32 @@ flowchart TD
 | # | Screen | Shown first | Main action | Special states |
 |---|---|---|---|---|
 | S1 | Welcome | One sentence on what Sitterly does | Sign up | Link to sign in |
-| S2 | Sign up / sign in | Parent or babysitter choice | Create account | Error next to the field; email already used |
+| S2 | Sign up / sign in | Parent or babysitter choice; a babysitter is also asked for last name and date of birth | Create account | Error next to the field; email already used |
 | S3 | Search (parent) | Sentence box, with the regular form below | Search | AI working; AI unavailable; details missing |
 | S4 | Results (parent) | The search in words, then babysitter cards | Open profile | Loading; no results; connection error |
 | S5 | Babysitter profile (parent) | Name, cities, experience, rate, requested hours | Send request | Hours just taken; request already sent |
 | S6 | My requests (parent) | Newest first, status in words | Call or cancel, once accepted | No requests; declined; expired; no longer available; cancelled |
-| S7 | My profile and free hours (babysitter) | First name from sign-up, profile details with required fields marked by an asterisk, then upcoming free hours | Save | Required details missing, other screens locked; overlapping hours; hours with a booking |
+| S7 | My profile and free hours (babysitter) | First name, last name and age from sign-up, badge shape and color, profile details with required fields marked by an asterisk, then upcoming free hours | Save | Required details missing, other screens locked; overlapping hours; hours with a booking |
 | S8 | Requests received (babysitter) | Waiting requests first | Accept; cancel, once accepted | No requests; hours already booked; expired; cancelled |
 
-A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept asks for confirmation, because it shares the phone number. Cancel also asks for confirmation, because it takes effect immediately and cannot be undone.
+A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept asks for confirmation, because it shares the phone numbers and the babysitter's last name. Cancel also asks for confirmation, because it takes effect immediately and cannot be undone.
 
 **Cancellation notice:** the next time the other side opens the app, a message appears over any screen, for example "ההזמנה ל-24.12, 20:00-23:00, בוטלה", with one button to close it.
 
 ## Before building
 Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with the owner. Record what changed.
+
+### Sketches, version 3 (soft and round)
+**Status:** style and name badge accepted by the owner on 2026-12-22. All names, numbers and texts are invented.
+
+The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. Earlier color and style options are in the Git history, and the reasons are in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
+
+Style: background `#FAF5EF`, leading pink `#F6D5DC` and `#EFB3C0`, dark brown text `#43302A`, Fredoka font, round corners.
+
+| S3 Search | S4 Results | S5 Babysitter profile | S7 My profile and free hours | S8 Requests received |
+|---|---|---|---|---|
+| ![S3](sketches/S3-search.png) | ![S4](sketches/S4-results.png) | ![S5](sketches/S5-profile.png) | ![S7](sketches/S7-my-profile.png) | ![S8](sketches/S8-requests.png) |
+
+| S3 Choosing a month | S3 Choosing a day | S3 Choosing a time |
+|---|---|---|
+| ![S3 month](sketches/S3-choose-month.png) | ![S3 day](sketches/S3-choose-day.png) | ![S3 time](sketches/S3-choose-time.png) |
