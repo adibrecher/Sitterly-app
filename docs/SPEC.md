@@ -32,12 +32,16 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 ### C4 Booking request
 - **AC4.1** A parent can send a request for the searched hours, with an optional note of up to 200 characters. Its status is *pending*.
 - **AC4.2** The server checks availability again when the request is sent. A parent cannot have two pending requests to the same babysitter for the same hours.
-- **AC4.3** Only the babysitter who received a pending request can accept or decline it. An answer is final (D6).
+- **AC4.3** Only the babysitter who received a pending request can accept or decline it. The babysitter cannot change an answer; an accepted booking can only be cancelled (AC4.9).
 - **AC4.4** After acceptance, both sides see the other's phone number. Before it, or after a decline, neither can obtain it in any way, including a direct call to the server or database.
 - **AC4.5** After acceptance, the hours no longer appear in search. Hours before or after the booking in the same block stay available.
 - **AC4.6** Two overlapping requests can never both be accepted, even at the same moment. The second attempt gets "these hours are already booked" (D5).
 - **AC4.7** A pending request whose start time has passed is shown as *expired* and cannot be accepted.
 - **AC4.8** Users see only their own requests.
+- **AC4.9** Until the start time, either side of an accepted booking can cancel it, after confirming (D6). It is cancelled immediately, without the other side's approval, and its status is *cancelled*. Nobody else can cancel it. A cancelled booking cannot be restored; the parent can send a new request.
+- **AC4.10** After a cancellation, the hours appear in search again if the free hours still exist. Pending requests that were locked only because of that booking can be accepted again (D5).
+- **AC4.11** The next time the other side opens or reloads the app, a notice says which booking was cancelled (date and hours). It stays until they close it, and then does not return. The side that cancelled gets no notice. Nothing is sent outside the app.
+- **AC4.12** After a cancellation, the app no longer shows either side the other's phone number.
 
 ### Every screen
 - **AC5.1** Hebrew, right to left, usable at 360 pixels wide without sideways scrolling.
@@ -50,7 +54,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). Rules that must hold: access rules are e
 | What | How |
 |---|---|
 | Time rules, form validation, AI answer checking | Unit tests |
-| Access, phone privacy, double booking (AC1.3, AC3.2, AC4.3 to AC4.8) | Tests against a real test database, signed in as different users |
+| Access, phone privacy, double booking, cancellation (AC1.3, AC3.2, AC4.3 to AC4.12) | Tests against a real test database, signed in as different users |
 | Core scenario, and AI failure | End-to-end browser tests with a fake AI |
 | AI quality | The evaluation set below, against the real model, run separately from CI |
 | Clarity and layout | Owner's walk-through on a phone, with screenshots |

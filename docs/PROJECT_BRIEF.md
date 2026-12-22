@@ -26,8 +26,9 @@ Shown end to end, with invented data:
 3. The parent runs the same search with a free sentence in Hebrew. When the AI is unavailable, regular search still works.
 4. The parent sends a request. The babysitter accepts or declines it.
 5. Phone numbers appear to both sides only after acceptance, and the accepted hours disappear from search.
-6. Automated checks pass, and it was shown that they fail when a rule is deliberately broken.
-7. The public repository holds the code, documents, evidence and run instructions.
+6. Either side cancels an accepted booking. The hours return to search, and the other side sees a notice in the app.
+7. Automated checks pass, and it was shown that they fail when a rule is deliberately broken.
+8. The public repository holds the code, documents, evidence and run instructions.
 
 ## Out of scope
 Recurring bookings, ratings and reviews, chat, payments, maps, photos, identity verification, notifications outside the app, admin screens, store apps, and babysitters under 18.

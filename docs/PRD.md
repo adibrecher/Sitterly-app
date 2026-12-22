@@ -13,7 +13,7 @@ Only these four are built. Anything else needs the owner's approval.
 | C1 | Sign-up | Email and password, choosing parent or babysitter, first name, phone, 18+ declaration |
 | C2 | Babysitter profile | Area, years of experience, short description, hourly rate, free hours |
 | C3 | Search | By area, date and hours; last, also by a free Hebrew sentence using AI |
-| C4 | Booking request | One date and hours; accept or decline; phones shown to both after acceptance |
+| C4 | Booking request | One date and hours; accept or decline; phones shown to both after acceptance; either side can cancel an accepted booking, and the other side sees a notice inside the app (addition approved in D6) |
 
 Quality requirements: Hebrew and right to left, works on a phone and a computer, clear loading, empty and error messages, labels on all fields, no paid services.
 
@@ -22,12 +22,12 @@ Each has a suggested answer so the work can start quickly. A decision is final o
 
 | # | Question | Suggested answer | Why | Owner's decision |
 |---|---|---|---|---|
-| D1 | Are the four capabilities above the full scope? | Yes | A small scope that can be built and tested well | **Yes** (2026-12-22). Only these four; AI search is a required part of C3; no ratings |
+| D1 | Are the four capabilities above the full scope? | Yes | A small scope that can be built and tested well | **Yes** (2026-12-22). Only these four; AI search is a required part of C3; no ratings. Cancellation was added to C4 later, in D6 |
 | D2 | How does a babysitter enter free hours? | Date plus start and end time, one at a time | A weekly timetable takes longer to build and test | **Yes** (2026-12-22). Specific date with start and end time, added one at a time |
 | D3 | What is an "area"? | One city from a fixed list of ten | Easy to search and for AI to match; no addresses stored | **Yes** (2026-12-22). The ten cities listed in [ARCHITECTURE.md](ARCHITECTURE.md) |
 | D4 | Is the free time required to cover the whole request? | Yes, full cover only | Clear results, no partial matches to explain | **Yes** (2026-12-22). Full cover only |
 | D5 | What happens to other requests for the same hours after one is accepted? | They stay visible but can no longer be accepted; the parent sees "no longer available" | Prevents double booking without silent changes | **Yes** (2026-12-22). They stay visible but locked; the parent sees "no longer available" |
-| D6 | Can an accepted booking be cancelled in the app? | Not in this version; the sides call each other | Keeps scope small. Known limitation: the hours stay closed | |
+| D6 | Can an accepted booking be cancelled in the app? | Not in this version; the sides call each other | Keeps scope small. Known limitation: the hours stay closed | **No, the owner chose to add it** (2026-12-22). Either side can cancel at once, without the other's approval; the other side sees a notice inside the app |
 | D7 | Is the stack in ARCHITECTURE.md accepted? | Yes | Free, and few parts to maintain | |
 | D8 | Should the app be deployed online? | Yes, after everything else is finished; the demo can also run locally | Course material does not state it is required | |
 
@@ -44,6 +44,7 @@ Mark an item only when it is really finished.
 - [ ] Profile and free hours
 - [ ] Regular search
 - [ ] Request, accept, decline, phones after acceptance
+- [ ] Cancellation and its in-app notice
 
 **Stage 3: AI, checks, demo**
 - [ ] AI search with fallback, and its evaluation

@@ -39,15 +39,16 @@ sequenceDiagram
 | `contacts` | user id, phone | The user; the other side only when an accepted request connects them |
 | `sitter_profiles` | user id, area, experience, description, hourly rate | Signed-in users, once complete |
 | `availability` | id, sitter id, start, end | The babysitter; parents only through search |
-| `requests` | id, parent id, sitter id, area, start, end, note, status, created at | The two sides of the request |
+| `requests` | id, parent id, sitter id, area, start, end, note, status, created at, cancelled by, cancellation notice closed at | The two sides of the request |
 | `ai_usage` | user id, day, count | Server only |
 
-`status` is `pending`, `accepted` or `declined`. *Expired* is calculated from the start time, not stored.
+`status` is `pending`, `accepted`, `declined` or `cancelled`. *Expired* (from the start time) and *no longer available* (from an overlapping accepted booking) are calculated, not stored, so a cancellation releases locked requests without extra steps.
 
 ## Security and integrity
 - Row-level security is on for every table. The phone is in its own table so that a profile query cannot return it.
-- Sending, accepting and declining go through database functions that check who is calling, the status and the time. Direct status changes are blocked.
-- A database constraint prevents two accepted requests for the same babysitter from overlapping, so two simultaneous clicks cannot double book.
+- Sending, accepting, declining and cancelling go through database functions that check who is calling, the status and the time. Direct status changes are blocked.
+- A database constraint prevents two accepted requests for the same babysitter from overlapping, so two simultaneous clicks cannot double book. Cancelled bookings are not counted.
+- The cancellation notice is read from the database when a page loads. No push, email or SMS service is used.
 - Keys with elevated rights stay on the server and are never sent to the browser or committed.
 
 ## AI contract
