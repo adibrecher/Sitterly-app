@@ -11,7 +11,7 @@
 | AI | Gemini API, a Flash-Lite model | Small task that needs low cost and a quick answer | [Free tier available](https://aistudio.google.com/docs/pricing); the quota is shown in the account |
 | Checks | ESLint, TypeScript, Vitest, Playwright, GitHub Actions | Cover rules, database and full flow | Free for public repositories |
 
-**Alternatives considered:** Django (the owner knows Python, but its screens would have to be rewritten for a store app); FastAPI with React (two projects to build and connect); SQLite (simple locally, but Vercel does not keep local files); a language model on our own server (no free, reliable hosting).
+**Alternatives considered:** Django (the owner knows Python, but its screens would have to be rewritten for a store app); FastAPI with React (two projects to build and connect); Neon (free SQL that wakes up by itself, but more work to connect sign-in to the access rules); Firebase (free, but not SQL, so a poor fit for the search); SQLite (simple locally, but Vercel does not keep local files); a language model on our own server (no free, reliable hosting).
 
 ## Request cycle
 ```mermaid
