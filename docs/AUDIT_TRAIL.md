@@ -67,4 +67,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons:
   - Approved as drafted, after an explanation: the optional note on a request (AC4.1) and the expiry of unanswered requests (AC4.7).
   - Product summary, approved as drafted: the demo scenario, the out-of-scope list (its heading stays "Out of scope"), and what to drop first if time is short.
+  - Sign-up (AC1.1 to AC1.3), approved as drafted, including the self-declared age and the fixed account type.
 - Owner review: in progress
