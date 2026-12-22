@@ -37,3 +37,13 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Failures, limitations and open risks: decisions D1 to D8 in `PRD.md` are open.
 - Owner review: pending
 - Next step: go through D1 to D8 with the owner, one question at a time, and update the documents.
+
+## 2026-12-22: owner decisions D1 to D8
+- Intent and why: settle the open product decisions before design and code.
+- Specification / acceptance criteria: the decisions table in `PRD.md`.
+- Context and constraints given to the agent: one question at a time; update the documents according to the answers; no code.
+- Commit before the run (SHA and message): `78f127e` "Log the project background and the saving of the drafts".
+- Plan, and who approved it: the owner asked for this walk-through.
+- Decisions, alternatives and reasons:
+  - D1: the four capabilities are the full scope, AI search is required, no ratings. Rejected: AI search only if time allows.
+- Owner review: in progress

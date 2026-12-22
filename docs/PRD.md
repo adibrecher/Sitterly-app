@@ -18,11 +18,11 @@ Only these four are built. Anything else needs the owner's approval.
 Quality requirements: Hebrew and right to left, works on a phone and a computer, clear loading, empty and error messages, labels on all fields, no paid services.
 
 ## Decisions for the owner
-Each has a suggested answer so the work can start quickly. **None is approved yet.**
+Each has a suggested answer so the work can start quickly. A decision is final only when the last column is filled in.
 
 | # | Question | Suggested answer | Why | Owner's decision |
 |---|---|---|---|---|
-| D1 | Are the four capabilities above the full scope? | Yes | A small scope that can be built and tested well | |
+| D1 | Are the four capabilities above the full scope? | Yes | A small scope that can be built and tested well | **Yes** (2026-12-22). Only these four; AI search is a required part of C3; no ratings |
 | D2 | How does a babysitter enter free hours? | Date plus start and end time, one at a time | A weekly timetable takes longer to build and test | |
 | D3 | What is an "area"? | One city from a fixed list of ten | Easy to search and for AI to match; no addresses stored | |
 | D4 | Is the free time required to cover the whole request? | Yes, full cover only | Clear results, no partial matches to explain | |
