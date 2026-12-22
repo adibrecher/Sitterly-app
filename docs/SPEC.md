@@ -18,6 +18,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC2.3** Free hours that have already started, or that overlap or touch existing ones, are rejected with an explanation.
 - **AC2.4** Free hours containing an accepted booking cannot be deleted.
 - **AC2.5** A babysitter appears in search only after the profile is complete.
+- **AC2.6** The babysitter's own profile screen (S7) shows the first name given at sign-up.
 
 ### C3 Search
 - **AC3.1** Given an area, date and hours, results are exactly the babysitters in that area who have one block of free hours covering the whole request (D4) and no accepted booking that overlaps it.
