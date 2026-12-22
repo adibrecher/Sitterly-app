@@ -83,4 +83,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Several cities, details decided by the owner: any number of neighborhoods (rejected: one per city, one in total). Results show all the cities a babysitter chose and never her neighborhoods, which only affect the order. The agent applied the same to the full profile.
   - AI search also fills in the neighborhood when the sentence names one (AC3.5), approved by the owner.
   - City in search, decided by the owner: required, and the search does not run without it (AC3.4). AI may fill in the city from a neighborhood, and the parent is responsible for confirming it (AC3.6).
+  - AI evaluation, decided by the owner before any AI code exists: one sentence with a neighborhood added (13 in total), and the target lowered from 10 of 12 to 9 of 13. The agent recommended 10 of 13. The owner's reason: parents usually write the city, and they check the form before searching.
 - Owner review: in progress
