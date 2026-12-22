@@ -45,7 +45,7 @@ flowchart TD
 | S4 | Results (parent) | The search in words, then babysitter cards | Open profile | Loading; no results; connection error |
 | S5 | Babysitter profile (parent) | Name, cities, experience, rate, requested hours | Send request | Hours just taken; request already sent |
 | S6 | My requests (parent) | Newest first, status in words | Call or cancel, once accepted | No requests; declined; expired; no longer available; cancelled |
-| S7 | My profile and free hours (babysitter) | First name from sign-up, profile details with required fields marked by an asterisk, then upcoming free hours | Save | Required details missing, other screens locked; overlapping hours; hours with a booking |
+| S7 | My profile and free hours (babysitter) | First name from sign-up, badge shape and color, profile details with required fields marked by an asterisk, then upcoming free hours | Save | Required details missing, other screens locked; overlapping hours; hours with a booking |
 | S8 | Requests received (babysitter) | Waiting requests first | Accept; cancel, once accepted | No requests; hours already booked; expired; cancelled |
 
 A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept asks for confirmation, because it shares the phone number. Cancel also asks for confirmation, because it takes effect immediately and cannot be undone.

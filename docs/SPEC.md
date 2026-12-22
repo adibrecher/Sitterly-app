@@ -21,6 +21,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC2.6** The babysitter's own profile screen (S7) shows the first name given at sign-up. It cannot be edited after the account is created.
 - **AC2.7** A babysitter can also mark any number of neighborhoods in each of her cities, from the fixed list ([NEIGHBORHOODS.md](NEIGHBORHOODS.md)) or by choosing "other" and typing a name. This is optional: a profile without neighborhoods is still complete and appears in search. Neighborhoods affect only the order of results (AC3.9) and are never shown to parents.
 - **AC2.8** Required profile fields are marked with an asterisk: cities, years of experience, description and hourly rate. Until all of them are saved, a babysitter can use only her profile screen; opening any other screen brings her back to it, also when she signs in again. Afterwards, signing in opens *Requests received* (S8).
+- **AC2.9** On her profile screen a babysitter chooses a badge: one of three shapes (circle, rectangle, cloud) and one of three colors (pink, light blue, green). It is not a required field: without a choice, the badge is a pink circle. She can change it at any time. Parents see her first name inside the badge in the results (S4) and on her profile (S5).
 
 ### C3 Search
 - **AC3.1** Given an area, date and hours, results are exactly the babysitters who chose that city and have one block of free hours covering the whole request (D4) and no accepted booking that overlaps it.

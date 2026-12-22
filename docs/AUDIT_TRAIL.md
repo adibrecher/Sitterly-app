@@ -155,7 +155,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all five screens. An eight-letter name fits inside all three shapes.
 - Failures, limitations and open risks: names longer than eight letters were not tried. The sketches are pictures, so choosing a shape does not change them.
 - Owner feedback: on S7, asked for three small color dots instead of the color boxes. Changed in `S7-my-profile.png` (commit before this run: `2c704d7`); rendered in Chromium, page width 390. The dots have no visible names, so each one needs a name for screen readers when it is built (AC5.2).
-- Owner review: accepted. This includes the proposed badge details: three colors, a pink circle for someone who does not choose, and changing it at any time.
+- Owner review: accepted. This includes the proposed badge details: three colors, a pink circle for someone who does not choose, and changing it at any time. Written as AC2.9 in `SPEC.md`, with matching fields in `ARCHITECTURE.md`.
 
 ## 2026-12-22: sketches in English
 - Intent and why: the owner asked that the repository hold only the final sketches, in English, because the course is in English. The Hebrew ones are kept outside Git.
