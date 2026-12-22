@@ -6,23 +6,32 @@
 One main action per screen, plain Hebrew, large buttons, phone first. After every action, the screen says what happened and what comes next.
 
 ## Flow
+Square boxes are screens, numbered as in the table below. Rounded boxes are results, not screens.
+
 ```mermaid
 flowchart TD
-  A[Welcome] --> B[Sign up or sign in]
-  B -->|Parent| C[Search]
-  B -->|Babysitter| H[Requests received]
-  H <--> G[My profile and free hours]
-  C -->|Free sentence| D[Form filled in, parent checks it]
-  D --> E[Results]
-  C -->|Regular form| E
-  E -->|None| C
-  E --> F[Babysitter profile and request]
-  F --> I[My requests]
-  F -.->|New request| H
-  H -->|Accept| J[Both see phone numbers]
-  H -->|Decline| K[Parent sees declined]
-  K --> C
-  J -->|Either side cancels| L[Hours free again, other side sees a notice]
+  S1["<b>S1</b> Welcome"] --> S2["<b>S2</b> Sign up / sign in"]
+  S2 -->|Parent| S3
+  S2 -->|Babysitter| S8
+  subgraph P["Parent screens"]
+    S3["<b>S3</b> Search<br/>MAIN SCREEN"]
+    S4["<b>S4</b> Results"]
+    S5["<b>S5</b> Babysitter profile"]
+    S6["<b>S6</b> My requests"]
+    S3 -->|"AI or parent fills in the form,<br/>parent presses search"| S4
+    S4 -->|No results| S3
+    S4 -->|Open profile| S5
+    S5 -->|Send request| S6
+  end
+  subgraph B["Babysitter screens"]
+    S8["<b>S8</b> Requests received<br/>MAIN SCREEN"]
+    S7["<b>S7</b> My profile and free hours"]
+    S8 <--> S7
+  end
+  S5 -.->|New request appears| S8
+  S8 -->|Accept| R1(["Booked: phone numbers<br/>shown in S6 and S8"])
+  S8 -->|Decline| R2(["Declined: shown in S6"])
+  R1 -->|Either side cancels| R3(["Cancelled: hours free again<br/>Other side sees a notice"])
 ```
 
 ## Screens
