@@ -143,4 +143,15 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Actions, changed files, branch: added `docs/sketches/style-options.png` and linked it in `DESIGN.md`, on `claude/project-thread-vuf879`.
 - Decisions, alternatives and reasons: style 1 is soft and round, style 2 is a clean magazine look, style 3 turns the form into one sentence. All use the background the owner liked. In style 3 the AI box comes after the form instead of before it.
 - Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all six screens, and looked at the images. Contrast was not computed again for this run.
+- Owner review: chose style 1, soft and round.
+
+## 2026-12-22: chosen style and a personal badge
+- Intent and why: the owner chose style 1 and asked that the babysitter's name, not only its first letter, appear inside a badge. When she builds her profile, she chooses the badge's shape (circle, rectangle or cloud) and color.
+- Specification / acceptance criteria: `DESIGN.md` S3, S4, S5, S7, S8. The badge is a new detail and is not in `SPEC.md` yet.
+- Context and constraints given to the agent: sketches only; the specification changes after the owner settles the open details.
+- Commit before the run (SHA and message): `82f93f4` "Add three design styles for search and results".
+- Actions, changed files, branch: replaced the screen images in `docs/sketches/`, added `S7-my-profile.png`, updated `DESIGN.md`, on `claude/project-thread-vuf879`. The rainbow images stay in commit `7d09f96`.
+- Decisions, alternatives and reasons: the owner gave three shapes. The three colors (pink, light blue, green) are the agent's proposal, from the pastel colors the owner named. S7 was added because the choice is made there.
+- Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all five screens. An eight-letter name fits inside all three shapes.
+- Failures, limitations and open risks: names longer than eight letters were not tried. The sketches are pictures, so choosing a shape does not change them.
 - Owner review: pending

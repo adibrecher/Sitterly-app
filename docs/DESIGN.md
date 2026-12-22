@@ -55,21 +55,21 @@ A request shows the date, hours, first name, area of the search and note. Status
 ## Before building
 Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with the owner. Record what changed.
 
+### Sketches, version 3 (soft and round)
+**Status:** style chosen by the owner; the badge and the screens are waiting for review. All names, numbers and texts are invented.
+
+| S3 Search | S4 Results | S5 Babysitter profile | S7 My profile and free hours | S8 Requests received |
+|---|---|---|---|---|
+| ![S3](sketches/S3-search.png) | ![S4](sketches/S4-results.png) | ![S5](sketches/S5-profile.png) | ![S7](sketches/S7-my-profile.png) | ![S8](sketches/S8-requests.png) |
+
 ### Style options
-**Status:** waiting for the owner's choice. The owner chose the light background `#FAF5EF`.
+**Status:** the owner chose style 1 (soft and round) and the light background `#FAF5EF`.
 
 ![Style options](sketches/style-options.png)
 
 ### Pastel color options
-**Status:** waiting for the owner's choice.
+**Status:** replaced by the chosen style above.
 
 ![Pastel options](sketches/pastel-options.png)
 
 ![Option 5: pink on light brown](sketches/pastel-option-5.png)
-
-### Sketches, version 2 (rainbow colors)
-**Status:** colors rejected by the owner. The layout is still waiting for review. All names, numbers and texts are invented.
-
-| S3 Search | S4 Results | S5 Babysitter profile | S8 Requests received |
-|---|---|---|---|
-| ![S3](sketches/S3-search.png) | ![S4](sketches/S4-results.png) | ![S5](sketches/S5-profile.png) | ![S8](sketches/S8-requests.png) |
