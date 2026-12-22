@@ -104,3 +104,13 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Failures, limitations and open risks: loading, empty and error states, and the confirmation questions, are not drawn yet.
 - Owner review: pending
 - Next step: the owner reviews the sketches.
+
+## 2026-12-22: required profile fields, last name and age
+- Intent and why: the owner decided which babysitter fields are required.
+- Specification / acceptance criteria: AC1.1, AC2.1, AC2.6, AC2.8, and the parts of AC3.2 and AC4.4 that say what parents see.
+- Context and constraints given to the agent: open details go to the owner, one at a time, before the documents change.
+- Commit before the run (SHA and message): `b052f10` "Add first sketches of the four main screens".
+- Plan, and who approved it: the owner's answer started this change.
+- Decisions, alternatives and reasons:
+  - Required: city, years of experience, age, hourly rate, short description, first name and last name. Age and last name are new; the draft did not have them.
+- Owner review: in progress
