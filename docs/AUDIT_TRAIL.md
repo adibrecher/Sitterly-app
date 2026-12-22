@@ -53,4 +53,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - D6: changed from the suggested answer. The owner asked for a cancel button with a notice inside the app, as an approved addition to the scope in D1. Rejected: no cancellation (the hours would stay closed), and cancellation that waits for the other side's approval. Push, email and SMS stay out because they need another service. The agent wrote three details into the documents before asking: cancelling only until the start time, a confirmation step, and hiding the phone numbers afterwards (AC4.9, AC4.12). The owner approved all three the same day. From now on, such details go to the owner before they are written.
   - D7: the proposed stack is accepted: Next.js with TypeScript, Supabase, Gemini API and the listed check tools, all on free plans. Hosting on Vercel is left to D8. Alternatives are listed in `ARCHITECTURE.md`.
   - D8: the app is deployed to Vercel at the end, with invented data only, and is the first thing to drop if time is short. Rejected: running only on the owner's computer, which gives the lecturer no link.
-- Owner review: in progress
+- Actions, changed files, branch: one commit per decision on `claude/project-thread-vuf879`, updating `PRD.md` and, where affected, `PROJECT_BRIEF.md`, `SPEC.md`, `DESIGN.md` and `ARCHITECTURE.md`.
+- Failures, limitations and open risks: the documents as a whole are not approved. They contain smaller details the owner has not been asked about one by one.
+- Owner review: D1 to D8 answered by the owner; approval of the full documents is pending
+- Next step: the owner reviews the documents. No application code before that.
