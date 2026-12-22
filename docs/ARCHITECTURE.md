@@ -1,0 +1,68 @@
+# Architecture proposal
+
+**Status:** DRAFT, not yet approved by the owner (decision D7 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
+
+## Stack
+| Part | Proposal | Why | Free-tier limits to know |
+|---|---|---|---|
+| Screens and server | Next.js with TypeScript | One project for both; types catch mistakes early | Open source |
+| Database and sign-in | Supabase (PostgreSQL) | Relational data, built-in sign-in, access rules inside the database | 500 MB, 2 active projects; [pauses after a week without activity](https://supabase.com/pricing.md) and is resumed by hand |
+| Hosting | Vercel Hobby | Simple with Next.js | [Free with monthly limits](https://vercel.com/docs/plans/hobby); meant for personal projects |
+| AI | Gemini API, a Flash-Lite model | Small task that needs low cost and a quick answer | [Free tier available](https://aistudio.google.com/docs/pricing); the quota is shown in the account |
+| Checks | ESLint, TypeScript, Vitest, Playwright, GitHub Actions | Cover rules, database and full flow | Free for public repositories |
+
+**Alternatives considered:** a separate frontend and backend (more to build and deploy); SQLite (simple locally, but Vercel does not keep local files); a language model on our own server (no free, reliable hosting).
+
+## Request cycle
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant S as Next.js server
+  participant D as Database
+  participant A as AI model
+  B->>S: Free sentence
+  S->>S: Check sign-in, length, daily limit
+  S->>A: Sentence, today's date, list of cities
+  A-->>S: Structured answer
+  S->>S: Validate answer
+  S-->>B: Filled form, or "unavailable"
+  B->>S: Search (after the parent confirms)
+  S->>D: Query as the signed-in user
+  D-->>S: Rows that user may see
+  S-->>B: Results without phone numbers
+```
+
+## Data model
+| Table | Main fields | Who can read |
+|---|---|---|
+| `profiles` | user id, role, first name | The user; for the other side, only through search and requests |
+| `contacts` | user id, phone | The user; the other side only when an accepted request connects them |
+| `sitter_profiles` | user id, area, experience, description, hourly rate | Signed-in users, once complete |
+| `availability` | id, sitter id, start, end | The babysitter; parents only through search |
+| `requests` | id, parent id, sitter id, area, start, end, note, status, created at | The two sides of the request |
+| `ai_usage` | user id, day, count | Server only |
+
+`status` is `pending`, `accepted` or `declined`. *Expired* is calculated from the start time, not stored.
+
+## Security and integrity
+- Row-level security is on for every table. The phone is in its own table so that a profile query cannot return it.
+- Sending, accepting and declining go through database functions that check who is calling, the status and the time. Direct status changes are blocked.
+- A database constraint prevents two accepted requests for the same babysitter from overlapping, so two simultaneous clicks cannot double book.
+- Keys with elevated rights stay on the server and are never sent to the browser or committed.
+
+## AI contract
+- **Input:** the sentence, the current date and time in Israel, and the list of cities.
+- **Output:** JSON with `is_search`, `area`, `date`, `start_time`, `end_time`. Unknown values are `null`.
+- **Checks:** exact structure, area in the list, real date and times. Otherwise the answer is discarded.
+- **Limits:** at most one retry, 8 seconds in total, and the limits in AC3.8.
+- **Testing:** the model sits behind one function. Automated tests replace it with a fake that returns valid, invalid, empty and late answers.
+- **Prompt:** kept in the repository as a versioned file.
+- **Logs:** outcome, time and token use only. Never the sentence.
+
+**Privacy:** on the free tier, Google may use the text to improve its products and people may review it, and its [terms](https://ai.google.dev/gemini-api/terms) say not to submit personal information. So the screen asks parents not to write names or phone numbers, the server removes phone numbers and email addresses before sending, and the demo uses invented text only. A real launch would need a paid tier or another solution. The terms also require users to be 18 or older.
+
+## Proposed cities (D3)
+Tel Aviv, Ramat Gan, Givatayim, Holon, Bat Yam, Rishon LeZion, Petah Tikva, Jerusalem, Haifa, Be'er Sheva.
+
+## Accounts the owner will need
+GitHub, Supabase, Vercel (only if deploying) and Google AI Studio. Choose free plans and do not add a payment method.

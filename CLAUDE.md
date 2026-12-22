@@ -1,0 +1,58 @@
+# Project instructions for AI agents
+
+> DRAFT. The owner reviews and approves this file before the first agent run that writes code.
+
+## Purpose and current stage
+Sitterly is a web app that helps parents find an available babysitter, and helps babysitters find work. It is a personal project for a course on LLM-augmented software development, so the engineering process counts as well as the product.
+
+**Current stage: documents and design. No application code until the owner approves the PRD, SPEC, DESIGN and ARCHITECTURE files.**
+
+## Source of truth
+- Why and for whom: `docs/PROJECT_BRIEF.md`
+- Scope, open decisions, work plan: `docs/PRD.md`
+- Exact behavior and acceptance criteria: `docs/SPEC.md`
+- Screens and flows: `docs/DESIGN.md`
+- Stack, data model, security: `docs/ARCHITECTURE.md`
+- What was done and why: `docs/AUDIT_TRAIL.md`
+
+Point to these files instead of copying them here. If they conflict with each other or with a request, stop and ask.
+
+## Working with the owner
+- Talk to the owner in Hebrew, briefly and simply. The owner is new to Git: explain each Git step in one plain sentence.
+- Code, comments, commits and documentation are in English. Text on the app's screens is in Hebrew, right to left.
+- Product decisions, starting to code, and merging need the owner's explicit approval.
+
+## Workflow for every task
+1. Commit the current state before the agent run. If nothing changed, note the existing commit SHA instead.
+2. Read the relevant acceptance criteria. Propose a short plan and list assumptions. Wait for approval if the change is not trivial.
+3. Work on a branch. Keep `main` stable.
+4. Make one logical change per commit. The message says honestly what changed and why.
+5. Run the checks and report the exact commands and their real output.
+6. Add an entry to `docs/AUDIT_TRAIL.md` while the work is happening. Never backfill or invent entries.
+7. Open a pull request. The owner decides on the merge.
+
+After two failed attempts at the same fix: stop, write down what was learned, and ask.
+
+## Commands
+Fill in when the project is set up: install, run, lint, type check, unit tests, database tests, end-to-end tests, AI evaluation.
+
+## Definition of done for a change
+- Every acceptance criterion it touches has a test or recorded evidence.
+- Lint, type check and tests pass, locally and in CI.
+- Screens were checked at phone width, with a screenshot.
+- Documents and the audit trail match the new behavior.
+- Never claim an untested thing works. Never weaken a test or a criterion to make a check pass.
+
+## Scope
+Build only the four capabilities in `docs/PRD.md`. No extra features, libraries or services without approval. Free services only.
+
+## Stop and ask when
+- A requirement is unclear or conflicts with another.
+- A step cannot be undone: deleting data, deploying, merging, publishing.
+- A secret, an account or a paid service is needed.
+
+## Secrets and privacy
+- The repository is public. Never commit keys, passwords, tokens or real personal data.
+- Secrets live in `.env.local` (ignored by Git). `.env.example` holds placeholder names only.
+- All demo and test data is invented, including names and phone numbers.
+- If a secret is ever committed, replace it at the provider immediately. Deleting it in a later commit is not enough.

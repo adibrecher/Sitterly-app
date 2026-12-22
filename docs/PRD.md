@@ -1,0 +1,71 @@
+# Product requirements: Sitterly
+
+**Status:** DRAFT, not yet approved by the owner. Framing is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md); exact behavior is in [SPEC.md](SPEC.md).
+
+## Core scenario (the demo)
+A parent needs someone tomorrow evening from 20:00 to 23:00. They search, see who is free, open a profile and send a request. The babysitter accepts. Both now see each other's phone number and continue by phone.
+
+## Capabilities
+Only these four are built. Anything else needs the owner's approval.
+
+| ID | Capability | Includes |
+|---|---|---|
+| C1 | Sign-up | Email and password, choosing parent or babysitter, first name, phone, 18+ declaration |
+| C2 | Babysitter profile | Area, years of experience, short description, hourly rate, free hours |
+| C3 | Search | By area, date and hours; last, also by a free Hebrew sentence using AI |
+| C4 | Booking request | One date and hours; accept or decline; phones shown to both after acceptance |
+
+Quality requirements: Hebrew and right to left, works on a phone and a computer, clear loading, empty and error messages, labels on all fields, no paid services.
+
+## Decisions for the owner
+Each has a suggested answer so the work can start quickly. **None is approved yet.**
+
+| # | Question | Suggested answer | Why | Owner's decision |
+|---|---|---|---|---|
+| D1 | Are the four capabilities above the full scope? | Yes | A small scope that can be built and tested well | |
+| D2 | How does a babysitter enter free hours? | Date plus start and end time, one at a time | A weekly timetable takes longer to build and test | |
+| D3 | What is an "area"? | One city from a fixed list of ten | Easy to search and for AI to match; no addresses stored | |
+| D4 | Is the free time required to cover the whole request? | Yes, full cover only | Clear results, no partial matches to explain | |
+| D5 | What happens to other requests for the same hours after one is accepted? | They stay visible but can no longer be accepted; the parent sees "no longer available" | Prevents double booking without silent changes | |
+| D6 | Can an accepted booking be cancelled in the app? | Not in this version; the sides call each other | Keeps scope small. Known limitation: the hours stay closed | |
+| D7 | Is the stack in ARCHITECTURE.md accepted? | Yes | Free, and few parts to maintain | |
+| D8 | Should the app be deployed online? | Yes, after everything else is finished; the demo can also run locally | Course material does not state it is required | |
+
+## Work plan
+Mark an item only when it is really finished.
+
+**Stage 1: documents, design, setup**
+- [ ] Owner answers D1 to D8 and approves the documents
+- [ ] Sketches of the screens are reviewed
+- [ ] Project created; lint, type check, tests and CI run on an empty app
+
+**Stage 2: the working product**
+- [ ] Sign-up and roles
+- [ ] Profile and free hours
+- [ ] Regular search
+- [ ] Request, accept, decline, phones after acceptance
+
+**Stage 3: AI, checks, demo**
+- [ ] AI search with fallback, and its evaluation
+- [ ] Full check against SPEC.md, including one deliberate break per critical rule
+- [ ] README, evidence, demo rehearsal, final merge
+
+If time is short, drop deployment first, then visual polish. Do not drop access rules, tests or AI search.
+
+## Success measures
+- All acceptance criteria in SPEC.md have evidence.
+- A parent gets from the search screen to a sent request in at most four screens.
+- No case in tests where a booked or unavailable babysitter appears in results.
+- AI search meets the target in SPEC.md.
+- Total cost is zero.
+
+## Risks
+| Risk | Effect | Prevention |
+|---|---|---|
+| The main product takes longer than planned | Little time for AI and checks before submission | Finish one path end to end first; cut in the order above |
+| AI misreads a date or city | Wrong results | The parent sees and can fix what was understood before searching |
+| Free AI quota runs out | No smart search in the demo | Regular search always works; check on the morning of the demo |
+| A phone number leaks | Real harm to a user | Enforce access in the database, test it, use invented data only |
+
+## To check with the lecturer
+How the repository link is submitted, and whether a detailed rubric exists.
