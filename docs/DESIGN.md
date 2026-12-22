@@ -54,3 +54,10 @@ A request shows the date, hours, first name, area of the search and note. Status
 
 ## Before building
 Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with the owner. Record what changed.
+
+### Sketches, version 1
+**Status:** waiting for the owner's review. All names, numbers and texts are invented.
+
+| S3 Search | S4 Results | S5 Babysitter profile | S8 Requests received |
+|---|---|---|---|
+| ![S3](sketches/S3-search.png) | ![S4](sketches/S4-results.png) | ![S5](sketches/S5-profile.png) | ![S8](sketches/S8-requests.png) |

@@ -91,3 +91,16 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Failures, limitations and open risks: neighborhood lists for four cities rely on non-municipal sources (see `NEIGHBORHOODS.md`).
 - Owner review: accepted. The owner approved the screens and all the documents.
 - Next step: create `main` from the approved documents, then sketch S3, S4, S5 and S8. Starting to code needs a separate approval.
+
+## 2026-12-22: main branch and first screen sketches
+- Intent and why: give the project a stable main branch, and check the design with the owner before any code.
+- Specification / acceptance criteria: `DESIGN.md` S3, S4, S5, S8; AC3.2, AC3.4 to AC3.8, AC4.1, AC4.12, AC5.1.
+- Context and constraints given to the agent: sketches only, no application code; invented data.
+- Commit before the run (SHA and message): `8ae30b3` "Mark the project documents as approved".
+- Plan, and who approved it: the owner approved the documents and these next steps.
+- Actions, changed files, branch: created `main` from `8ae30b3`; added four images in `docs/sketches/` and linked them in `DESIGN.md`, on `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: colors, font and bottom navigation are the agent's proposals.
+- Verification (commands, real output, screenshots): rendered in Chromium at 390 pixels wide; page width measured 390, so there is no sideways scrolling. The 360-pixel width in AC5.1 was not checked, because the sketches have a fixed width.
+- Failures, limitations and open risks: loading, empty and error states, and the confirmation questions, are not drawn yet.
+- Owner review: pending
+- Next step: the owner reviews the sketches.
