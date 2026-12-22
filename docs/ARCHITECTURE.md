@@ -22,7 +22,7 @@ sequenceDiagram
   participant A as AI model
   B->>S: Free sentence
   S->>S: Check sign-in, length, daily limit
-  S->>A: Sentence, today's date, list of cities
+  S->>A: Sentence, today's date, cities and neighborhoods
   A-->>S: Structured answer
   S->>S: Validate answer
   S-->>B: Filled form, or "unavailable"
@@ -54,9 +54,9 @@ sequenceDiagram
 - Keys with elevated rights stay on the server and are never sent to the browser or committed.
 
 ## AI contract
-- **Input:** the sentence, the current date and time in Israel, and the list of cities.
-- **Output:** JSON with `is_search`, `area`, `date`, `start_time`, `end_time`. Unknown values are `null`.
-- **Checks:** exact structure, area in the list, real date and times. Otherwise the answer is discarded.
+- **Input:** the sentence, the current date and time in Israel, and the lists of cities and neighborhoods.
+- **Output:** JSON with `is_search`, `area`, `neighborhood`, `date`, `start_time`, `end_time`. Unknown values are `null`.
+- **Checks:** exact structure, area in the list, real date and times. Otherwise the answer is discarded. A neighborhood that is not on the list is kept as typed text, under "other".
 - **Limits:** at most one retry, 10 seconds in total, and the limits in AC3.8.
 - **Testing:** the model sits behind one function. Automated tests replace it with a fake that returns valid, invalid, empty and late answers.
 - **Prompt:** kept in the repository as a versioned file.
