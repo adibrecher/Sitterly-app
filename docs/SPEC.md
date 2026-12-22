@@ -25,9 +25,9 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC3.1** Given an area, date and hours, results are exactly the babysitters who chose that city and have one block of free hours covering the whole request (D4) and no accepted booking that overlaps it.
 - **AC3.2** Each result shows first name, all the cities she chose, experience and hourly rate, lowest rate first; equal rates are sorted by first name. A phone number is never shown or sent to the browser.
 - **AC3.3** With no results, the screen says so and suggests changing the hours or area.
-- **AC3.4** A start time in the past is rejected with a message.
+- **AC3.4** City, date, start and end are required: without them the search does not run, and a message names what is missing. A start time in the past is rejected with a message.
 - **AC3.5** A Hebrew sentence is turned into area, neighborhood (if written), date, start and end. The parent sees them in the regular search form, can change them, and must press search. The AI never searches or sends anything itself.
-- **AC3.6** Details the sentence does not give stay empty, and the parent is asked to fill them in. They are never guessed.
+- **AC3.6** Details the sentence does not give stay empty, and the parent is asked to fill them in. They are never guessed. One exception: if the sentence names a neighborhood but no city, and the neighborhood is on the list of exactly one city, that city is filled in. If several cities have it, the city stays empty. The parent is responsible for checking the form before searching.
 - **AC3.7** If the AI fails, takes longer than 10 seconds or returns an invalid answer, the parent sees "smart search is unavailable, use the regular search", and the form keeps working.
 - **AC3.8** A sentence longer than 300 characters is rejected before it reaches the AI. Each user has at most 20 AI searches a day.
 - **AC3.9** The parent can also choose a neighborhood from the list of the chosen city, or type one under "other". Typed names match when they are the same apart from spaces and hyphens; a spelling difference does not match. The neighborhood is optional and never removes results: babysitters who marked that neighborhood come first, then the rest who chose the city, including those who marked no neighborhood. Inside each group the order of AC3.2 applies.

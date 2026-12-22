@@ -82,4 +82,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Cities, changed by the owner: a babysitter must choose at least one city she can travel to and may choose several (this replaces the single city of D3); the neighborhood stays optional. Its details are being settled before `SPEC.md` and the other documents change.
   - Several cities, details decided by the owner: any number of neighborhoods (rejected: one per city, one in total). Results show all the cities a babysitter chose and never her neighborhoods, which only affect the order. The agent applied the same to the full profile.
   - AI search also fills in the neighborhood when the sentence names one (AC3.5), approved by the owner.
+  - City in search, decided by the owner: required, and the search does not run without it (AC3.4). AI may fill in the city from a neighborhood, and the parent is responsible for confirming it (AC3.6).
 - Owner review: in progress
