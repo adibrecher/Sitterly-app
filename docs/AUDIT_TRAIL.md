@@ -227,4 +227,4 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Actions, changed files, branch: a task and a risk in `PRD.md`, and a section in `ARCHITECTURE.md`, on `claude/project-thread-vuf879`. The job itself is written after the Supabase account is opened.
 - Decisions, alternatives and reasons: the first plan was twice a week. The Supabase documentation speaks of a few requests a day, so the agent changed it to every day and told the owner.
 - Failures, limitations and open risks: Supabase does not promise that automatic requests are enough. This can be checked only after more than a week without other use.
-- Owner review: pending
+- Owner review: accepted, including the daily run
