@@ -114,3 +114,14 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons:
   - Required: city, years of experience, age, hourly rate, short description, first name and last name. Age and last name are new; the draft did not have them.
 - Owner review: in progress
+
+## 2026-12-22: sketches in rainbow colors
+- Intent and why: the owner asked to see the sketches in rainbow colors.
+- Specification / acceptance criteria: `DESIGN.md` S3, S4, S5, S8. Status stays written in words, never shown by color alone.
+- Context and constraints given to the agent: colors change, plus the profile facts became three colored boxes; no other content or flow changes; no application code.
+- Commit before the run (SHA and message): `ea054d9` "Log the owner's list of required profile fields".
+- Actions, changed files, branch: replaced the four images in `docs/sketches/` on `claude/project-thread-vuf879`. Version 1 (teal) stays in commit `b052f10`.
+- Decisions, alternatives and reasons: the agent chose where each color goes. Red is not used on form field borders, because it looks like an error. Yellow appears only in the top stripe, because white text on it is hard to read.
+- Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all four screens. Computed contrast of colored text and of white text on buttons: lowest value 4.73 to 1.
+- Failures, limitations and open risks: age and last name are not in the sketches yet, because their details are still open.
+- Owner review: pending

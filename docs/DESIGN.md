@@ -55,7 +55,7 @@ A request shows the date, hours, first name, area of the search and note. Status
 ## Before building
 Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with the owner. Record what changed.
 
-### Sketches, version 1
+### Sketches, version 2 (rainbow colors)
 **Status:** waiting for the owner's review. All names, numbers and texts are invented.
 
 | S3 Search | S4 Results | S5 Babysitter profile | S8 Requests received |
