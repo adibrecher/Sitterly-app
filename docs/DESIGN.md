@@ -55,6 +55,11 @@ A request shows the date, hours, first name, area of the search and note. Status
 ## Before building
 Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with the owner. Record what changed.
 
+### Style options
+**Status:** waiting for the owner's choice. The owner chose the light background `#FAF5EF`.
+
+![Style options](sketches/style-options.png)
+
 ### Pastel color options
 **Status:** waiting for the owner's choice.
 

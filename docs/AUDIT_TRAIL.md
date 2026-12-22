@@ -134,4 +134,13 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons: four options, each with a different leading color and the other colors as small accents. Only search and results are drawn; the other screens follow after the owner chooses. Text is dark brown, except white text on the main button of the brown option.
 - Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all eight screens. Lowest contrast among the text and background pairs that were computed: 5.79 to 1.
 - Owner feedback: asked for one more example, pink leading on a light brown background. Added as option 5 in `docs/sketches/pastel-option-5.png` (commit before this run: `5481268`). Rendered in Chromium, page width 390 on both screens; lowest contrast of text on the new background: 5.36 to 1.
+- Owner review: liked the light background of the brown option (`#FAF5EF`) and asked to combine it with the next sketches. The leading color is still open.
+
+## 2026-12-22: three design styles
+- Intent and why: the owner asked for other kinds of designs, not only other colors.
+- Specification / acceptance criteria: `DESIGN.md` S3 and S4.
+- Commit before the run (SHA and message): `3c6ef92` "Add a fifth color option: pink on light brown".
+- Actions, changed files, branch: added `docs/sketches/style-options.png` and linked it in `DESIGN.md`, on `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: style 1 is soft and round, style 2 is a clean magazine look, style 3 turns the form into one sentence. All use the background the owner liked. In style 3 the AI box comes after the form instead of before it.
+- Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all six screens, and looked at the images. Contrast was not computed again for this run.
 - Owner review: pending
