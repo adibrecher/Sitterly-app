@@ -185,3 +185,14 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Owner feedback: no year in the month list, and perhaps no number in the day list. The year is removed (commit before this run: `19d8d7a`). The number stays until the owner answers, because a weekday alone does not say which week. The image now shows three months, as the agent suggested; the owner has not answered that yet.
 - Owner feedback: suggested showing the date next to the weekday, as in 23.12. Changed in AC3.10 and the images (commit before this run: `e78f6b0`). This also settles the question about the number.
 - Owner review: pending for the images
+
+## 2026-12-22: README
+- Intent and why: the owner asked for a README for the lecturer that explains the system properly and includes what such a file should.
+- Specification / acceptance criteria: the approved documents; every statement in the README comes from them.
+- Commit before the run (SHA and message): `bf1d0c4` "Specify the babysitter's last name and date of birth".
+- Plan, and who approved it: the agent described the sections first, and the owner approved creating the file.
+- Actions, changed files, branch: added `README.md`; added the name badge to C2 in `PRD.md`, where it was missing. On `claude/project-thread-vuf879`, in pull request 1.
+- Decisions, alternatives and reasons: written in the future tense where nothing is built, so it does not claim more than exists. No personal details of the owner.
+- Verification (commands, real output, screenshots): a script checked that every local link, section link and image exists.
+- Failures, limitations and open risks: run instructions are missing until there is code. The status must be updated as the work moves forward.
+- Owner review: pending

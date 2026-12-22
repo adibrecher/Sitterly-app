@@ -1,0 +1,127 @@
+# Sitterly
+
+A web app that helps parents find and book available babysitters.
+
+> **Status, 22 December 2026:** the documents and the screen sketches are ready. No application code has been written yet, so there is nothing to run. This page describes the planned product and is updated as the work moves forward.
+
+Sitterly is a personal project for the Vibe Coding course. Submission date: 18 January 2027.
+
+**On this page:** [Problem](#the-problem) · [How it works](#how-it-works) · [Features](#features) · [Screens](#screens) · [AI search](#ai-search) · [Technology](#technology) · [Privacy and safety](#privacy-and-safety) · [Testing](#testing) · [How the project is built](#how-the-project-is-built) · [Documents](#documents) · [Running the project](#running-the-project)
+
+## The problem
+
+Parents look for a babysitter through groups and personal connections. It is hard to know who is free at the hours they need, and what experience that person has. Babysitters have no simple place to show when they are free.
+
+Sitterly puts both sides in one place: a parent finds someone who is really free, sends a request and gets an answer.
+
+## How it works
+
+1. A babysitter signs up, fills in her profile and adds her free hours.
+2. A parent searches by city, date and hours, for example Holon, tomorrow, 20:00 to 23:00.
+3. The parent sees only babysitters who are free for all of those hours, opens a profile and sends a request.
+4. The babysitter accepts or declines.
+5. After she accepts, both sides see each other's phone number and settle the details by phone. Those hours no longer appear in search.
+6. Either side can cancel until the booking starts. The hours become free again, and the other side sees a notice in the app.
+
+## Features
+
+| Feature | What it includes |
+|---|---|
+| Sign-up | Separate parent and babysitter accounts, for ages 18 and over |
+| Babysitter profile | Cities, experience, description, hourly rate, free hours, and a name badge whose shape and color she picks |
+| Search | By city, date and hours, or by writing a free sentence in Hebrew |
+| Booking request | Send, accept, decline and cancel, with phone numbers shown only after acceptance |
+
+The scope is small on purpose. Payments, chat, ratings, maps, photos and recurring bookings are left out. The full list is in the [project brief](docs/PROJECT_BRIEF.md#out-of-scope).
+
+## Screens
+
+These are design sketches with invented data. Their text is in English for the course. The app itself will be in Hebrew, right to left.
+
+| Search | Results | Babysitter profile |
+|---|---|---|
+| <img src="docs/sketches/S3-search.png" width="240" alt="Search form with city, neighborhood, month, day and hours, and a box for a free sentence"> | <img src="docs/sketches/S4-results.png" width="240" alt="Three available babysitters with age, experience, cities and hourly rate"> | <img src="docs/sketches/S5-profile.png" width="240" alt="A babysitter's profile with a form for sending a request"> |
+
+| Choosing a day | My profile (babysitter) | Requests received (babysitter) |
+|---|---|---|
+| <img src="docs/sketches/S3-choose-day.png" width="240" alt="The day list, open below its field"> | <img src="docs/sketches/S7-my-profile.png" width="240" alt="Profile form with a choice of badge shape and color"> | <img src="docs/sketches/S8-requests.png" width="240" alt="Requests that are waiting, accepted and expired"> |
+
+All the screens and the flow between them are in the [design document](docs/DESIGN.md).
+
+## AI search
+
+A parent can write one sentence instead of filling in the form, for example "Need a babysitter in Holon tomorrow 20:00-23:00", in Hebrew.
+
+- **The AI only fills in the form.** The parent checks the details, can change them, and presses search. The AI never searches or sends anything by itself.
+- **It does not guess.** A detail that is missing from the sentence stays empty, and the parent is asked to fill it in.
+- **The app works without it.** If the AI fails or takes more than 10 seconds, the regular search is still there.
+- **It is measured.** A set of 13 example sentences checks its accuracy. The target is at least 9 fully correct.
+
+## Technology
+
+| Part | Choice |
+|---|---|
+| Screens and server | Next.js with TypeScript |
+| Database and sign-in | Supabase (PostgreSQL) |
+| AI | Gemini API, a Flash-Lite model |
+| Checks | ESLint, TypeScript, Vitest, Playwright, GitHub Actions |
+| Hosting | Vercel, planned as the last step |
+
+```mermaid
+flowchart LR
+  U["Browser"] --> S["Next.js server"]
+  S --> D[("Supabase database")]
+  S --> A["Gemini AI"]
+```
+
+Everything uses free plans. The reasons for each choice, the alternatives and the data model are in the [architecture document](docs/ARCHITECTURE.md).
+
+## Privacy and safety
+
+- A phone number and a babysitter's last name are hidden until she accepts a request. The database enforces this, not only the screen.
+- Parents see a babysitter's age, never her date of birth.
+- The database prevents two accepted bookings for the same babysitter at the same time.
+- The app stores no separate information about children, and asks parents not to write names or phone numbers in the AI search.
+- All data in this repository is invented. Passwords and keys are never saved here.
+
+**Known limits:** the app does not verify identity or age, and notices appear only inside the app.
+
+## Testing
+
+Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests will be written from them:
+
+- Unit tests for time rules, form checks and AI answers.
+- Tests against a real test database for access rules, phone privacy and double booking.
+- Browser tests for the full scenario, with a fake AI.
+- For the most critical rules, the rule is broken on purpose once, to prove that a test catches it.
+
+## How the project is built
+
+The project is developed with Claude Code, an AI coding agent. The owner makes the product decisions and approves every merge.
+
+- The documents come before the code, and the owner approved them.
+- [CLAUDE.md](CLAUDE.md) holds the rules the agent follows.
+- The [audit trail](docs/AUDIT_TRAIL.md) records what was asked, what was done, how it was checked and what the owner decided, including ideas that were rejected.
+
+| Stage | State |
+|---|---|
+| Documents and screen sketches | Ready |
+| Project setup and automated checks | Not started |
+| Sign-up, profile, search and requests | Not started |
+| AI search, full check and deployment | Not started |
+
+## Documents
+
+| Document | What it answers |
+|---|---|
+| [Project brief](docs/PROJECT_BRIEF.md) | Why the project exists, and for whom |
+| [Product requirements](docs/PRD.md) | What is built, the decisions and the work plan |
+| [Specification](docs/SPEC.md) | How everything behaves, exactly |
+| [Design](docs/DESIGN.md) | Screens, flow and sketches |
+| [Architecture](docs/ARCHITECTURE.md) | Technology, data model, security and the AI |
+| [Neighborhoods](docs/NEIGHBORHOODS.md) | The neighborhood list and its sources |
+| [Audit trail](docs/AUDIT_TRAIL.md) | A log of the work, written as it happens |
+
+## Running the project
+
+There is no code to run yet. Installation, setup and test commands will be added here together with the first code.
