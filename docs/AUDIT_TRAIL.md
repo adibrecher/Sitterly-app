@@ -215,4 +215,4 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Actions, changed files, branch: `SPEC.md` (evaluation table, AC3.10) and `DESIGN.md` (cancellation notice), on `claude/project-thread-vuf879`.
 - Decisions, alternatives and reasons: translating the inputs themselves was rejected, because it would not test what parents really write. `NEIGHBORHOODS.md` stays in Hebrew, because it is the list shown on screen; it already says so in English.
 - Verification (commands, real output, screenshots): a script confirmed that all 13 Hebrew sentences are identical to the ones before the change.
-- Owner review: pending
+- Owner review: accepted; the owner approved merging pull request 2 into `main` (`a31ccfd`)
