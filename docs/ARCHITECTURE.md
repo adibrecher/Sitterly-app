@@ -5,13 +5,13 @@
 ## Stack
 | Part | Proposal | Why | Free-tier limits to know |
 |---|---|---|---|
-| Screens and server | Next.js with TypeScript | One project for both; types catch mistakes early | Open source |
+| Screens and server | Next.js with TypeScript | One project for both; types catch mistakes early; the screens are in React, which is the shortest way to a store app later (React Native) | Open source |
 | Database and sign-in | Supabase (PostgreSQL) | Relational data, built-in sign-in, access rules inside the database | 500 MB, 2 active projects; [pauses after a week without activity](https://supabase.com/pricing.md) and is resumed by hand |
 | Hosting | Vercel Hobby | Simple with Next.js | [Free with monthly limits](https://vercel.com/docs/plans/hobby); meant for personal projects |
 | AI | Gemini API, a Flash-Lite model | Small task that needs low cost and a quick answer | [Free tier available](https://aistudio.google.com/docs/pricing); the quota is shown in the account |
 | Checks | ESLint, TypeScript, Vitest, Playwright, GitHub Actions | Cover rules, database and full flow | Free for public repositories |
 
-**Alternatives considered:** a separate frontend and backend (more to build and deploy); SQLite (simple locally, but Vercel does not keep local files); a language model on our own server (no free, reliable hosting).
+**Alternatives considered:** Django (the owner knows Python, but its screens would have to be rewritten for a store app); FastAPI with React (two projects to build and connect); SQLite (simple locally, but Vercel does not keep local files); a language model on our own server (no free, reliable hosting).
 
 ## Request cycle
 ```mermaid
