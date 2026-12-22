@@ -13,7 +13,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC1.3** The role cannot be changed after sign-up. A parent cannot open babysitter screens or perform babysitter actions, and the reverse, even by calling the server directly.
 
 ### C2 Babysitter profile
-- **AC2.1** A babysitter can save area (from the list, D3), years of experience (whole number, 0 to 60), description (up to 300 characters) and hourly rate (whole shekels, 1 to 500).
+- **AC2.1** A babysitter can save area (from the list, D3), years of experience (whole number, 0 to 60), description (up to 300 characters) and hourly rate (whole shekels, 1 to 300).
 - **AC2.2** A babysitter can add and delete free hours: date, start and end (D2). If the end time is not later than the start time, it means the next day (20:00 to 00:30 is valid). Identical start and end times are rejected.
 - **AC2.3** Free hours that have already started, or that overlap or touch existing ones, are rejected with an explanation.
 - **AC2.4** Free hours containing an accepted booking cannot be deleted.

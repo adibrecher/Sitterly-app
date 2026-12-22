@@ -68,4 +68,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Approved as drafted, after an explanation: the optional note on a request (AC4.1) and the expiry of unanswered requests (AC4.7).
   - Product summary, approved as drafted: the demo scenario, the out-of-scope list (its heading stays "Out of scope"), and what to drop first if time is short.
   - Sign-up (AC1.1 to AC1.3), approved as drafted, including the self-declared age and the fixed account type.
+  - Hourly rate (AC2.1), changed by the owner: 1 to 300 shekels instead of 1 to 500, because 500 is not a realistic rate.
 - Owner review: in progress
