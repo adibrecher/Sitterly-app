@@ -18,7 +18,7 @@ Only these four are built. Anything else needs the owner's approval.
 Quality requirements: Hebrew and right to left, works on a phone and a computer, clear loading, empty and error messages, labels on all fields, no paid services.
 
 ## Decisions
-The last column is filled in only where the owner changed the draft.
+The last column is filled in only where the owner changed the draft. Decisions can change again as the work moves forward.
 
 | # | Question | Answer in the draft | Why | What the owner changed |
 |---|---|---|---|---|

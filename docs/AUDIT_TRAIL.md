@@ -228,3 +228,9 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons: the first plan was twice a week. The Supabase documentation speaks of a few requests a day, so the agent changed it to every day and told the owner.
 - Failures, limitations and open risks: Supabase does not promise that automatic requests are enough. This can be checked only after more than a week without other use.
 - Owner review: accepted, including the daily run
+
+## 2026-12-22: the plan can change
+- Intent and why: the owner asked to state that the work is dynamic, and that the architecture, the components and the decisions can change.
+- Commit before the run (SHA and message): `207a077` "Log that the owner accepted the daily job".
+- Actions, changed files, branch: a short statement in `README.md`, `ARCHITECTURE.md`, `PRD.md` and `CLAUDE.md`, on `claude/project-thread-vuf879`.
+- Owner review: pending

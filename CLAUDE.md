@@ -15,6 +15,8 @@ Sitterly is a web app that helps parents find an available babysitter, and helps
 
 Point to these files instead of copying them here. If they conflict with each other or with a request, stop and ask.
 
+The work is iterative: the architecture, the components and the decisions can change. When building shows that something should change, say so and suggest it. Change it only after the owner decides, then update the documents and the audit trail.
+
 ## Working with the owner
 - Talk to the owner in Hebrew, briefly and simply. The owner is new to Git: explain each Git step in one plain sentence.
 - Code, comments, commits and documentation are in English. Text on the app's screens is in Hebrew, right to left.

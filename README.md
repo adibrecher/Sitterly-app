@@ -100,6 +100,8 @@ Every feature has numbered acceptance criteria in the [specification](docs/SPEC.
 
 The project is developed with Claude Code, an AI coding agent. The owner makes the product decisions and approves every merge.
 
+The work is iterative. The architecture, the components and the decisions can change as the project moves forward and teaches us more. Every change is decided by the owner and recorded in the audit trail with its reason.
+
 - The documents come before the code, and the owner approved them.
 - [CLAUDE.md](CLAUDE.md) holds the rules the agent follows.
 - Before every pull request, a [skill](.claude/skills/merge-pack/SKILL.md) gathers the evidence that the change is ready, and a [reviewer agent](.claude/agents/reviewer.md) that did not write the change checks it.
