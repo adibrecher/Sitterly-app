@@ -41,7 +41,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC4.9** Until the start time, either side of an accepted booking can cancel it, after confirming (D6). It is cancelled immediately, without the other side's approval, and its status is *cancelled*. Nobody else can cancel it. A cancelled booking cannot be restored; the parent can send a new request.
 - **AC4.10** After a cancellation, the hours appear in search again if the free hours still exist. Pending requests that were locked only because of that booking can be accepted again (D5).
 - **AC4.11** The next time the other side opens or reloads the app, a notice says which booking was cancelled (date and hours). It stays until they close it, and then does not return. The side that cancelled gets no notice. Nothing is sent outside the app.
-- **AC4.12** After a cancellation, the app no longer shows either side the other's phone number.
+- **AC4.12** A phone number is shown only inside an accepted booking: for the parent in *My requests* (S6), for the babysitter in *Requests received* (S8). Cancelling a booking hides the phone in that booking. Another accepted booking between the same two people still shows it.
 
 ### Every screen
 - **AC5.1** Hebrew, right to left, usable at 360 pixels wide without sideways scrolling.
