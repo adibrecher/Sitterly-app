@@ -29,6 +29,8 @@ Point to these files instead of copying them here. If they conflict with each ot
 6. Add an entry to `docs/AUDIT_TRAIL.md` while the work is happening. Never backfill or invent entries.
 7. Open a pull request. The owner decides on the merge.
 
+When the owner changes a document, update the date in the status line at its top.
+
 After two failed attempts at the same fix: stop, write down what was learned, and ask.
 
 ## Commands

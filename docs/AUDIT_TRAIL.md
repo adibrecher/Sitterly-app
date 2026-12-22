@@ -217,4 +217,4 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Commit before the run (SHA and message): `1c75299` "Remove notes about technologies that did not change".
 - Actions, changed files, branch: in `PRD.md` the decisions table now shows the answer from the draft and, separately, what the owner changed. Similar notes were removed from `PROJECT_BRIEF.md`, `ARCHITECTURE.md` and the entries above on decisions D1 to D8 and on the document review. On `claude/project-thread-vuf879`.
 - Decisions, alternatives and reasons: changes, additions, and reviews of new work such as the sketches stay. The removed lines can still be seen in the Git history. No behavior changed.
-- Owner review: pending
+- Owner review: accepted. The removed lines stay out, and the status line at the top of each document stays. New rule in `CLAUDE.md`: when the owner changes a document, the date in its status line is updated.
