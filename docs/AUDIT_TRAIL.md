@@ -57,3 +57,13 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Failures, limitations and open risks: the documents as a whole are not approved. They contain smaller details the owner has not been asked about one by one.
 - Owner review: D1 to D8 answered by the owner; approval of the full documents is pending
 - Next step: the owner reviews the documents. No application code before that.
+
+## 2026-12-22: owner review of the documents
+- Intent and why: the owner asked to go through the documents before approving them.
+- Specification / acceptance criteria: every detail in `PRD.md`, `SPEC.md` and `DESIGN.md` that D1 to D8 did not cover is explained and confirmed or changed.
+- Context and constraints given to the agent: one short part at a time, in simple Hebrew; no code.
+- Commit before the run (SHA and message): `58f333f` "Close the log entry for decisions D1 to D8".
+- Plan, and who approved it: product summary, sign-up, profile, search, requests and cancellation, screens. The owner asked for the walk-through; the order is the agent's.
+- Decisions, alternatives and reasons:
+  - Approved as drafted, after an explanation: the optional note on a request (AC4.1) and the expiry of unanswered requests (AC4.7).
+- Owner review: in progress
