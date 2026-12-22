@@ -76,5 +76,6 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Where the phone appears (AC4.12), decided by the owner: only inside an accepted booking, so cancelling one booking hides it there, and another accepted booking still shows it. The draft did not cover two bookings between the same people.
   - Requests and cancellation (AC4.1 to AC4.12), the rest approved as drafted. Added after the owner's approval: AC4.13, a pending request is locked when its free hours are deleted. The draft did not cover this case.
   - First name on the babysitter's own profile screen (AC2.6, S7), added after the owner asked for it. The owner decided that it cannot be edited after the account is created.
-  - The owner asked for an optional neighborhood next to the city in search. Its details are being settled before it is written into the documents.
+  - The owner asked for an optional neighborhood next to the city in search. The owner decided: it only puts matching babysitters first and never hides others (rejected: showing only that neighborhood); it is chosen from a fixed list (rejected: free text); it is optional for babysitters (rejected: required). Written as AC2.7 and AC3.9. The list itself is still open.
+  - Neighborhoods are an approved addition to the scope in D1.
 - Owner review: in progress

@@ -11,8 +11,8 @@ Only these four are built. Anything else needs the owner's approval.
 | ID | Capability | Includes |
 |---|---|---|
 | C1 | Sign-up | Email and password, choosing parent or babysitter, first name, phone, 18+ declaration |
-| C2 | Babysitter profile | Area, years of experience, short description, hourly rate, free hours |
-| C3 | Search | By area, date and hours; last, also by a free Hebrew sentence using AI |
+| C2 | Babysitter profile | Area, optional neighborhood, years of experience, short description, hourly rate, free hours |
+| C3 | Search | By area, date and hours, with an optional neighborhood that is shown first; last, also by a free Hebrew sentence using AI |
 | C4 | Booking request | One date and hours; accept or decline; phones shown to both after acceptance; either side can cancel an accepted booking, and the other side sees a notice inside the app (addition approved in D6) |
 
 Quality requirements: Hebrew and right to left, works on a phone and a computer, clear loading, empty and error messages, labels on all fields, no paid services.
