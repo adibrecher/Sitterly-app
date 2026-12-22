@@ -5,7 +5,7 @@ export default function WelcomePage() {
     <main className={styles.main}>
       <div className={styles.card}>
         <h1 className={styles.name}>Sitterly</h1>
-        <p className={styles.sentence}>מוצאים שמרטפית פנויה, שולחים בקשה ומקבלים תשובה.</p>
+        <p className={styles.sentence}>מוצאים בייביסיטר בלי לשאול את כל השכונה. מחפשים, שולחים בקשה, ויוצאים.</p>
       </div>
     </main>
   );

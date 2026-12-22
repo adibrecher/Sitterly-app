@@ -6,7 +6,7 @@ const fredoka = Fredoka({ subsets: ["hebrew", "latin"] });
 
 export const metadata: Metadata = {
   title: "Sitterly",
-  description: "מוצאים שמרטפית פנויה, שולחים בקשה ומקבלים תשובה.",
+  description: "מוצאים בייביסיטר בלי לשאול את כל השכונה. מחפשים, שולחים בקשה, ויוצאים.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
