@@ -8,7 +8,7 @@
 .card {
   width: 100%;
   max-width: 28rem;
-  padding: 3rem 1.5rem;
+  padding: 3rem 1rem;
   border-radius: 2.25rem;
   background: var(--pink);
   text-align: center;
@@ -20,9 +20,17 @@
   font-weight: 600;
 }
 
-.sentence {
-  margin: 0.75rem 0 0;
+.sentences {
+  margin-top: 0.75rem;
   font-size: 1.25rem;
   line-height: 1.5;
   text-wrap: balance;
+}
+
+.sentences p {
+  margin: 0;
+}
+
+.sentences p + p {
+  margin-top: 0.5rem;
 }

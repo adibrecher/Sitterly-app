@@ -19,7 +19,7 @@ The work is iterative: the architecture, the components and the decisions can ch
 
 ## Working with the owner
 - Talk to the owner in Hebrew, briefly and simply. The owner is new to Git: explain each Git step in one plain sentence.
-- Code, comments, commits and documentation are in English. Text on the app's screens is in Hebrew, right to left.
+- Code, comments, commits and documentation are in English. Text on the app's screens is in Hebrew, right to left. Write "בייביסיטר", and put each sentence on its own line (see `docs/DESIGN.md`).
 - Product decisions, starting to code, and merging need the owner's explicit approval.
 
 ## Workflow for every task
