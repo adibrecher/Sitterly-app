@@ -19,7 +19,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC2.4** Free hours containing an accepted booking cannot be deleted.
 - **AC2.5** A babysitter appears in search only after the profile is complete.
 - **AC2.6** The babysitter's own profile screen (S7) shows the first name given at sign-up. It cannot be edited after the account is created.
-- **AC2.7** A babysitter can also choose a neighborhood from a fixed list for the chosen city, or choose "other" and type a name. It is optional: a profile without one is still complete and appears in search.
+- **AC2.7** A babysitter can also choose a neighborhood from the fixed list for the chosen city ([NEIGHBORHOODS.md](NEIGHBORHOODS.md)), or choose "other" and type a name. It is optional: a profile without one is still complete and appears in search.
 
 ### C3 Search
 - **AC3.1** Given an area, date and hours, results are exactly the babysitters in that area who have one block of free hours covering the whole request (D4) and no accepted booking that overlaps it.
