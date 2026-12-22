@@ -19,7 +19,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC2.4** Free hours containing an accepted booking cannot be deleted.
 - **AC2.5** A babysitter appears in search only after the profile is complete.
 - **AC2.6** The babysitter's own profile screen (S7) shows the first name given at sign-up. It cannot be edited after the account is created.
-- **AC2.7** A babysitter can also choose a neighborhood from a fixed list for the chosen city. It is optional: a profile without one is still complete and appears in search.
+- **AC2.7** A babysitter can also choose a neighborhood from a fixed list for the chosen city, or choose "other" and type a name. It is optional: a profile without one is still complete and appears in search.
 
 ### C3 Search
 - **AC3.1** Given an area, date and hours, results are exactly the babysitters in that area who have one block of free hours covering the whole request (D4) and no accepted booking that overlaps it.
@@ -30,7 +30,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC3.6** Details the sentence does not give stay empty, and the parent is asked to fill them in. They are never guessed.
 - **AC3.7** If the AI fails, takes longer than 10 seconds or returns an invalid answer, the parent sees "smart search is unavailable, use the regular search", and the form keeps working.
 - **AC3.8** A sentence longer than 300 characters is rejected before it reaches the AI. Each user has at most 20 AI searches a day.
-- **AC3.9** The parent can also choose a neighborhood from the list of the chosen city. It is optional and never removes results: babysitters from that neighborhood come first, then the rest of the city, including those with no neighborhood. Inside each group the order of AC3.2 applies.
+- **AC3.9** The parent can also choose a neighborhood from the list of the chosen city, or type one under "other". Typed names match when they are the same apart from spaces and hyphens; a spelling difference does not match. The neighborhood is optional and never removes results: babysitters from that neighborhood come first, then the rest of the city, including those with no neighborhood. Inside each group the order of AC3.2 applies.
 
 ### C4 Booking request
 - **AC4.1** A parent can send a request for the searched hours, with an optional note of up to 200 characters. Its status is *pending*.
