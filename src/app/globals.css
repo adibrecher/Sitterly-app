@@ -1,0 +1,19 @@
+/* Colors of the approved sketches, see docs/DESIGN.md. */
+:root {
+  --background: #faf5ef;
+  --pink: #f6d5dc;
+  --pink-strong: #efb3c0;
+  --text: #43302a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
