@@ -23,7 +23,7 @@ Each has a suggested answer so the work can start quickly. A decision is final o
 | # | Question | Suggested answer | Why | Owner's decision |
 |---|---|---|---|---|
 | D1 | Are the four capabilities above the full scope? | Yes | A small scope that can be built and tested well | **Yes** (2026-12-22). Only these four; AI search is a required part of C3; no ratings |
-| D2 | How does a babysitter enter free hours? | Date plus start and end time, one at a time | A weekly timetable takes longer to build and test | |
+| D2 | How does a babysitter enter free hours? | Date plus start and end time, one at a time | A weekly timetable takes longer to build and test | **Yes** (2026-12-22). Specific date with start and end time, added one at a time |
 | D3 | What is an "area"? | One city from a fixed list of ten | Easy to search and for AI to match; no addresses stored | |
 | D4 | Is the free time required to cover the whole request? | Yes, full cover only | Clear results, no partial matches to explain | |
 | D5 | What happens to other requests for the same hours after one is accepted? | They stay visible but can no longer be accepted; the parent sees "no longer available" | Prevents double booking without silent changes | |
