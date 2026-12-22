@@ -1,11 +1,9 @@
 # Project instructions for AI agents
 
-> DRAFT. The owner reviews and approves this file before the first agent run that writes code.
-
 ## Purpose and current stage
 Sitterly is a web app that helps parents find an available babysitter, and helps babysitters find work. It is a personal project for a course on LLM-augmented software development, so the engineering process counts as well as the product.
 
-**Current stage: documents and design. No application code until the owner approves the PRD, SPEC, DESIGN and ARCHITECTURE files.**
+**Current stage: design sketches. The documents were approved on 2026-12-22. No application code until the owner separately approves starting to code.**
 
 ## Source of truth
 - Why and for whom: `docs/PROJECT_BRIEF.md`

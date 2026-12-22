@@ -1,6 +1,6 @@
-# Architecture proposal
+# Architecture
 
-**Status:** DRAFT. The owner approved the stack and the hosting (decisions D7 and D8 in [PRD.md](PRD.md)); the rest of this file is not approved yet. Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
+**Status:** APPROVED by the owner on 2026-12-22 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
 
 ## Stack
 | Part | Proposal | Why | Free-tier limits to know |

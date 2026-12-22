@@ -1,6 +1,6 @@
 # Product requirements: Sitterly
 
-**Status:** DRAFT. Decisions D1 to D8 are settled; the document as a whole is not yet approved by the owner. Framing is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md); exact behavior is in [SPEC.md](SPEC.md).
+**Status:** APPROVED by the owner on 2026-12-22. Framing is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md); exact behavior is in [SPEC.md](SPEC.md).
 
 ## Core scenario (the demo)
 A parent needs someone tomorrow evening from 20:00 to 23:00. They search, see who is free, open a profile and send a request. The babysitter accepts. Both now see each other's phone number and continue by phone.
@@ -35,7 +35,7 @@ Each has a suggested answer so the work can start quickly. A decision is final o
 Mark an item only when it is really finished.
 
 **Stage 1: documents, design, setup**
-- [ ] Owner answers D1 to D8 and approves the documents
+- [x] Owner answers D1 to D8 and approves the documents
 - [ ] Sketches of the screens are reviewed
 - [ ] Project created; lint, type check, tests and CI run on an empty app
 

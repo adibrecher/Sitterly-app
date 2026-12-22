@@ -86,4 +86,8 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - AI evaluation, decided by the owner before any AI code exists: one sentence with a neighborhood added (13 in total), and the target lowered from 10 of 12 to 9 of 13. The agent recommended 10 of 13. The owner's reason: parents usually write the city, and they check the form before searching.
   - Flow diagram in `DESIGN.md` redrawn at the owner's request so the parts are named: screen numbers, main screen per role, and results separated from screens. No behavior changed. Rendered locally with Mermaid to check it.
   - New babysitter, decided by the owner: she lands on her profile (S7) and cannot use other screens until every field marked with an asterisk is filled in (AC2.8). The required fields are the ones already needed for a complete profile; neighborhoods and free hours are not required.
-- Owner review: in progress
+  - The same free hours apply to all of a babysitter's cities (AC2.2), decided by the owner.
+- Verification (commands, real output, screenshots): documents only, no automated checks exist yet.
+- Failures, limitations and open risks: neighborhood lists for four cities rely on non-municipal sources (see `NEIGHBORHOODS.md`).
+- Owner review: accepted. The owner approved the screens and all the documents.
+- Next step: create `main` from the approved documents, then sketch S3, S4, S5 and S8. Starting to code needs a separate approval.

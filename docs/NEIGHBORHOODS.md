@@ -1,6 +1,6 @@
 # Neighborhoods by city
 
-**Status:** checked against the sources below on 2026-12-22 at the owner's request; the owner has not reviewed the result yet.
+**Status:** checked against the sources below on 2026-12-22 at the owner's request, and approved with the other documents.
 
 The values behind AC2.7 and AC3.9 in [SPEC.md](SPEC.md). Names are in Hebrew because they appear on screen. This is a list of residential neighborhoods, not an official register: industrial and business areas are left out, spelling is unified, and anything missing can be typed under "other". Sources differ in quality, so each city names its own.
 

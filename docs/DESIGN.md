@@ -1,6 +1,6 @@
 # Design: screens and flows
 
-**Status:** DRAFT, not yet approved by the owner. Behavior is defined in [SPEC.md](SPEC.md).
+**Status:** APPROVED by the owner on 2026-12-22. Behavior is defined in [SPEC.md](SPEC.md).
 
 ## Principles
 One main action per screen, plain Hebrew, large buttons, phone first. After every action, the screen says what happened and what comes next.

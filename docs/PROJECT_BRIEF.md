@@ -1,6 +1,6 @@
 # Project brief: Sitterly
 
-**Status:** DRAFT, not yet approved by the owner.
+**Status:** APPROVED by the owner on 2026-12-22.
 **Submission deadline:** 2027-01-18.
 
 ## Problem statement
@@ -33,6 +33,6 @@ Shown end to end, with invented data:
 ## Out of scope
 Recurring bookings, ratings and reviews, chat, payments, maps, photos, identity verification, notifications outside the app, admin screens, store apps, and babysitters under 18.
 
-## Assumptions to confirm
+## Assumptions (confirmed by the owner)
 - Users are 18 or older and declare it when they sign up. The app does not check it.
 - The two sides settle payment and details by phone, outside the app.
