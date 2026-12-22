@@ -207,3 +207,15 @@ Recorded afterwards from the owner's own account, because there was no repositor
 
 ## 2026-12-22: technology re-check
 - Re-checked the technology choices in a new conversation; no changes.
+
+## 2026-12-22: stronger checks before a merge
+- Intent and why: the owner asked whether the planned checks are good and sufficient for what the course describes. A comparison with the project guide and lesson 8 found five gaps.
+- Specification / acceptance criteria: the validation approach in `SPEC.md`; no acceptance criterion changed.
+- Context and constraints given to the agent: documents and agent instructions only, no application code, no merge.
+- Commit before the run (SHA and message): `2e8e438` "Log the re-check of the checks and hosting".
+- Plan, and who approved it: the agent listed the five gaps and where each one would go, and the owner approved. The owner decided that the evidence for a merge is written through a skill. The plan had a separate pull request template.
+- Actions, changed files, branch: test-first rule and the step before a pull request in `CLAUDE.md`; new `.claude/agents/reviewer.md` and `.claude/skills/merge-pack/SKILL.md`; a table with a test for each criterion in `SPEC.md`; branch protection as a task in `PRD.md`; `README.md`. On `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: the reviewer can only read files, so it cannot change what it reviews. The kind of test for each criterion is the agent's proposal.
+- Verification (commands, real output, screenshots): a script compared the criteria in `SPEC.md` with the new table: 38 criteria, 38 in the table, none missing or repeated. No other checks exist yet.
+- Failures, limitations and open risks: branch protection is not on yet. It waits until the automatic checks exist. The skill and the reviewer have not been used on a real change yet.
+- Owner review: pending

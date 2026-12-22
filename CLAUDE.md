@@ -24,10 +24,10 @@ Point to these files instead of copying them here. If they conflict with each ot
 1. Commit the current state before the agent run. If nothing changed, note the existing commit SHA instead.
 2. Read the relevant acceptance criteria. Propose a short plan and list assumptions. Wait for approval if the change is not trivial.
 3. Work on a branch. Keep `main` stable.
-4. Make one logical change per commit. The message says honestly what changed and why.
+4. Make one logical change per commit. The message says honestly what changed and why. Test first: write the test from the criterion in `docs/SPEC.md`, see it fail and commit it. Then write the code until it passes, and commit that. Put the criterion number in the test name, for example `AC2.3`.
 5. Run the checks and report the exact commands and their real output.
 6. Add an entry to `docs/AUDIT_TRAIL.md` while the work is happening. Never backfill or invent entries. Log changes, additions and new remarks in full. If the owner re-checks something and it stays as written, log one short line only, for example: "Re-checked the technology choices in a new conversation; no changes." Never write "approved" for content the owner wrote earlier and just went over again.
-7. Open a pull request. The owner decides on the merge.
+7. Before every pull request, run the `merge-pack` skill (`.claude/skills/merge-pack/SKILL.md`). It runs the checks and the `reviewer` agent (`.claude/agents/reviewer.md`) and writes the evidence into the pull request. The owner decides on the merge.
 
 When the owner changes a document, update the date in the status line at its top.
 

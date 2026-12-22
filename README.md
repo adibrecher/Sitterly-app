@@ -94,6 +94,7 @@ Every feature has numbered acceptance criteria in the [specification](docs/SPEC.
 - Tests against a real test database for access rules, phone privacy and double booking.
 - Browser tests for the full scenario, with a fake AI.
 - For the most critical rules, the rule is broken on purpose once, to prove that a test catches it.
+- Each test is written before the code, and a table in the specification shows which test covers each criterion.
 
 ## How the project is built
 
@@ -101,6 +102,7 @@ The project is developed with Claude Code, an AI coding agent. The owner makes t
 
 - The documents come before the code, and the owner approved them.
 - [CLAUDE.md](CLAUDE.md) holds the rules the agent follows.
+- Before every pull request, a [skill](.claude/skills/merge-pack/SKILL.md) gathers the evidence that the change is ready, and a [reviewer agent](.claude/agents/reviewer.md) that did not write the change checks it.
 - The [audit trail](docs/AUDIT_TRAIL.md) records what was asked, what was done, how it was checked and what the owner decided, including ideas that were rejected.
 
 | Stage | State |
