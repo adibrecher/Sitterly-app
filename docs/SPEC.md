@@ -70,7 +70,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). Rules that must hold: access rules are e
 For AC3.1, AC4.4 and AC4.6, break the rule on purpose once, confirm that a test fails, restore it, and record both outputs in the audit trail.
 
 ### Test for each criterion
-Every test has the criterion number in its name. The test column is filled in when the test is written. An empty cell means the criterion is not covered yet.
+Every test has the criterion number in its name. The test column is filled in when the test is written. An empty cell means the criterion is not covered yet. A unit test, `tests/unit/spec-table.test.ts`, checks that this table has every criterion and that the files in it exist.
 
 | Criterion | Kind of test | Test |
 |---|---|---|
@@ -102,7 +102,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.11 | database, browser | |
 | AC4.12 | database, browser | |
 | AC4.13 | database, browser | |
-| AC5.1 | browser at 360 pixels, owner's walk-through | |
+| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts` (welcome screen only) |
 | AC5.2 | browser, owner's walk-through | |
 
 ### AI evaluation set

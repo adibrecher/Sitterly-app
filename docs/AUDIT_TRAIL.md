@@ -234,3 +234,15 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Commit before the run (SHA and message): `207a077` "Log that the owner accepted the daily job".
 - Actions, changed files, branch: a short statement in `README.md`, `ARCHITECTURE.md`, `PRD.md` and `CLAUDE.md`, on `claude/project-thread-vuf879`.
 - Owner review: accepted
+
+## 2026-12-22: first code, an empty app with checks
+- Intent and why: have a small app that runs, with checks that work, before building any feature.
+- Specification / acceptance criteria: stage 1 in `PRD.md`; screen S1 in `DESIGN.md`; AC5.1 for this screen only.
+- Context and constraints given to the agent: no sign-up, search, database or account in this step.
+- Commit before the run (SHA and message): `43a3a4f` "Log that the owner accepted the wording".
+- Plan, and who approved it: an empty Next.js app, one Hebrew welcome page and automatic checks. The owner approved starting to code.
+- Actions, changed files, branch: project setup, tests, welcome screen and `.github/workflows/checks.yml`, in separate commits, on `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: the sentence on the screen is the agent's proposal. The sign-up button and the sign-in link of S1 are left out until sign-up exists, so that nothing leads to a missing page. Next.js can write its own instruction file for agents; this is turned off, so that `CLAUDE.md` stays the only one.
+- Verification (commands, real output, screenshots): before the code, `npm run test:e2e` gave 4 failed and 2 passed. After it: `npm run lint` and `npm run typecheck` without errors, `npm run test:unit` 3 passed, `npm run test:e2e` 6 passed. Broken on purpose: a card 500 pixels wide failed the sideways scroll test (expected at most 360, received 524), and a criterion removed from the table in `SPEC.md` failed the unit test. Both were restored. Looked at screenshots at 360 and 1280 pixels.
+- Failures, limitations and open risks: on a wide screen one word was left alone on a second line; fixed. The colors and the font were checked by eye only.
+- Owner review: pending

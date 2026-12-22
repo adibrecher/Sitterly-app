@@ -2,7 +2,7 @@
 
 A web app that helps parents find and book available babysitters.
 
-> **Status, 22 December 2026:** the documents and the screen sketches are ready. No application code has been written yet, so there is nothing to run. This page describes the planned product and is updated as the work moves forward.
+> **Status, 22 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app itself has only a welcome screen so far. This page describes the planned product and is updated as the work moves forward.
 
 Sitterly is a personal project for the Vibe Coding course. Submission date: 18 January 2027.
 
@@ -110,7 +110,7 @@ The work is iterative. The architecture, the components and the decisions can ch
 | Stage | State |
 |---|---|
 | Documents and screen sketches | Ready |
-| Project setup and automated checks | Not started |
+| Project setup and automated checks | Ready, except branch protection |
 | Sign-up, profile, search and requests | Not started |
 | AI search, full check and deployment | Not started |
 
@@ -128,4 +128,23 @@ The work is iterative. The architecture, the components and the decisions can ch
 
 ## Running the project
 
-There is no code to run yet. Installation, setup and test commands will be added here together with the first code.
+You need [Node.js](https://nodejs.org) 22 or newer. No account or key is needed yet.
+
+```
+npm ci
+npm run dev
+```
+
+Then open http://localhost:3000. So far there is only a welcome screen.
+
+To run the checks:
+
+```
+npm run lint
+npm run typecheck
+npm run test:unit
+npx playwright install chromium
+npm run test:e2e
+```
+
+The Playwright line downloads the test browser and is needed only once. GitHub runs the same checks on every pull request.
