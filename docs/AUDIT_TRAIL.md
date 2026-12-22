@@ -48,4 +48,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - D1: the four capabilities are the full scope, AI search is required, no ratings. Rejected: AI search only if time allows.
   - D2: free hours are entered as a specific date with start and end time, one at a time. Rejected: a fixed weekly timetable, which takes longer to build and test.
   - D3: an area is one city from the fixed list of ten in `ARCHITECTURE.md`. Rejected: free text, because spelling differences would hide matching babysitters.
+  - D4: a babysitter appears in results only when free for the whole request. Rejected: partial matches, which would need explaining on the screen.
 - Owner review: in progress
