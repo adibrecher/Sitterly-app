@@ -14,7 +14,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 
 ### C2 Babysitter profile
 - **AC2.1** A babysitter can save one or more cities she can travel to (from the list, D3; at least one is required), years of experience (whole number, 0 to 60), description (up to 300 characters) and hourly rate (whole shekels, 1 to 300).
-- **AC2.2** A babysitter can add and delete free hours: date, start and end (D2). If the end time is not later than the start time, it means the next day (20:00 to 00:30 is valid). Identical start and end times are rejected. The same free hours apply to all the cities she chose.
+- **AC2.2** A babysitter can add and delete free hours: date, start and end (D2). If the end time is not later than the start time, it means the next day (20:00 to 00:30 is valid). Identical start and end times are rejected. The same free hours apply to all the cities she chose. She picks the date and hours the same way as a parent does (AC3.10).
 - **AC2.3** Free hours that have already started, or that overlap or touch existing ones, are rejected with an explanation.
 - **AC2.4** Free hours containing an accepted booking cannot be deleted.
 - **AC2.5** A babysitter appears in search only after the profile is complete.
@@ -29,10 +29,11 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC3.3** With no results, the screen says so and suggests changing the hours or area.
 - **AC3.4** City, date, start and end are required: without them the search does not run, and a message names what is missing. A start time in the past is rejected with a message.
 - **AC3.5** A Hebrew sentence is turned into area, neighborhood (if written), date, start and end. The parent sees them in the regular search form, can change them, and must press search. The AI never searches or sends anything itself.
-- **AC3.6** Details the sentence does not give stay empty, and the parent is asked to fill them in. They are never guessed. One exception: if the sentence names a neighborhood but no city, and the neighborhood is on the list of exactly one city, that city is filled in. If several cities have it, the city stays empty. The parent is responsible for checking the form before searching.
+- **AC3.6** Details the sentence does not give stay empty, and the parent is asked to fill them in. They are never guessed or rounded: an hour that is not in the list, such as 20:15, also stays empty. One exception: if the sentence names a neighborhood but no city, and the neighborhood is on the list of exactly one city, that city is filled in. If several cities have it, the city stays empty. The parent is responsible for checking the form before searching.
 - **AC3.7** If the AI fails, takes longer than 10 seconds or returns an invalid answer, the parent sees "smart search is unavailable, use the regular search", and the form keeps working.
 - **AC3.8** A sentence longer than 300 characters is rejected before it reaches the AI. Each user has at most 20 AI searches a day.
 - **AC3.9** The parent can also choose a neighborhood from the list of the chosen city, or type one under "other". Typed names match when they are the same apart from spaces and hyphens; a spelling difference does not match. The neighborhood is optional and never removes results: babysitters who marked that neighborhood come first, then the rest who chose the city, including those who marked no neighborhood. Inside each group the order of AC3.2 applies.
+- **AC3.10** The parent picks the date and hours and does not type them. The date opens a calendar in which past days are blocked. Start and end each open a list of the whole day in half-hour steps (00:00 to 23:30). The server rejects hours that are not on a half hour.
 
 ### C4 Booking request
 - **AC4.1** A parent can send a request for the searched hours, with an optional note of up to 200 characters. Its status is *pending*.

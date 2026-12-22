@@ -168,3 +168,13 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons: the agent drew the English version left to right, because English in a right-to-left layout is hard to read.
 - Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all five screens; a search for Hebrew letters in the sketch files found none.
 - Owner review: pending
+
+## 2026-12-22: picking the date and hours
+- Intent and why: the owner asked whether the parent picks the day and hours from something that opens. The specification did not say.
+- Specification / acceptance criteria: new AC3.10; AC2.2 and AC3.6 extended.
+- Commit before the run (SHA and message): `59b8b8a` "Log that age comes from a date of birth".
+- Plan, and who approved it: the agent proposed a calendar with past days blocked, half-hour steps, the same picker for babysitters, and an empty field when the AI finds an hour that is not in the list. The owner approved all of it.
+- Actions, changed files, branch: `SPEC.md`, `DESIGN.md`, two new images and three updated ones in `docs/sketches/`, on `claude/project-thread-vuf879`. The babysitter's age was added to the S4 and S5 images, as decided above.
+- Decisions, alternatives and reasons: the agent added that the server also rejects other hours, so the rule cannot be bypassed.
+- Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all seven images. December 2026 in the calendar starts on a Tuesday, as it should.
+- Owner review: pending for the images

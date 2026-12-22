@@ -56,7 +56,7 @@ A request shows the date, hours, first name, area of the search and note. Status
 Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with the owner. Record what changed.
 
 ### Sketches, version 3 (soft and round)
-**Status:** style and name badge accepted by the owner on 2026-12-22. Still open: when parents see a babysitter's last name and age. All names, numbers and texts are invented.
+**Status:** style and name badge accepted by the owner on 2026-12-22. Still open: where the babysitter enters her last name and date of birth (S2 or S7). All names, numbers and texts are invented.
 
 The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. Earlier color and style options are in the Git history, and the reasons are in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
 
@@ -65,3 +65,7 @@ Style: background `#FAF5EF`, leading pink `#F6D5DC` and `#EFB3C0`, dark brown te
 | S3 Search | S4 Results | S5 Babysitter profile | S7 My profile and free hours | S8 Requests received |
 |---|---|---|---|---|
 | ![S3](sketches/S3-search.png) | ![S4](sketches/S4-results.png) | ![S5](sketches/S5-profile.png) | ![S7](sketches/S7-my-profile.png) | ![S8](sketches/S8-requests.png) |
+
+| S3 Choosing a date | S3 Choosing a time |
+|---|---|
+| ![S3 date](sketches/S3-choose-date.png) | ![S3 time](sketches/S3-choose-time.png) |
