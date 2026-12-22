@@ -26,7 +26,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC3.4** A start time in the past is rejected with a message.
 - **AC3.5** A Hebrew sentence is turned into area, date, start and end. The parent sees them in the regular search form, can change them, and must press search. The AI never searches or sends anything itself.
 - **AC3.6** Details the sentence does not give stay empty, and the parent is asked to fill them in. They are never guessed.
-- **AC3.7** If the AI fails, takes longer than 8 seconds or returns an invalid answer, the parent sees "smart search is unavailable, use the regular search", and the form keeps working.
+- **AC3.7** If the AI fails, takes longer than 10 seconds or returns an invalid answer, the parent sees "smart search is unavailable, use the regular search", and the form keeps working.
 - **AC3.8** A sentence longer than 300 characters is rejected before it reaches the AI. Each user has at most 20 AI searches a day.
 
 ### C4 Booking request

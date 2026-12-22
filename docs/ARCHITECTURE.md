@@ -55,7 +55,7 @@ sequenceDiagram
 - **Input:** the sentence, the current date and time in Israel, and the list of cities.
 - **Output:** JSON with `is_search`, `area`, `date`, `start_time`, `end_time`. Unknown values are `null`.
 - **Checks:** exact structure, area in the list, real date and times. Otherwise the answer is discarded.
-- **Limits:** at most one retry, 8 seconds in total, and the limits in AC3.8.
+- **Limits:** at most one retry, 10 seconds in total, and the limits in AC3.8.
 - **Testing:** the model sits behind one function. Automated tests replace it with a fake that returns valid, invalid, empty and late answers.
 - **Prompt:** kept in the repository as a versioned file.
 - **Logs:** outcome, time and token use only. Never the sentence.
