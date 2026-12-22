@@ -66,6 +66,6 @@ Style: background `#FAF5EF`, leading pink `#F6D5DC` and `#EFB3C0`, dark brown te
 |---|---|---|---|---|
 | ![S3](sketches/S3-search.png) | ![S4](sketches/S4-results.png) | ![S5](sketches/S5-profile.png) | ![S7](sketches/S7-my-profile.png) | ![S8](sketches/S8-requests.png) |
 
-| S3 Choosing a date | S3 Choosing a time |
-|---|---|
-| ![S3 date](sketches/S3-choose-date.png) | ![S3 time](sketches/S3-choose-time.png) |
+| S3 Choosing a month | S3 Choosing a day | S3 Choosing a time |
+|---|---|---|
+| ![S3 month](sketches/S3-choose-month.png) | ![S3 day](sketches/S3-choose-day.png) | ![S3 time](sketches/S3-choose-time.png) |

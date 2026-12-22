@@ -178,4 +178,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons: the agent added that the server also rejects other hours, so the rule cannot be bypassed.
 - Verification (commands, real output, screenshots): rendered in Chromium, page width 390 on all seven images. December 2026 in the calendar starts on a Tuesday, as it should.
 - Owner feedback: did not want the hours to open over the whole page, and asked for a list that opens downward and scrolls. Changed in AC3.10 and `S3-choose-time.png` (commit before this run: `3d50a31`). Rendered in Chromium, page width 390; the list opened scrolled to 20:00. Opening at the chosen hour is the agent's addition.
+- Owner feedback: asked for the same with the date: a month field and a day field, each opening a list downward. This replaces the calendar in AC3.10 and the images (commit before this run: `e1f7934`). Rendered in Chromium, page width 390 on all eight images. How many months the list offers is not decided; the image shows twelve.
 - Owner review: pending for the images
