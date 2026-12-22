@@ -41,6 +41,7 @@ Mark an item only when it is really finished.
 - [ ] Branch protection on `main`, turned on by the owner in GitHub: merging only through a pull request, and only when the checks pass
 
 **Stage 2: the working product**
+- [ ] Right after the Supabase account is opened: a scheduled GitHub Actions job that keeps the free database awake (see [ARCHITECTURE.md](ARCHITECTURE.md))
 - [ ] Sign-up and roles
 - [ ] Profile and free hours
 - [ ] Regular search
@@ -68,6 +69,7 @@ If time is short, drop deployment first, then visual polish. Do not drop access 
 | The main product takes longer than planned | Little time for AI and checks before submission | Finish one path end to end first; cut in the order above |
 | AI misreads a date or city | Wrong results | The parent sees and can fix what was understood before searching |
 | Free AI quota runs out | No smart search in the demo | Regular search always works; check on the morning of the demo |
+| The free database pauses after a week without use | The app does not work when the lecturer opens it | A daily scheduled job; check on the morning of the demo |
 | A phone number leaks | Real harm to a user | Enforce access in the database, test it, use invented data only |
 
 ## To check with the lecturer

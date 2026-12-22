@@ -219,3 +219,12 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Verification (commands, real output, screenshots): a script compared the criteria in `SPEC.md` with the new table: 38 criteria, 38 in the table, none missing or repeated. No other checks exist yet. The `reviewer` agent read the change and found that five criteria (AC1.3, AC3.2, AC4.7, AC4.9, AC4.13) also need a browser test, that the documents were checked after the review instead of before it, and that the reviewer had no instructions for a change without criteria. All three were fixed. A second reading found that fixes were not committed before the next review, and that AC3.6 and AC4.4 also need a browser test. These were fixed too.
 - Failures, limitations and open risks: branch protection is not on yet. It waits until the automatic checks exist. The skill and the reviewer were used for the first time on this change, which has no code.
 - Owner review: accepted; the owner approved merging pull request 3 into `main` (`ac2138a`)
+
+## 2026-12-22: keep the free database awake
+- Intent and why: the owner asked for something that notices when the app has not been used for a week and wakes it, so that Supabase does not pause.
+- Commit before the run (SHA and message): `58e621f` "Log the merge of pull request 3".
+- Plan, and who approved it: the owner first thought of an agent. The agent suggested a scheduled job, because the action is always the same and needs no judgment. The owner agreed.
+- Actions, changed files, branch: a task and a risk in `PRD.md`, and a section in `ARCHITECTURE.md`, on `claude/project-thread-vuf879`. The job itself is written after the Supabase account is opened.
+- Decisions, alternatives and reasons: the first plan was twice a week. The Supabase documentation speaks of a few requests a day, so the agent changed it to every day and told the owner.
+- Failures, limitations and open risks: Supabase does not promise that automatic requests are enough. This can be checked only after more than a week without other use.
+- Owner review: pending
