@@ -22,3 +22,12 @@ test("AC5.1 the page does not scroll sideways", async ({ page }) => {
   }));
   expect(content).toBeLessThanOrEqual(screen);
 });
+
+test("S1 loads its style: a pink card with space on both sides", async ({ page }) => {
+  const card = page.getByRole("heading", { level: 1 }).locator("..");
+  await expect(card).toHaveCSS("background-color", "rgb(246, 213, 220)");
+  const box = await card.boundingBox();
+  const width = page.viewportSize()!.width;
+  expect(box!.x).toBeGreaterThan(0);
+  expect(box!.x + box!.width).toBeLessThan(width);
+});
