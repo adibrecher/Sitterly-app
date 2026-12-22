@@ -4,10 +4,10 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("S1 shows the name and says in one sentence what Sitterly does", async ({ page }) => {
+test("S1 shows the name and says in short what Sitterly does", async ({ page }) => {
   await expect(page).toHaveTitle("Sitterly");
   await expect(page.getByRole("heading", { level: 1, name: "Sitterly" })).toBeVisible();
-  await expect(page.getByText("מוצאים שמרטפית פנויה, שולחים בקשה ומקבלים תשובה.")).toBeVisible();
+  await expect(page.getByText("מוצאים בייביסיטר בלי לשאול את כל השכונה. מחפשים, שולחים בקשה, ויוצאים.")).toBeVisible();
 });
 
 test("AC5.1 the page is in Hebrew and right to left", async ({ page }) => {
