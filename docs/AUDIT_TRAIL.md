@@ -39,27 +39,25 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Next step: go through D1 to D8 with the owner, one question at a time, and update the documents.
 
 ## 2026-12-22: owner decisions D1 to D8
-- Intent and why: settle the open product decisions before design and code.
+- Intent and why: the owner went over decisions D1 to D8 again in a new conversation, to make sure that what was written earlier with Claude is correct, before design and code.
 - Specification / acceptance criteria: the decisions table in `PRD.md`.
 - Context and constraints given to the agent: one question at a time; update the documents according to the answers; no code.
 - Commit before the run (SHA and message): `78f127e` "Log the project background and the saving of the drafts".
 - Plan, and who approved it: the owner asked for this walk-through.
 - Decisions, alternatives and reasons:
-  - D1 to D5, D7 and D8: the owner had already written these with Claude in the earlier conversation. The owner went over them again with the agent in this new conversation, to double-check them, and kept them.
   - D6: changed from the suggested answer. The owner asked for a cancel button with a notice inside the app, as an approved addition to the scope in D1. Rejected: no cancellation (the hours would stay closed), and cancellation that waits for the other side's approval. Push, email and SMS stay out because they need another service. The agent wrote three details into the documents before asking: cancelling only until the start time, a confirmation step, and hiding the phone numbers afterwards (AC4.9, AC4.12). The owner approved all three the same day. From now on, such details go to the owner before they are written.
 - Actions, changed files, branch: one commit per decision on `claude/project-thread-vuf879`, updating `PRD.md` and, where affected, `PROJECT_BRIEF.md`, `SPEC.md`, `DESIGN.md` and `ARCHITECTURE.md`.
 - Failures, limitations and open risks: the documents as a whole are not approved. They contain smaller details the owner has not been asked about one by one.
-- Owner review: the owner went over D1 to D8 again and changed D6
+- Owner review: checked again by the owner; D6 changed
 - Next step: the owner reviews the documents. No application code before that.
 
 ## 2026-12-22: owner review of the documents
-- Intent and why: the owner asked to go through the documents before approving them.
-- Specification / acceptance criteria: every detail in `PRD.md`, `SPEC.md` and `DESIGN.md` that D1 to D8 did not cover is explained and confirmed or changed.
+- Intent and why: the owner went over the documents written earlier with Claude again, in a new conversation, to make sure they are correct.
+- Specification / acceptance criteria: every detail in `PRD.md`, `SPEC.md` and `DESIGN.md` that D1 to D8 did not cover is explained, and changed where needed.
 - Context and constraints given to the agent: one short part at a time, in simple Hebrew; no code.
 - Commit before the run (SHA and message): `58f333f` "Close the log entry for decisions D1 to D8".
 - Plan, and who approved it: product summary, sign-up, profile, search, requests and cancellation, screens. The owner asked for the walk-through; the order is the agent's.
 - Decisions, alternatives and reasons:
-  - Most of the content was written earlier by the owner together with Claude. In this new conversation the owner went over it again with the agent, part by part, to double-check it: product summary, sign-up, profile, search, requests and cancellation. What is not listed below stayed as it was.
   - Hourly rate (AC2.1), changed by the owner: 1 to 300 shekels instead of 1 to 500, because 500 is not a realistic rate.
   - AI search time limit (AC3.7), changed by the owner: 10 seconds instead of 8.
   - Where the phone appears (AC4.12), decided by the owner: only inside an accepted booking, so cancelling one booking hides it there, and another accepted booking still shows it. The draft did not cover two bookings between the same people.
@@ -78,7 +76,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - The same free hours apply to all of a babysitter's cities (AC2.2), decided by the owner.
 - Verification (commands, real output, screenshots): documents only, no automated checks exist yet.
 - Failures, limitations and open risks: neighborhood lists for four cities rely on non-municipal sources (see `NEIGHBORHOODS.md`).
-- Owner review: accepted. The owner approved the screens and all the documents.
+- Owner review: checked again by the owner; what changed is listed above.
 - Next step: create `main` from the approved documents, then sketch S3, S4, S5 and S8. Starting to code needs a separate approval.
 
 ## 2026-12-22: main branch and first screen sketches
@@ -207,11 +205,11 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Owner review: accepted; the owner approved merging pull request 2 into `main` (`a31ccfd`)
 
 ## 2026-12-22: second look at the technologies and the architecture
-- Intent and why: before any code, the owner wants to understand the architecture well and may want different technologies.
+- Intent and why: before any code, the owner is going over the technologies written earlier with Claude again, to understand the architecture well and change what does not fit.
 - Specification / acceptance criteria: `ARCHITECTURE.md`, decision D7 in `PRD.md`.
 - Context and constraints given to the agent: one part at a time, in simple words, with free alternatives and a recommendation. The documents change only after the owner decides. No code.
 - Commit before the run (SHA and message): `4b949d1` "Log the merge of the translated examples".
-- Decisions, alternatives and reasons: only changes to the stack are recorded, at the owner's request. The notes that the agent had added about parts that stayed the same were removed from `ARCHITECTURE.md`, `PRD.md` and this entry. The stack was chosen earlier, when the owner wrote the drafts with Claude; this is a second check in a new conversation. Checked so far, with no change: screens and server, database and sign-in.
+- Decisions, alternatives and reasons: only changes to the stack are recorded, at the owner's request. The notes that the agent had added about parts that stayed the same were removed from `ARCHITECTURE.md`, `PRD.md` and this entry. No changes so far.
 - Owner review: in progress
 
 ## 2026-12-22: record only what the owner changed
@@ -219,5 +217,4 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Commit before the run (SHA and message): `1c75299` "Remove notes about technologies that did not change".
 - Actions, changed files, branch: in `PRD.md` the decisions table now shows the answer from the draft and, separately, what the owner changed. Similar notes were removed from `PROJECT_BRIEF.md`, `ARCHITECTURE.md` and the entries above on decisions D1 to D8 and on the document review. On `claude/project-thread-vuf879`.
 - Decisions, alternatives and reasons: changes, additions, and reviews of new work such as the sketches stay. The removed lines can still be seen in the Git history. No behavior changed.
-- Owner feedback: this log should still say what was gone over again, and make clear that the owner wrote it earlier with Claude and was double-checking it in a new conversation. Added as short summaries to the entries above (commit before this run: `d98f588`).
 - Owner review: pending
