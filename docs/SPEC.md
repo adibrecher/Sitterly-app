@@ -42,6 +42,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC4.10** After a cancellation, the hours appear in search again if the free hours still exist. Pending requests that were locked only because of that booking can be accepted again (D5).
 - **AC4.11** The next time the other side opens or reloads the app, a notice says which booking was cancelled (date and hours). It stays until they close it, and then does not return. The side that cancelled gets no notice. Nothing is sent outside the app.
 - **AC4.12** A phone number is shown only inside an accepted booking: for the parent in *My requests* (S6), for the babysitter in *Requests received* (S8). Cancelling a booking hides the phone in that booking. Another accepted booking between the same two people still shows it.
+- **AC4.13** If the babysitter deletes free hours that a pending request needs, the request is locked: it cannot be accepted, and the parent sees "no longer available".
 
 ### Every screen
 - **AC5.1** Hebrew, right to left, usable at 360 pixels wide without sideways scrolling.
@@ -54,7 +55,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). Rules that must hold: access rules are e
 | What | How |
 |---|---|
 | Time rules, form validation, AI answer checking | Unit tests |
-| Access, phone privacy, double booking, cancellation (AC1.3, AC3.2, AC4.3 to AC4.12) | Tests against a real test database, signed in as different users |
+| Access, phone privacy, double booking, cancellation (AC1.3, AC3.2, AC4.3 to AC4.13) | Tests against a real test database, signed in as different users |
 | Core scenario, and AI failure | End-to-end browser tests with a fake AI |
 | AI quality | The evaluation set below, against the real model, run separately from CI |
 | Clarity and layout | Owner's walk-through on a phone, with screenshots |

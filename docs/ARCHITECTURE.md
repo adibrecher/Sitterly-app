@@ -42,7 +42,7 @@ sequenceDiagram
 | `requests` | id, parent id, sitter id, area, start, end, note, status, created at, cancelled by, cancellation notice closed at | The two sides of the request |
 | `ai_usage` | user id, day, count | Server only |
 
-`status` is `pending`, `accepted`, `declined` or `cancelled`. *Expired* (from the start time) and *no longer available* (from an overlapping accepted booking) are calculated, not stored, so a cancellation releases locked requests without extra steps.
+`status` is `pending`, `accepted`, `declined` or `cancelled`. *Expired* (from the start time) and *no longer available* (from an overlapping accepted booking or deleted free hours) are calculated, not stored, so a cancellation releases locked requests without extra steps.
 
 ## Security and integrity
 - Row-level security is on for every table. The phone is in its own table so that a profile query cannot return it.

@@ -74,4 +74,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - AI search time limit (AC3.7), changed by the owner: 10 seconds instead of 8.
   - Search (AC3.1 to AC3.8), the rest approved as drafted, including the 300-character limit, which the owner asked about.
   - Where the phone appears (AC4.12), decided by the owner: only inside an accepted booking, so cancelling one booking hides it there, and another accepted booking still shows it. The draft did not cover two bookings between the same people.
+  - Requests and cancellation (AC4.1 to AC4.12), the rest approved as drafted. Added after the owner's approval: AC4.13, a pending request is locked when its free hours are deleted. The draft did not cover this case.
 - Owner review: in progress
