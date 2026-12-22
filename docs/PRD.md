@@ -27,7 +27,7 @@ Each has a suggested answer so the work can start quickly. A decision is final o
 | D3 | What is an "area"? | One city from a fixed list of ten | Easy to search and for AI to match; no addresses stored | **Yes** (2026-12-22). The ten cities listed in [ARCHITECTURE.md](ARCHITECTURE.md) |
 | D4 | Is the free time required to cover the whole request? | Yes, full cover only | Clear results, no partial matches to explain | **Yes** (2026-12-22). Full cover only |
 | D5 | What happens to other requests for the same hours after one is accepted? | They stay visible but can no longer be accepted; the parent sees "no longer available" | Prevents double booking without silent changes | **Yes** (2026-12-22). They stay visible but locked; the parent sees "no longer available" |
-| D6 | Can an accepted booking be cancelled in the app? | Not in this version; the sides call each other | Keeps scope small. Known limitation: the hours stay closed | **No, the owner chose to add it** (2026-12-22). Either side can cancel at once, without the other's approval; the other side sees a notice inside the app |
+| D6 | Can an accepted booking be cancelled in the app? | Not in this version; the sides call each other | Keeps scope small. Known limitation: the hours stay closed | **Yes, unlike the suggestion** (2026-12-22). Either side can cancel at once, without the other's approval; the other side sees a notice inside the app |
 | D7 | Is the stack in ARCHITECTURE.md accepted? | Yes | Free, and few parts to maintain | |
 | D8 | Should the app be deployed online? | Yes, after everything else is finished; the demo can also run locally | Course material does not state it is required | |
 
