@@ -206,4 +206,4 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Owner review: accepted; the owner approved merging pull request 2 into `main` (`a31ccfd`)
 
 ## 2026-12-22: technology re-check
-- Re-checked the screens and server, and the database and sign-in, in a new conversation; no changes.
+- Re-checked the screens and server, the database and sign-in, and the AI in a new conversation; no changes.
