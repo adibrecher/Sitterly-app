@@ -39,42 +39,30 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Next step: go through D1 to D8 with the owner, one question at a time, and update the documents.
 
 ## 2026-12-22: owner decisions D1 to D8
-- Intent and why: settle the open product decisions before design and code.
+- Intent and why: the owner went over decisions D1 to D8 again in a new conversation, to make sure that what was written earlier with Claude is correct, before design and code.
 - Specification / acceptance criteria: the decisions table in `PRD.md`.
 - Context and constraints given to the agent: one question at a time; update the documents according to the answers; no code.
 - Commit before the run (SHA and message): `78f127e` "Log the project background and the saving of the drafts".
 - Plan, and who approved it: the owner asked for this walk-through.
 - Decisions, alternatives and reasons:
-  - D1: the four capabilities are the full scope, AI search is required, no ratings. Rejected: AI search only if time allows.
-  - D2: free hours are entered as a specific date with start and end time, one at a time. Rejected: a fixed weekly timetable, which takes longer to build and test.
-  - D3: an area is one city from the fixed list of ten in `ARCHITECTURE.md`. Rejected: free text, because spelling differences would hide matching babysitters.
-  - D4: a babysitter appears in results only when free for the whole request. Rejected: partial matches, which would need explaining on the screen.
-  - D5: other requests for hours that were just booked stay visible but cannot be accepted, and the parent sees "no longer available". Rejected: declining them automatically, which would show a decline the babysitter never made.
   - D6: changed from the suggested answer. The owner asked for a cancel button with a notice inside the app, as an approved addition to the scope in D1. Rejected: no cancellation (the hours would stay closed), and cancellation that waits for the other side's approval. Push, email and SMS stay out because they need another service. The agent wrote three details into the documents before asking: cancelling only until the start time, a confirmation step, and hiding the phone numbers afterwards (AC4.9, AC4.12). The owner approved all three the same day. From now on, such details go to the owner before they are written.
-  - D7: the proposed stack is accepted: Next.js with TypeScript, Supabase, Gemini API and the listed check tools, all on free plans. Hosting on Vercel is left to D8. Alternatives are listed in `ARCHITECTURE.md`.
-  - D8: the app is deployed to Vercel at the end, with invented data only, and is the first thing to drop if time is short. Rejected: running only on the owner's computer, which gives the lecturer no link.
 - Actions, changed files, branch: one commit per decision on `claude/project-thread-vuf879`, updating `PRD.md` and, where affected, `PROJECT_BRIEF.md`, `SPEC.md`, `DESIGN.md` and `ARCHITECTURE.md`.
-- Failures, limitations and open risks: the documents as a whole are not approved. They contain smaller details the owner has not been asked about one by one.
-- Owner review: D1 to D8 answered by the owner; approval of the full documents is pending
+- Failures, limitations and open risks: the documents contain smaller details that the owner has not gone over again yet.
+- Owner review: checked again by the owner; D6 changed
 - Next step: the owner reviews the documents. No application code before that.
 
 ## 2026-12-22: owner review of the documents
-- Intent and why: the owner asked to go through the documents before approving them.
-- Specification / acceptance criteria: every detail in `PRD.md`, `SPEC.md` and `DESIGN.md` that D1 to D8 did not cover is explained and confirmed or changed.
+- Intent and why: the owner went over the documents written earlier with Claude again, in a new conversation, to make sure they are correct.
+- Specification / acceptance criteria: every detail in `PRD.md`, `SPEC.md` and `DESIGN.md` that D1 to D8 did not cover is explained, and changed where needed.
 - Context and constraints given to the agent: one short part at a time, in simple Hebrew; no code.
 - Commit before the run (SHA and message): `58f333f` "Close the log entry for decisions D1 to D8".
 - Plan, and who approved it: product summary, sign-up, profile, search, requests and cancellation, screens. The owner asked for the walk-through; the order is the agent's.
 - Decisions, alternatives and reasons:
-  - Approved as drafted, after an explanation: the optional note on a request (AC4.1) and the expiry of unanswered requests (AC4.7).
-  - Product summary, approved as drafted: the demo scenario, the out-of-scope list (its heading stays "Out of scope"), and what to drop first if time is short.
-  - Sign-up (AC1.1 to AC1.3), approved as drafted, including the self-declared age and the fixed account type.
+  - Re-checked the rest of the documents in a new conversation; no changes.
   - Hourly rate (AC2.1), changed by the owner: 1 to 300 shekels instead of 1 to 500, because 500 is not a realistic rate.
-  - Overlapping or touching free hours (AC2.3), kept as drafted. The owner considered a ten-minute gap or no limit, for jobs in neighbouring apartments. The rule limits only how free hours are entered: two back-to-back bookings inside one block are still possible.
-  - Profile and free hours (AC2.1 to AC2.5), the rest approved as drafted.
   - AI search time limit (AC3.7), changed by the owner: 10 seconds instead of 8.
-  - Search (AC3.1 to AC3.8), the rest approved as drafted, including the 300-character limit, which the owner asked about.
   - Where the phone appears (AC4.12), decided by the owner: only inside an accepted booking, so cancelling one booking hides it there, and another accepted booking still shows it. The draft did not cover two bookings between the same people.
-  - Requests and cancellation (AC4.1 to AC4.12), the rest approved as drafted. Added after the owner's approval: AC4.13, a pending request is locked when its free hours are deleted. The draft did not cover this case.
+  - Added after the owner's approval: AC4.13, a pending request is locked when its free hours are deleted. The draft did not cover this case.
   - First name on the babysitter's own profile screen (AC2.6, S7), added after the owner asked for it. The owner decided that it cannot be edited after the account is created.
   - The owner asked for an optional neighborhood next to the city in search. The owner decided: it only puts matching babysitters first and never hides others (rejected: showing only that neighborhood); it is chosen from a fixed list (rejected: free text only); both sides can also type a name under "other", knowing that spelling differences will not match (rejected: "other" for babysitters only, or the list only); it is optional for babysitters (rejected: required). Written as AC2.7 and AC3.9. The agent first wrote a list of 43 names from general knowledge; the owner asked for a proper check of all ten cities. The result is in the next line.
   - Neighborhoods are an approved addition to the scope in D1.
@@ -89,15 +77,15 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - The same free hours apply to all of a babysitter's cities (AC2.2), decided by the owner.
 - Verification (commands, real output, screenshots): documents only, no automated checks exist yet.
 - Failures, limitations and open risks: neighborhood lists for four cities rely on non-municipal sources (see `NEIGHBORHOODS.md`).
-- Owner review: accepted. The owner approved the screens and all the documents.
-- Next step: create `main` from the approved documents, then sketch S3, S4, S5 and S8. Starting to code needs a separate approval.
+- Owner review: checked again by the owner; what changed is listed above.
+- Next step: create `main` from the checked documents, then sketch S3, S4, S5 and S8. Starting to code needs a separate approval.
 
 ## 2026-12-22: main branch and first screen sketches
 - Intent and why: give the project a stable main branch, and check the design with the owner before any code.
 - Specification / acceptance criteria: `DESIGN.md` S3, S4, S5, S8; AC3.2, AC3.4 to AC3.8, AC4.1, AC4.12, AC5.1.
 - Context and constraints given to the agent: sketches only, no application code; invented data.
 - Commit before the run (SHA and message): `8ae30b3` "Mark the project documents as approved".
-- Plan, and who approved it: the owner approved the documents and these next steps.
+- Plan, and who approved it: the owner finished going over the documents again and agreed to these next steps.
 - Actions, changed files, branch: created `main` from `8ae30b3`; added four images in `docs/sketches/` and linked them in `DESIGN.md`, on `claude/project-thread-vuf879`.
 - Decisions, alternatives and reasons: colors, font and bottom navigation are the agent's proposals.
 - Verification (commands, real output, screenshots): rendered in Chromium at 390 pixels wide; page width measured 390, so there is no sideways scrolling. The 360-pixel width in AC5.1 was not checked, because the sketches have a fixed width.
@@ -215,4 +203,19 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Actions, changed files, branch: `SPEC.md` (evaluation table, AC3.10) and `DESIGN.md` (cancellation notice), on `claude/project-thread-vuf879`.
 - Decisions, alternatives and reasons: translating the inputs themselves was rejected, because it would not test what parents really write. `NEIGHBORHOODS.md` stays in Hebrew, because it is the list shown on screen; it already says so in English.
 - Verification (commands, real output, screenshots): a script confirmed that all 13 Hebrew sentences are identical to the ones before the change.
+- Owner review: accepted; the owner approved merging pull request 2 into `main` (`a31ccfd`)
+
+## 2026-12-22: technology re-check
+- Re-checked the technology choices, the data model and the access rules in a new conversation; no changes.
+
+## 2026-12-22: stronger checks before a merge
+- Intent and why: the owner asked whether the planned checks are good and sufficient for what the course describes. A comparison with the project guide and lesson 8 found five gaps.
+- Specification / acceptance criteria: the validation approach in `SPEC.md`; no acceptance criterion changed.
+- Context and constraints given to the agent: documents and agent instructions only, no application code, no merge.
+- Commit before the run (SHA and message): `2e8e438` "Log the re-check of the checks and hosting".
+- Plan, and who approved it: the agent listed the five gaps and where each one would go, and the owner approved. The owner decided that the evidence for a merge is written through a skill. The plan had a separate pull request template.
+- Actions, changed files, branch: test-first rule and the step before a pull request in `CLAUDE.md`; new `.claude/agents/reviewer.md` and `.claude/skills/merge-pack/SKILL.md`; a table with a test for each criterion in `SPEC.md`; branch protection as a task in `PRD.md`; `README.md`. On `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: the reviewer can only read files, so it cannot change what it reviews. The kind of test for each criterion is the agent's proposal.
+- Verification (commands, real output, screenshots): a script compared the criteria in `SPEC.md` with the new table: 38 criteria, 38 in the table, none missing or repeated. No other checks exist yet. The `reviewer` agent read the change and found that five criteria (AC1.3, AC3.2, AC4.7, AC4.9, AC4.13) also need a browser test, that the documents were checked after the review instead of before it, and that the reviewer had no instructions for a change without criteria. All three were fixed. A second reading found that fixes were not committed before the next review, and that AC3.6 and AC4.4 also need a browser test. These were fixed too.
+- Failures, limitations and open risks: branch protection is not on yet. It waits until the automatic checks exist. The skill and the reviewer were used for the first time on this change, which has no code.
 - Owner review: pending

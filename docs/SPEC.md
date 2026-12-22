@@ -69,6 +69,42 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). Rules that must hold: access rules are e
 
 For AC3.1, AC4.4 and AC4.6, break the rule on purpose once, confirm that a test fails, restore it, and record both outputs in the audit trail.
 
+### Test for each criterion
+Every test has the criterion number in its name. The test column is filled in when the test is written. An empty cell means the criterion is not covered yet.
+
+| Criterion | Kind of test | Test |
+|---|---|---|
+| AC1.1, AC1.2 | unit, database, browser | |
+| AC1.3 | database, browser | |
+| AC1.4 | unit, database | |
+| AC2.1 | unit, database | |
+| AC2.2, AC2.3 | unit, database | |
+| AC2.4, AC2.5 | database | |
+| AC2.6, AC2.8 | database, browser | |
+| AC2.7 | unit, database | |
+| AC2.9 | database, browser | |
+| AC3.1 | database, broken on purpose | |
+| AC3.2 | unit (order and age), database (privacy), browser (fields shown, and nothing private in the server's answer) | |
+| AC3.3 | browser | |
+| AC3.4 | unit, browser | |
+| AC3.5 | browser with a fake AI, AI evaluation | |
+| AC3.6 | unit, browser with a fake AI, AI evaluation | |
+| AC3.7 | unit, browser with a fake AI | |
+| AC3.8 | unit, database | |
+| AC3.9 | unit, database | |
+| AC3.10 | unit, browser | |
+| AC4.1, AC4.2, AC4.3 | database, browser for the main path | |
+| AC4.4 | database, browser (nothing private in the server's answer), broken on purpose | |
+| AC4.5 | database | |
+| AC4.6 | database with two attempts at the same moment, broken on purpose | |
+| AC4.7, AC4.9 | database, browser | |
+| AC4.8, AC4.10 | database | |
+| AC4.11 | database, browser | |
+| AC4.12 | database, browser | |
+| AC4.13 | database, browser | |
+| AC5.1 | browser at 360 pixels, owner's walk-through | |
+| AC5.2 | browser, owner's walk-through | |
+
 ### AI evaluation set
 **Why the sentences are in Hebrew:** parents will write to the app in Hebrew, so the AI has to be tested on real Hebrew. Only the Hebrew sentence is sent to the AI. The English translation is there for the reader.
 
