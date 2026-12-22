@@ -66,4 +66,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Plan, and who approved it: product summary, sign-up, profile, search, requests and cancellation, screens. The owner asked for the walk-through; the order is the agent's.
 - Decisions, alternatives and reasons:
   - Approved as drafted, after an explanation: the optional note on a request (AC4.1) and the expiry of unanswered requests (AC4.7).
+  - Product summary, approved as drafted: the demo scenario, the out-of-scope list (its heading stays "Out of scope"), and what to drop first if time is short.
 - Owner review: in progress
