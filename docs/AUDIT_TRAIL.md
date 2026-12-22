@@ -47,7 +47,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons:
   - D6: changed from the suggested answer. The owner asked for a cancel button with a notice inside the app, as an approved addition to the scope in D1. Rejected: no cancellation (the hours would stay closed), and cancellation that waits for the other side's approval. Push, email and SMS stay out because they need another service. The agent wrote three details into the documents before asking: cancelling only until the start time, a confirmation step, and hiding the phone numbers afterwards (AC4.9, AC4.12). The owner approved all three the same day. From now on, such details go to the owner before they are written.
 - Actions, changed files, branch: one commit per decision on `claude/project-thread-vuf879`, updating `PRD.md` and, where affected, `PROJECT_BRIEF.md`, `SPEC.md`, `DESIGN.md` and `ARCHITECTURE.md`.
-- Failures, limitations and open risks: the documents as a whole are not approved. They contain smaller details the owner has not been asked about one by one.
+- Failures, limitations and open risks: the documents contain smaller details that the owner has not gone over again yet.
 - Owner review: checked again by the owner; D6 changed
 - Next step: the owner reviews the documents. No application code before that.
 
@@ -77,14 +77,14 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Verification (commands, real output, screenshots): documents only, no automated checks exist yet.
 - Failures, limitations and open risks: neighborhood lists for four cities rely on non-municipal sources (see `NEIGHBORHOODS.md`).
 - Owner review: checked again by the owner; what changed is listed above.
-- Next step: create `main` from the approved documents, then sketch S3, S4, S5 and S8. Starting to code needs a separate approval.
+- Next step: create `main` from the checked documents, then sketch S3, S4, S5 and S8. Starting to code needs a separate approval.
 
 ## 2026-12-22: main branch and first screen sketches
 - Intent and why: give the project a stable main branch, and check the design with the owner before any code.
 - Specification / acceptance criteria: `DESIGN.md` S3, S4, S5, S8; AC3.2, AC3.4 to AC3.8, AC4.1, AC4.12, AC5.1.
 - Context and constraints given to the agent: sketches only, no application code; invented data.
 - Commit before the run (SHA and message): `8ae30b3` "Mark the project documents as approved".
-- Plan, and who approved it: the owner approved the documents and these next steps.
+- Plan, and who approved it: the owner finished going over the documents again and agreed to these next steps.
 - Actions, changed files, branch: created `main` from `8ae30b3`; added four images in `docs/sketches/` and linked them in `DESIGN.md`, on `claude/project-thread-vuf879`.
 - Decisions, alternatives and reasons: colors, font and bottom navigation are the agent's proposals.
 - Verification (commands, real output, screenshots): rendered in Chromium at 390 pixels wide; page width measured 390, so there is no sideways scrolling. The 360-pixel width in AC5.1 was not checked, because the sketches have a fixed width.
