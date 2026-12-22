@@ -72,4 +72,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Overlapping or touching free hours (AC2.3), kept as drafted. The owner considered a ten-minute gap or no limit, for jobs in neighbouring apartments. The rule limits only how free hours are entered: two back-to-back bookings inside one block are still possible.
   - Profile and free hours (AC2.1 to AC2.5), the rest approved as drafted.
   - AI search time limit (AC3.7), changed by the owner: 10 seconds instead of 8.
+  - Search (AC3.1 to AC3.8), the rest approved as drafted, including the 300-character limit, which the owner asked about.
 - Owner review: in progress
