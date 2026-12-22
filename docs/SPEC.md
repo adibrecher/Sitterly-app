@@ -11,6 +11,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC1.1** With a valid email, a password of at least 8 characters, role, first name, Israeli mobile number and the 18+ box ticked, the account is created. A parent lands on search (S3), and a babysitter on her profile (S7).
 - **AC1.2** If a field is missing or invalid, or the box is not ticked, no account is created and the message names the field to fix.
 - **AC1.3** The role cannot be changed after sign-up. A parent cannot open babysitter screens or perform babysitter actions, and the reverse, even by calling the server directly.
+- **AC1.4** A babysitter also gives her last name and date of birth at sign-up. If the date makes her younger than 18, no account is created and the message says why. The app does not verify that the date is true. Neither detail can be changed after the account is created.
 
 ### C2 Babysitter profile
 - **AC2.1** A babysitter can save one or more cities she can travel to (from the list, D3; at least one is required), years of experience (whole number, 0 to 60), description (up to 300 characters) and hourly rate (whole shekels, 1 to 300).
@@ -18,28 +19,28 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC2.3** Free hours that have already started, or that overlap or touch existing ones, are rejected with an explanation.
 - **AC2.4** Free hours containing an accepted booking cannot be deleted.
 - **AC2.5** A babysitter appears in search only after the profile is complete.
-- **AC2.6** The babysitter's own profile screen (S7) shows the first name given at sign-up. It cannot be edited after the account is created.
+- **AC2.6** The babysitter's own profile screen (S7) shows the first name, last name and age from sign-up. They cannot be edited there.
 - **AC2.7** A babysitter can also mark any number of neighborhoods in each of her cities, from the fixed list ([NEIGHBORHOODS.md](NEIGHBORHOODS.md)) or by choosing "other" and typing a name. This is optional: a profile without neighborhoods is still complete and appears in search. Neighborhoods affect only the order of results (AC3.9) and are never shown to parents.
 - **AC2.8** Required profile fields are marked with an asterisk: cities, years of experience, description and hourly rate. Until all of them are saved, a babysitter can use only her profile screen; opening any other screen brings her back to it, also when she signs in again. Afterwards, signing in opens *Requests received* (S8).
 - **AC2.9** On her profile screen a babysitter chooses a badge: one of three shapes (circle, rectangle, cloud) and one of three colors (pink, light blue, green). It is not a required field: without a choice, the badge is a pink circle. She can change it at any time. Parents see her first name inside the badge in the results (S4) and on her profile (S5).
 
 ### C3 Search
 - **AC3.1** Given an area, date and hours, results are exactly the babysitters who chose that city and have one block of free hours covering the whole request (D4) and no accepted booking that overlaps it.
-- **AC3.2** Each result shows first name, all the cities she chose, experience and hourly rate, lowest rate first; equal rates are sorted by first name. A phone number is never shown or sent to the browser.
+- **AC3.2** Each result shows first name, age, all the cities she chose, experience and hourly rate, lowest rate first; equal rates are sorted by first name. The age is calculated from the date of birth. A phone number, last name or date of birth is never shown or sent to the browser.
 - **AC3.3** With no results, the screen says so and suggests changing the hours or area.
 - **AC3.4** City, date, start and end are required: without them the search does not run, and a message names what is missing. A start time in the past is rejected with a message.
 - **AC3.5** A Hebrew sentence is turned into area, neighborhood (if written), date, start and end. The parent sees them in the regular search form, can change them, and must press search. The AI never searches or sends anything itself.
-- **AC3.6** Details the sentence does not give stay empty, and the parent is asked to fill them in. They are never guessed or rounded: an hour that is not in the list, such as 20:15, also stays empty. One exception: if the sentence names a neighborhood but no city, and the neighborhood is on the list of exactly one city, that city is filled in. If several cities have it, the city stays empty. The parent is responsible for checking the form before searching.
+- **AC3.6** Details the sentence does not give stay empty, and the parent is asked to fill them in. They are never guessed or rounded: an hour or date that is not in the lists of AC3.10, such as 20:15, also stays empty. One exception: if the sentence names a neighborhood but no city, and the neighborhood is on the list of exactly one city, that city is filled in. If several cities have it, the city stays empty. The parent is responsible for checking the form before searching.
 - **AC3.7** If the AI fails, takes longer than 10 seconds or returns an invalid answer, the parent sees "smart search is unavailable, use the regular search", and the form keeps working.
 - **AC3.8** A sentence longer than 300 characters is rejected before it reaches the AI. Each user has at most 20 AI searches a day.
 - **AC3.9** The parent can also choose a neighborhood from the list of the chosen city, or type one under "other". Typed names match when they are the same apart from spaces and hyphens; a spelling difference does not match. The neighborhood is optional and never removes results: babysitters who marked that neighborhood come first, then the rest who chose the city, including those who marked no neighborhood. Inside each group the order of AC3.2 applies.
-- **AC3.10** The parent picks the date and hours and does not type them. The date is two fields, month and day. Month, day, start and end each open a short list below the field, which scrolls, does not cover the screen, and opens at the chosen value if there is one. The month list shows names without a year and means the nearest such month, so in December, January is next January. The day list shows the weekday with the date, for example "רביעי 23.12", and leaves out past days. The hour lists cover the whole day in half-hour steps (00:00 to 23:30). The server rejects hours that are not on a half hour.
+- **AC3.10** The parent picks the date and hours and does not type them. The date is two fields, month and day. Month, day, start and end each open a short list below the field, which scrolls, does not cover the screen, and opens at the chosen value if there is one. The month list offers the current month and the next two. It shows names without a year and means the nearest such month, so in December, January is next January. The day list shows the weekday with the date, for example "רביעי 23.12", and leaves out past days. The hour lists cover the whole day in half-hour steps (00:00 to 23:30). The server rejects hours that are not on a half hour.
 
 ### C4 Booking request
 - **AC4.1** A parent can send a request for the searched hours, with an optional note of up to 200 characters. Its status is *pending*.
 - **AC4.2** The server checks availability again when the request is sent. A parent cannot have two pending requests to the same babysitter for the same hours.
 - **AC4.3** Only the babysitter who received a pending request can accept or decline it. The babysitter cannot change an answer; an accepted booking can only be cancelled (AC4.9).
-- **AC4.4** After acceptance, both sides see the other's phone number. Before it, or after a decline, neither can obtain it in any way, including a direct call to the server or database.
+- **AC4.4** After acceptance, both sides see the other's phone number, and the parent also sees the babysitter's last name. Before it, or after a decline, neither can obtain them in any way, including a direct call to the server or database.
 - **AC4.5** After acceptance, the hours no longer appear in search. Hours before or after the booking in the same block stay available.
 - **AC4.6** Two overlapping requests can never both be accepted, even at the same moment. The second attempt gets "these hours are already booked" (D5).
 - **AC4.7** A pending request whose start time has passed is shown as *expired* and cannot be accepted.
@@ -47,7 +48,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC4.9** Until the start time, either side of an accepted booking can cancel it, after confirming (D6). It is cancelled immediately, without the other side's approval, and its status is *cancelled*. Nobody else can cancel it. A cancelled booking cannot be restored; the parent can send a new request.
 - **AC4.10** After a cancellation, the hours appear in search again if the free hours still exist. Pending requests that were locked only because of that booking can be accepted again (D5).
 - **AC4.11** The next time the other side opens or reloads the app, a notice says which booking was cancelled (date and hours). It stays until they close it, and then does not return. The side that cancelled gets no notice. Nothing is sent outside the app.
-- **AC4.12** A phone number is shown only inside an accepted booking: for the parent in *My requests* (S6), for the babysitter in *Requests received* (S8). Cancelling a booking hides the phone in that booking. Another accepted booking between the same two people still shows it.
+- **AC4.12** A phone number is shown only inside an accepted booking: for the parent in *My requests* (S6), for the babysitter in *Requests received* (S8). Cancelling a booking hides the phone in that booking. Another accepted booking between the same two people still shows it. The babysitter's last name follows the same rule for the parent. Her date of birth is never shown to a parent, only her age (S4 and S5).
 - **AC4.13** If the babysitter deletes free hours that a pending request needs, the request is locked: it cannot be accepted, and the parent sees "no longer available".
 
 ### Every screen

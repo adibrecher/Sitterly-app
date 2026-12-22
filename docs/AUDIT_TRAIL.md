@@ -116,7 +116,10 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Last name: parents see it only after the babysitter accepts the request, together with her phone number, because a full name makes it easy to find a person online. The owner accepted this suggestion.
   - Age: parents see it in the results and on the babysitter's profile. The owner chose this from three options.
   - The babysitter enters her date of birth, not a number, so the age stays correct by itself. Parents see only the age, never the date. The owner accepted this suggestion.
-- Owner review: in progress
+  - Last name and date of birth are entered at sign-up and cannot be changed later; under 18 cannot sign up. The month list offers three months. The agent asked for a yes or a correction on these two, and the owner answered "awesome". The agent read this as a yes and told the owner so.
+- Actions, changed files, branch: `SPEC.md` (new AC1.4; AC2.6, AC3.2, AC3.10, AC4.4, AC4.12), `PRD.md`, `PROJECT_BRIEF.md`, `ARCHITECTURE.md`, `DESIGN.md` and the S5, S7 and S8 images, on `claude/project-thread-vuf879` (commit before this run: `751c182`).
+- Decisions by the agent, reported to the owner: the last name is hidden again after a cancellation, like the phone. The date of birth is stored in its own table.
+- Owner review: pending
 
 ## 2026-12-22: sketches in rainbow colors
 - Intent and why: the owner asked to see the sketches in rainbow colors.

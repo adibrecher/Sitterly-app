@@ -29,14 +29,15 @@ sequenceDiagram
   B->>S: Search (after the parent confirms)
   S->>D: Query as the signed-in user
   D-->>S: Rows that user may see
-  S-->>B: Results without phone numbers
+  S-->>B: Results without phone numbers or last names
 ```
 
 ## Data model
 | Table | Main fields | Who can read |
 |---|---|---|
 | `profiles` | user id, role, first name | The user; for the other side, only through search and requests |
-| `contacts` | user id, phone | The user; the other side only when an accepted request connects them |
+| `contacts` | user id, phone, last name (babysitters only) | The user; the other side only when an accepted request connects them |
+| `birth_dates` | user id, date of birth (babysitters only) | The babysitter; parents get only the calculated age, never the date |
 | `sitter_profiles` | user id, experience, description, hourly rate, badge shape, badge color | Signed-in users, once complete |
 | `sitter_cities` | sitter id, city | Signed-in users, once the profile is complete |
 | `sitter_neighborhoods` | sitter id, city, neighborhood | The babysitter; parents never, search uses it only for ordering |
@@ -47,7 +48,7 @@ sequenceDiagram
 `status` is `pending`, `accepted`, `declined` or `cancelled`. *Expired* (from the start time) and *no longer available* (from an overlapping accepted booking or deleted free hours) are calculated, not stored, so a cancellation releases locked requests without extra steps.
 
 ## Security and integrity
-- Row-level security is on for every table. The phone is in its own table so that a profile query cannot return it.
+- Row-level security is on for every table. The phone and last name are in their own table, and the date of birth in another, so that a profile query cannot return them.
 - Sending, accepting, declining and cancelling go through database functions that check who is calling, the status and the time. Direct status changes are blocked.
 - A database constraint prevents two accepted requests for the same babysitter from overlapping, so two simultaneous clicks cannot double book. Cancelled bookings are not counted.
 - The cancellation notice is read from the database when a page loads. No push, email or SMS service is used.
