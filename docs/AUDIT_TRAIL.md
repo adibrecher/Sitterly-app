@@ -2,7 +2,7 @@
 
 An honest log of the work, written while it happens. Newest entry last. Do not backfill, and do not include secrets or personal data.
 
-No entries yet. Copy the template below for each agent run.
+Copy the template below for each agent run. Entries follow it.
 
 ## Template
 ```
@@ -19,3 +19,21 @@ No entries yet. Copy the template below for each agent run.
 - Owner review: accepted / rejected / pending
 - Next step:
 ```
+
+## 2026-12-22: background, before the repository had any files
+Recorded afterwards from the owner's own account, because there was no repository to log in at the time.
+- Before opening the repository, the owner analyzed the idea together with Claude, to understand it in depth.
+- Later, in a separate conversation and before any file entered the repository, the owner prepared the starter drafts with Claude.
+
+## 2026-12-22: save the starter drafts
+- Intent and why: keep the drafts unchanged as a starting point, so every later change is visible.
+- Specification / acceptance criteria: the owner's request: drafts saved as they are, on a new branch, in one commit; `CLAUDE.md` in the root and the rest in `docs/`.
+- Context and constraints given to the agent: the drafts are not approved; no application code and no merge without the owner's approval.
+- Commit before the run (SHA and message): none, the repository was empty.
+- Plan, and who approved it: the owner gave the steps in the request.
+- Actions, changed files, branch: added `CLAUDE.md` and six files in `docs/` in commit `40022fa`, on branch `claude/project-thread-vuf879`. This entry is a separate commit, so the drafts commit stays untouched.
+- Decisions, alternatives and reasons: no product decision was made.
+- Verification (commands, real output, screenshots): `diff -r` between the received files and the working copy, before the commit, reported no differences.
+- Failures, limitations and open risks: decisions D1 to D8 in `PRD.md` are open.
+- Owner review: pending
+- Next step: go through D1 to D8 with the owner, one question at a time, and update the documents.
