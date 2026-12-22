@@ -75,7 +75,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | Criterion | Kind of test | Test |
 |---|---|---|
 | AC1.1, AC1.2 | unit, database, browser | |
-| AC1.3 | database | |
+| AC1.3 | database, browser | |
 | AC1.4 | unit, database | |
 | AC2.1 | unit, database | |
 | AC2.2, AC2.3 | unit, database | |
@@ -84,7 +84,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC2.7 | unit, database | |
 | AC2.9 | database, browser | |
 | AC3.1 | database, broken on purpose | |
-| AC3.2 | unit (order and age), database (privacy) | |
+| AC3.2 | unit (order and age), database (privacy), browser (fields shown, and nothing private in the server's answer) | |
 | AC3.3 | browser | |
 | AC3.4 | unit, browser | |
 | AC3.5 | browser with a fake AI, AI evaluation | |
@@ -97,10 +97,11 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.4 | database, broken on purpose | |
 | AC4.5 | database | |
 | AC4.6 | database with two attempts at the same moment, broken on purpose | |
-| AC4.7, AC4.8, AC4.9, AC4.10 | database | |
+| AC4.7, AC4.9 | database, browser | |
+| AC4.8, AC4.10 | database |
 | AC4.11 | database, browser | |
 | AC4.12 | database, browser | |
-| AC4.13 | database | |
+| AC4.13 | database, browser | |
 | AC5.1 | browser at 360 pixels, owner's walk-through | |
 | AC5.2 | browser, owner's walk-through | |
 

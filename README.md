@@ -94,7 +94,7 @@ Every feature has numbered acceptance criteria in the [specification](docs/SPEC.
 - Tests against a real test database for access rules, phone privacy and double booking.
 - Browser tests for the full scenario, with a fake AI.
 - For the most critical rules, the rule is broken on purpose once, to prove that a test catches it.
-- Each test is written before the code, and a table in the specification shows which test covers each criterion.
+- Each test will be written before the code, and a table in the specification will show which test covers each criterion.
 
 ## How the project is built
 
