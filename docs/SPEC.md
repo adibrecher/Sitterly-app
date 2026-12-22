@@ -1,6 +1,6 @@
 # Specification: Sitterly
 
-**Status:** DRAFT, not yet approved by the owner. Values marked (D#) depend on a decision in [PRD.md](PRD.md).
+**Status:** DRAFT, not yet approved by the owner. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
 
 ## 1. Goal and reason
 Let a parent find a babysitter who is free for specific hours, ask them, and get an answer. The result is only useful if "free" is true, and only safe if phone numbers stay private until both sides agree. When two choices conflict, prefer correct availability and privacy over convenience.

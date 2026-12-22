@@ -1,6 +1,6 @@
 # Product requirements: Sitterly
 
-**Status:** DRAFT, not yet approved by the owner. Framing is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md); exact behavior is in [SPEC.md](SPEC.md).
+**Status:** DRAFT. Decisions D1 to D8 are settled; the document as a whole is not yet approved by the owner. Framing is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md); exact behavior is in [SPEC.md](SPEC.md).
 
 ## Core scenario (the demo)
 A parent needs someone tomorrow evening from 20:00 to 23:00. They search, see who is free, open a profile and send a request. The babysitter accepts. Both now see each other's phone number and continue by phone.
@@ -29,7 +29,7 @@ Each has a suggested answer so the work can start quickly. A decision is final o
 | D5 | What happens to other requests for the same hours after one is accepted? | They stay visible but can no longer be accepted; the parent sees "no longer available" | Prevents double booking without silent changes | **Yes** (2026-12-22). They stay visible but locked; the parent sees "no longer available" |
 | D6 | Can an accepted booking be cancelled in the app? | Not in this version; the sides call each other | Keeps scope small. Known limitation: the hours stay closed | **Yes, unlike the suggestion** (2026-12-22). Either side can cancel at once, without the other's approval; the other side sees a notice inside the app |
 | D7 | Is the stack in ARCHITECTURE.md accepted? | Yes | Free, and few parts to maintain | **Yes** (2026-12-22). Hosting depends on D8 |
-| D8 | Should the app be deployed online? | Yes, after everything else is finished; the demo can also run locally | Course material does not state it is required | |
+| D8 | Should the app be deployed online? | Yes, after everything else is finished; the demo can also run locally | Course material does not state it is required | **Yes** (2026-12-22). Last, on Vercel's free plan, with invented data only; the first thing to drop if time is short |
 
 ## Work plan
 Mark an item only when it is really finished.
@@ -49,6 +49,7 @@ Mark an item only when it is really finished.
 **Stage 3: AI, checks, demo**
 - [ ] AI search with fallback, and its evaluation
 - [ ] Full check against SPEC.md, including one deliberate break per critical rule
+- [ ] Deployment to Vercel with invented data only (D8)
 - [ ] README, evidence, demo rehearsal, final merge
 
 If time is short, drop deployment first, then visual polish. Do not drop access rules, tests or AI search.

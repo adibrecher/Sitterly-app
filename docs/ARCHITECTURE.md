@@ -1,6 +1,6 @@
 # Architecture proposal
 
-**Status:** DRAFT. The owner approved the stack (decision D7 in [PRD.md](PRD.md)); hosting depends on D8, and the rest of this file is not approved yet. Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
+**Status:** DRAFT. The owner approved the stack and the hosting (decisions D7 and D8 in [PRD.md](PRD.md)); the rest of this file is not approved yet. Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
 
 ## Stack
 | Part | Proposal | Why | Free-tier limits to know |
@@ -66,4 +66,4 @@ sequenceDiagram
 Tel Aviv, Ramat Gan, Givatayim, Holon, Bat Yam, Rishon LeZion, Petah Tikva, Jerusalem, Haifa, Be'er Sheva.
 
 ## Accounts the owner will need
-GitHub, Supabase, Vercel (only if deploying) and Google AI Studio. Choose free plans and do not add a payment method.
+GitHub, Supabase, Vercel (for the deployment at the end) and Google AI Studio. Choose free plans and do not add a payment method.
