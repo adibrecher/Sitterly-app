@@ -33,6 +33,6 @@ Shown end to end, with invented data:
 ## Out of scope
 Recurring bookings, ratings and reviews, chat, payments, maps, photos, identity verification, notifications outside the app, admin screens, store apps, and babysitters under 18.
 
-## Assumptions (confirmed by the owner)
+## Assumptions
 - Users are 18 or older and declare it when they sign up. A babysitter's date of birth must also make her 18 or older, but the app does not verify that it is true.
 - The two sides settle payment and details by phone, outside the app.

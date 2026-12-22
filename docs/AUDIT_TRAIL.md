@@ -45,17 +45,10 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Commit before the run (SHA and message): `78f127e` "Log the project background and the saving of the drafts".
 - Plan, and who approved it: the owner asked for this walk-through.
 - Decisions, alternatives and reasons:
-  - D1: the four capabilities are the full scope, AI search is required, no ratings. Rejected: AI search only if time allows.
-  - D2: free hours are entered as a specific date with start and end time, one at a time. Rejected: a fixed weekly timetable, which takes longer to build and test.
-  - D3: an area is one city from the fixed list of ten in `ARCHITECTURE.md`. Rejected: free text, because spelling differences would hide matching babysitters.
-  - D4: a babysitter appears in results only when free for the whole request. Rejected: partial matches, which would need explaining on the screen.
-  - D5: other requests for hours that were just booked stay visible but cannot be accepted, and the parent sees "no longer available". Rejected: declining them automatically, which would show a decline the babysitter never made.
   - D6: changed from the suggested answer. The owner asked for a cancel button with a notice inside the app, as an approved addition to the scope in D1. Rejected: no cancellation (the hours would stay closed), and cancellation that waits for the other side's approval. Push, email and SMS stay out because they need another service. The agent wrote three details into the documents before asking: cancelling only until the start time, a confirmation step, and hiding the phone numbers afterwards (AC4.9, AC4.12). The owner approved all three the same day. From now on, such details go to the owner before they are written.
-  - D7: the proposed stack is accepted: Next.js with TypeScript, Supabase, Gemini API and the listed check tools, all on free plans. Hosting on Vercel is left to D8. Alternatives are listed in `ARCHITECTURE.md`.
-  - D8: the app is deployed to Vercel at the end, with invented data only, and is the first thing to drop if time is short. Rejected: running only on the owner's computer, which gives the lecturer no link.
 - Actions, changed files, branch: one commit per decision on `claude/project-thread-vuf879`, updating `PRD.md` and, where affected, `PROJECT_BRIEF.md`, `SPEC.md`, `DESIGN.md` and `ARCHITECTURE.md`.
 - Failures, limitations and open risks: the documents as a whole are not approved. They contain smaller details the owner has not been asked about one by one.
-- Owner review: D1 to D8 answered by the owner; approval of the full documents is pending
+- Owner review: D6 changed
 - Next step: the owner reviews the documents. No application code before that.
 
 ## 2026-12-22: owner review of the documents
@@ -65,16 +58,10 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Commit before the run (SHA and message): `58f333f` "Close the log entry for decisions D1 to D8".
 - Plan, and who approved it: product summary, sign-up, profile, search, requests and cancellation, screens. The owner asked for the walk-through; the order is the agent's.
 - Decisions, alternatives and reasons:
-  - Approved as drafted, after an explanation: the optional note on a request (AC4.1) and the expiry of unanswered requests (AC4.7).
-  - Product summary, approved as drafted: the demo scenario, the out-of-scope list (its heading stays "Out of scope"), and what to drop first if time is short.
-  - Sign-up (AC1.1 to AC1.3), approved as drafted, including the self-declared age and the fixed account type.
   - Hourly rate (AC2.1), changed by the owner: 1 to 300 shekels instead of 1 to 500, because 500 is not a realistic rate.
-  - Overlapping or touching free hours (AC2.3), kept as drafted. The owner considered a ten-minute gap or no limit, for jobs in neighbouring apartments. The rule limits only how free hours are entered: two back-to-back bookings inside one block are still possible.
-  - Profile and free hours (AC2.1 to AC2.5), the rest approved as drafted.
   - AI search time limit (AC3.7), changed by the owner: 10 seconds instead of 8.
-  - Search (AC3.1 to AC3.8), the rest approved as drafted, including the 300-character limit, which the owner asked about.
   - Where the phone appears (AC4.12), decided by the owner: only inside an accepted booking, so cancelling one booking hides it there, and another accepted booking still shows it. The draft did not cover two bookings between the same people.
-  - Requests and cancellation (AC4.1 to AC4.12), the rest approved as drafted. Added after the owner's approval: AC4.13, a pending request is locked when its free hours are deleted. The draft did not cover this case.
+  - Added after the owner's approval: AC4.13, a pending request is locked when its free hours are deleted. The draft did not cover this case.
   - First name on the babysitter's own profile screen (AC2.6, S7), added after the owner asked for it. The owner decided that it cannot be edited after the account is created.
   - The owner asked for an optional neighborhood next to the city in search. The owner decided: it only puts matching babysitters first and never hides others (rejected: showing only that neighborhood); it is chosen from a fixed list (rejected: free text only); both sides can also type a name under "other", knowing that spelling differences will not match (rejected: "other" for babysitters only, or the list only); it is optional for babysitters (rejected: required). Written as AC2.7 and AC3.9. The agent first wrote a list of 43 names from general knowledge; the owner asked for a proper check of all ten cities. The result is in the next line.
   - Neighborhoods are an approved addition to the scope in D1.
@@ -224,3 +211,10 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Commit before the run (SHA and message): `4b949d1` "Log the merge of the translated examples".
 - Decisions, alternatives and reasons: only changes to the stack are recorded, at the owner's request. The notes that the agent had added about parts that stayed the same were removed from `ARCHITECTURE.md`, `PRD.md` and this entry. No changes so far.
 - Owner review: in progress
+
+## 2026-12-22: record only what the owner changed
+- Intent and why: the owner asked that the documents not say "approved" about things that stayed as they were, because the owner wrote the drafts together with Claude.
+- Commit before the run (SHA and message): `1c75299` "Remove notes about technologies that did not change".
+- Actions, changed files, branch: in `PRD.md` the decisions table now shows the answer from the draft and, separately, what the owner changed. Similar notes were removed from `PROJECT_BRIEF.md`, `ARCHITECTURE.md` and the entries above on decisions D1 to D8 and on the document review. On `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: changes, additions, and reviews of new work such as the sketches stay. The removed lines can still be seen in the Git history. No behavior changed.
+- Owner review: pending

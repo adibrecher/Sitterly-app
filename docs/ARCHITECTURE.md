@@ -65,7 +65,7 @@ sequenceDiagram
 
 **Privacy:** on the free tier, Google may use the text to improve its products and people may review it, and its [terms](https://ai.google.dev/gemini-api/terms) say not to submit personal information. So the screen asks parents not to write names or phone numbers, the server removes phone numbers and email addresses before sending, and the demo uses invented text only. A real launch would need a paid tier or another solution. The terms also require users to be 18 or older.
 
-## Cities (approved, D3)
+## Cities (D3)
 Tel Aviv, Ramat Gan, Givatayim, Holon, Bat Yam, Rishon LeZion, Petah Tikva, Jerusalem, Haifa, Be'er Sheva.
 
 ## Accounts the owner will need
