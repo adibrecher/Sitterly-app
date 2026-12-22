@@ -206,7 +206,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Owner review: accepted; the owner approved merging pull request 2 into `main` (`a31ccfd`)
 
 ## 2026-12-22: technology re-check
-- Re-checked the technology choices in a new conversation; no changes.
+- Re-checked the technology choices, the data model and the access rules in a new conversation; no changes.
 
 ## 2026-12-22: stronger checks before a merge
 - Intent and why: the owner asked whether the planned checks are good and sufficient for what the course describes. A comparison with the project guide and lesson 8 found five gaps.
