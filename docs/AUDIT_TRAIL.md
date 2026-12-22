@@ -85,4 +85,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - City in search, decided by the owner: required, and the search does not run without it (AC3.4). AI may fill in the city from a neighborhood, and the parent is responsible for confirming it (AC3.6).
   - AI evaluation, decided by the owner before any AI code exists: one sentence with a neighborhood added (13 in total), and the target lowered from 10 of 12 to 9 of 13. The agent recommended 10 of 13. The owner's reason: parents usually write the city, and they check the form before searching.
   - Flow diagram in `DESIGN.md` redrawn at the owner's request so the parts are named: screen numbers, main screen per role, and results separated from screens. No behavior changed. Rendered locally with Mermaid to check it.
+  - New babysitter, decided by the owner: she lands on her profile (S7) and cannot use other screens until every field marked with an asterisk is filled in (AC2.8). The required fields are the ones already needed for a complete profile; neighborhoods and free hours are not required.
 - Owner review: in progress

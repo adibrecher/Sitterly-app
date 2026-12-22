@@ -12,7 +12,8 @@ Square boxes are screens, numbered as in the table below. Rounded boxes are resu
 flowchart TD
   S1["<b>S1</b> Welcome"] --> S2["<b>S2</b> Sign up / sign in"]
   S2 -->|Parent| S3
-  S2 -->|Babysitter| S8
+  S2 -->|New babysitter| S7
+  S2 -->|Babysitter with a full profile| S8
   subgraph P["Parent screens"]
     S3["<b>S3</b> Search<br/>MAIN SCREEN"]
     S4["<b>S4</b> Results"]
@@ -26,7 +27,8 @@ flowchart TD
   subgraph B["Babysitter screens"]
     S8["<b>S8</b> Requests received<br/>MAIN SCREEN"]
     S7["<b>S7</b> My profile and free hours"]
-    S8 <--> S7
+    S7 -->|All required fields saved| S8
+    S8 --> S7
   end
   S5 -.->|New request appears| S8
   S8 -->|Accept| R1(["Booked: phone numbers<br/>shown in S6 and S8"])
@@ -43,7 +45,7 @@ flowchart TD
 | S4 | Results (parent) | The search in words, then babysitter cards | Open profile | Loading; no results; connection error |
 | S5 | Babysitter profile (parent) | Name, cities, experience, rate, requested hours | Send request | Hours just taken; request already sent |
 | S6 | My requests (parent) | Newest first, status in words | Call or cancel, once accepted | No requests; declined; expired; no longer available; cancelled |
-| S7 | My profile and free hours (babysitter) | First name from sign-up, profile details, then upcoming free hours | Save | Incomplete profile; overlapping hours; hours with a booking |
+| S7 | My profile and free hours (babysitter) | First name from sign-up, profile details with required fields marked by an asterisk, then upcoming free hours | Save | Required details missing, other screens locked; overlapping hours; hours with a booking |
 | S8 | Requests received (babysitter) | Waiting requests first | Accept; cancel, once accepted | No requests; hours already booked; expired; cancelled |
 
 A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept asks for confirmation, because it shares the phone number. Cancel also asks for confirmation, because it takes effect immediately and cannot be undone.

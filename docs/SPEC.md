@@ -8,7 +8,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 ## 2. Acceptance criteria
 
 ### C1 Sign-up
-- **AC1.1** With a valid email, a password of at least 8 characters, role, first name, Israeli mobile number and the 18+ box ticked, the account is created and the user lands on their role's home screen.
+- **AC1.1** With a valid email, a password of at least 8 characters, role, first name, Israeli mobile number and the 18+ box ticked, the account is created. A parent lands on search (S3), and a babysitter on her profile (S7).
 - **AC1.2** If a field is missing or invalid, or the box is not ticked, no account is created and the message names the field to fix.
 - **AC1.3** The role cannot be changed after sign-up. A parent cannot open babysitter screens or perform babysitter actions, and the reverse, even by calling the server directly.
 
@@ -20,6 +20,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC2.5** A babysitter appears in search only after the profile is complete.
 - **AC2.6** The babysitter's own profile screen (S7) shows the first name given at sign-up. It cannot be edited after the account is created.
 - **AC2.7** A babysitter can also mark any number of neighborhoods in each of her cities, from the fixed list ([NEIGHBORHOODS.md](NEIGHBORHOODS.md)) or by choosing "other" and typing a name. This is optional: a profile without neighborhoods is still complete and appears in search. Neighborhoods affect only the order of results (AC3.9) and are never shown to parents.
+- **AC2.8** Required profile fields are marked with an asterisk: cities, years of experience, description and hourly rate. Until all of them are saved, a babysitter can use only her profile screen; opening any other screen brings her back to it, also when she signs in again. Afterwards, signing in opens *Requests received* (S8).
 
 ### C3 Search
 - **AC3.1** Given an area, date and hours, results are exactly the babysitters who chose that city and have one block of free hours covering the whole request (D4) and no accepted booking that overlaps it.
