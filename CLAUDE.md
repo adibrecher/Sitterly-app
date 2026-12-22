@@ -26,7 +26,7 @@ Point to these files instead of copying them here. If they conflict with each ot
 3. Work on a branch. Keep `main` stable.
 4. Make one logical change per commit. The message says honestly what changed and why.
 5. Run the checks and report the exact commands and their real output.
-6. Add an entry to `docs/AUDIT_TRAIL.md` while the work is happening. Never backfill or invent entries.
+6. Add an entry to `docs/AUDIT_TRAIL.md` while the work is happening. Never backfill or invent entries. Log only changes, additions and new remarks. If the owner goes over something and it stays as written, do not log it.
 7. Open a pull request. The owner decides on the merge.
 
 When the owner changes a document, update the date in the status line at its top.
