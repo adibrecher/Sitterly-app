@@ -36,7 +36,7 @@ Mark an item only when it is really finished.
 
 **Stage 1: documents, design, setup**
 - [x] Owner answers D1 to D8 and approves the documents
-- [ ] Sketches of the screens are reviewed
+- [x] Sketches of the screens are reviewed
 - [ ] Project created; lint, type check, tests and CI run on an empty app
 
 **Stage 2: the working product**

@@ -195,4 +195,14 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons: written in the future tense where nothing is built, so it does not claim more than exists. No personal details of the owner.
 - Verification (commands, real output, screenshots): a script checked that every local link, section link and image exists.
 - Failures, limitations and open risks: run instructions are missing until there is code. The status must be updated as the work moves forward.
-- Owner review: pending
+- Owner review: accepted by approving the merge
+
+## 2026-12-22: merge the README, sketches and final documents into main
+- Intent and why: `main` should hold the approved version before any code is written.
+- Commit before the run (SHA and message): `c50aa93` "Add a README that explains the project".
+- Plan, and who approved it: the owner approved merging pull request 1 after a summary of its contents.
+- Actions, changed files, branch: merged pull request 1 into `main` as `bc9969d`; marked the sketch review as done in `PRD.md`.
+- Verification (commands, real output, screenshots): `git diff origin/main c50aa93` showed no differences after the merge.
+- Failures, limitations and open risks: the owner asked why `main` had been created without their approval. The agent had announced it as the step after document approval, but did not ask separately. From now on, every write to `main` needs the owner's explicit yes.
+- Owner review: accepted
+- Next step: the owner decides whether to start writing code.
