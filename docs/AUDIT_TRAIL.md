@@ -195,4 +195,24 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons: written in the future tense where nothing is built, so it does not claim more than exists. No personal details of the owner.
 - Verification (commands, real output, screenshots): a script checked that every local link, section link and image exists.
 - Failures, limitations and open risks: run instructions are missing until there is code. The status must be updated as the work moves forward.
+- Owner review: accepted by approving the merge
+
+## 2026-12-22: merge the README, sketches and final documents into main
+- Intent and why: `main` should hold the approved version before any code is written.
+- Commit before the run (SHA and message): `c50aa93` "Add a README that explains the project".
+- Plan, and who approved it: the owner approved merging pull request 1 after a summary of its contents.
+- Actions, changed files, branch: merged pull request 1 into `main` as `bc9969d`; marked the sketch review as done in `PRD.md`.
+- Verification (commands, real output, screenshots): `git diff origin/main c50aa93` showed no differences after the merge.
+- Failures, limitations and open risks: the owner asked why `main` had been created without their approval. The agent had announced it as the step after document approval, but did not ask separately. From now on, every write to `main` needs the owner's explicit yes.
+- Owner review: accepted
+- Next step: the owner decides whether to start writing code.
+
+## 2026-12-22: English translations for the Hebrew examples
+- Intent and why: the owner noticed that all the examples in the AI evaluation table are in Hebrew, which the lecturer may not be able to follow.
+- Specification / acceptance criteria: the evaluation set in `SPEC.md`; the Hebrew inputs and expected answers must not change.
+- Commit before the run (SHA and message): `dd42061` "Log the merge into main and the sketch review".
+- Plan, and who approved it: keep the Hebrew sentences as the real input, and add a translation column and a line that explains why. The owner approved.
+- Actions, changed files, branch: `SPEC.md` (evaluation table, AC3.10) and `DESIGN.md` (cancellation notice), on `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: translating the inputs themselves was rejected, because it would not test what parents really write. `NEIGHBORHOODS.md` stays in Hebrew, because it is the list shown on screen; it already says so in English.
+- Verification (commands, real output, screenshots): a script confirmed that all 13 Hebrew sentences are identical to the ones before the change.
 - Owner review: pending

@@ -50,7 +50,7 @@ flowchart TD
 
 A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept asks for confirmation, because it shares the phone numbers and the babysitter's last name. Cancel also asks for confirmation, because it takes effect immediately and cannot be undone.
 
-**Cancellation notice:** the next time the other side opens the app, a message appears over any screen, for example "ההזמנה ל-24.12, 20:00-23:00, בוטלה", with one button to close it.
+**Cancellation notice:** the next time the other side opens the app, a message appears over any screen, for example "ההזמנה ל-24.12, 20:00-23:00, בוטלה" ("The booking for 24.12, 20:00-23:00, was cancelled"), with one button to close it.
 
 ## Before building
 Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with the owner. Record what changed.
