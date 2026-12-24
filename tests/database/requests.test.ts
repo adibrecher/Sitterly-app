@@ -73,9 +73,10 @@ describe("AC4.3 only the babysitter who was asked answers, and only once", () =>
   });
 });
 
-test("AC4.7 a request whose start time has passed cannot be accepted", async () => {
+test("AC4.7 a request whose start time has passed cannot be accepted or declined", async () => {
   const id = await newRequest(dana, sitter, at(-1, 17), at(-1, 20));
   expect((await accept(sitter, id)).error?.message).toBe("request_expired");
+  expect((await decline(sitter, id)).error?.message).toBe("request_expired");
   expect(await statusOf(id)).toBe("pending");
 });
 
