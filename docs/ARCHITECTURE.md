@@ -53,8 +53,13 @@ sequenceDiagram
 
 **Database tests** run against the real Supabase software in Docker, on the developer's computer and on GitHub, never against the online project. They sign in as different users and call the database address directly, as an attacker could.
 
+## Updating the online database
+After every merge into `main` that adds a file to `supabase/migrations/`, a GitHub Actions job (`.github/workflows/database.yml`) applies the new files to the online project. A merge is possible only when the checks pass, so the online database gets only migrations that passed the database tests. The job first prints what it is going to apply.
+
+The job reads three GitHub secrets that the owner adds: an access token, the database password and the project ID. They never appear in the repository or in the conversation with the agent.
+
 ## Keeping the database awake
-Supabase pauses a free project that does not have [enough database activity in a week](https://supabase.com/docs/guides/platform/free-project-pausing). Planned, not built yet: a scheduled GitHub Actions job that runs every day and sends a few small read queries that return no personal data. It will use only the public key, stored as a GitHub secret. If a query fails, the job will fail, so GitHub shows it in red.
+Supabase pauses a free project that does not have [enough database activity in a week](https://supabase.com/docs/guides/platform/free-project-pausing). A scheduled GitHub Actions job (`.github/workflows/keep-awake.yml`) runs every day and calls `keep_alive`, a database function that reads no table and returns only `true`. It uses only the public key, stored as a GitHub secret. If the call fails, the job fails, so GitHub shows it in red.
 
 **Limits:** Supabase says that a few requests a day are usually enough, but does not promise it, so the project is still checked before the demo. GitHub [stops scheduled jobs](https://docs.github.com/actions/managing-workflow-runs/disabling-and-enabling-a-workflow) in a public repository after 60 days without activity. A paused project keeps its data and is resumed by hand.
 

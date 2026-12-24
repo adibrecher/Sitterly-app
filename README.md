@@ -111,7 +111,7 @@ The work is iterative. The architecture, the components and the decisions can ch
 |---|---|
 | Documents and screen sketches | Ready |
 | Project setup and automated checks | Ready |
-| Sign-up, profile, search and requests | Started: the database rules for hidden phones and double booking |
+| Sign-up, profile, search and requests | Started: the database rules for hidden phones and double booking, and an online database that GitHub keeps up to date |
 | AI search, full check and deployment | Not started |
 
 ## Documents
