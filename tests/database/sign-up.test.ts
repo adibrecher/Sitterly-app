@@ -26,19 +26,22 @@ async function signUp(details: Details, password = "eight-ch") {
   return { client, email, ...answer };
 }
 
-/** True if any trace of the email is in the database: a user, a profile or contact details. */
+/** True if a user with this email exists. Profiles and contact details cannot exist without one. */
 async function accountExists(email: string): Promise<boolean> {
-  const { data } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  const { data, error } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  if (error) throw error;
   return data.users.some((user) => user.email === email);
 }
 
-/** The date in Israel, a number of years and days ago, as yyyy-mm-dd. */
+/**
+ * The date in Israel, a number of years and days ago, as yyyy-mm-dd.
+ * Like the database, 29 February minus a number of years is 28 February.
+ */
 function israelDate(yearsAgo: number, daysAgo = 0): string {
-  const today = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jerusalem" }));
-  today.setFullYear(today.getFullYear() - yearsAgo);
-  today.setDate(today.getDate() - daysAgo);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  const [year, month, day] = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }).split("-").map(Number);
+  const lastDay = new Date(Date.UTC(year - yearsAgo, month, 0)).getUTCDate();
+  const date = new Date(Date.UTC(year - yearsAgo, month - 1, Math.min(day, lastDay) - daysAgo));
+  return date.toISOString().slice(0, 10);
 }
 
 describe("AC1.1 a valid sign-up creates the account", () => {
@@ -79,6 +82,7 @@ describe("AC1.2 a missing or invalid detail creates no account", () => {
     ["no role", { ...parent, role: undefined }],
     ["unknown role", { ...parent, role: "admin" }],
     ["empty first name", { ...parent, first_name: "  " }],
+    ["first name that is not text", { ...parent, first_name: { a: 1 } }],
     ["no phone", { ...parent, phone: undefined }],
     ["phone that is not an Israeli mobile", { ...parent, phone: "0312345678" }],
     ["phone too short", { ...parent, phone: "050123456" }],
@@ -97,7 +101,7 @@ describe("AC1.3 the role is fixed", () => {
   test("AC1.3 changing the sign-up details afterwards does not change the role", async () => {
     const { client, data } = await signUp(parent);
     const id = data.user!.id;
-    await client.auth.updateUser({ data: { role: "babysitter" } });
+    await must(client.auth.updateUser({ data: { role: "babysitter" } }));
     const role = await must(admin.from("profiles").select("role").eq("user_id", id).single());
     expect(role).toEqual({ role: "parent" });
   });
@@ -146,9 +150,12 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
     const birthDate = await client.from("birth_dates").update({ birth_date: "1990-01-01" }).eq("user_id", id);
     expect(lastName.error?.code).toBe("42501");
     expect(birthDate.error?.code).toBe("42501");
-    await client.auth.updateUser({ data: { last_name: "Other", birth_date: "1990-01-01" } });
+    await must(client.auth.updateUser({ data: { last_name: "Other", birth_date: "1990-01-01" } }));
     expect(await must(admin.from("birth_dates").select("birth_date").eq("user_id", id).single())).toEqual({
       birth_date: "2000-05-17",
+    });
+    expect(await must(admin.from("contacts").select("last_name").eq("user_id", id).single())).toEqual({
+      last_name: "Invented",
     });
   });
 
@@ -158,5 +165,29 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
     const id = await newRequest(asker, sitter, at(3, 17), at(3, 20));
     await must(sitter.client.rpc("accept_request", { request_id: id }));
     expect(await must(asker.client.from("birth_dates").select("*"))).toEqual([]);
+  });
+});
+
+test("AC1.4 the private details are not kept a second time with the user", async () => {
+  const { data } = await signUp(babysitter);
+  const { data: found, error } = await admin.auth.admin.getUserById(data.user!.id);
+  if (error) throw error;
+  for (const key of ["role", "first_name", "phone", "last_name", "birth_date", "adult"]) {
+    expect(found.user.user_metadata, key).not.toHaveProperty(key);
+  }
+});
+
+describe("AC1.3 only a parent asks, and only a babysitter is asked", () => {
+  test("AC1.3 a request to a parent, or from a babysitter, is refused even by a direct write", async () => {
+    const dana = await signIn("Dana", "parent", "0500000041");
+    const gil = await signIn("Gil", "parent", "0500000042");
+    const noa = await signIn("Noa", "babysitter", "0500000043", "Invented");
+    const tal = await signIn("Tal", "babysitter", "0500000044", "Invented");
+    for (const [asker, asked] of [[dana, gil], [noa, tal], [noa, dana]]) {
+      const { error } = await admin
+        .from("requests")
+        .insert({ parent_id: asker.id, sitter_id: asked.id, starts_at: at(3, 17), ends_at: at(3, 20) });
+      expect(error?.message).toBe("request_roles_invalid");
+    }
   });
 });
