@@ -1,0 +1,40 @@
+name: Update the online database
+
+# Applies new files from supabase/migrations to the online Supabase project.
+# It runs after a merge into main, which is possible only when the checks pass.
+on:
+  push:
+    branches: [main]
+    paths: [supabase/migrations/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: online-database
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    # Also when started by hand: only main, which passed the checks.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # The secrets are given only to the steps that need them, not to npm ci.
+      - name: Apply new migrations
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+        run: |
+          npx supabase link --project-ref "$SUPABASE_PROJECT_ID"
+          npx supabase db push --remote --dry-run
+          npx supabase db push --remote --yes

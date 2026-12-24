@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** APPROVED by the owner on 2026-12-22 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-24 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
 
 This is the current plan, not a final one. The architecture and its components can change as the work moves forward. The owner decides on each change, and the reason is recorded in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
 
@@ -53,8 +53,13 @@ sequenceDiagram
 
 **Database tests** run against the real Supabase software in Docker, on the developer's computer and on GitHub, never against the online project. They sign in as different users and call the database address directly, as an attacker could.
 
+## Updating the online database
+After every merge into `main` that adds a file to `supabase/migrations/`, a GitHub Actions job (`.github/workflows/database.yml`) applies the new files to the online project. A merge is possible only when the checks pass, so the online database gets only migrations that passed the database tests. Started by hand, it also runs only on `main`. It prints what it applies, but does not wait for anyone to read it.
+
+The job reads three GitHub secrets that the owner adds: an access token, the database password and the project ID. They never appear in the repository or in the conversation with the agent. The access token is limited to this project and to reading its settings and keys, as Supabase [recommends for CI](https://supabase.com/docs/guides/platform/personal-access-tokens). It is still given only to the step that applies the migrations. The database password is made of letters and digits only, so that a log cannot show it in another form.
+
 ## Keeping the database awake
-Supabase pauses a free project that does not have [enough database activity in a week](https://supabase.com/docs/guides/platform/free-project-pausing). Planned, not built yet: a scheduled GitHub Actions job that runs every day and sends a few small read queries that return no personal data. It will use only the public key, stored as a GitHub secret. If a query fails, the job will fail, so GitHub shows it in red.
+Supabase pauses a free project that does not have [enough database activity in a week](https://supabase.com/docs/guides/platform/free-project-pausing). A scheduled GitHub Actions job (`.github/workflows/keep-awake.yml`) runs every day and calls `keep_alive`, a database function that reads no table and returns only `true`. It uses only the public key, stored as a GitHub secret. If the call fails, the job fails, so GitHub shows it in red.
 
 **Limits:** Supabase says that a few requests a day are usually enough, but does not promise it, so the project is still checked before the demo. GitHub [stops scheduled jobs](https://docs.github.com/actions/managing-workflow-runs/disabling-and-enabling-a-workflow) in a public repository after 60 days without activity. A paused project keeps its data and is resumed by hand.
 
@@ -63,7 +68,8 @@ Supabase pauses a free project that does not have [enough database activity in a
 - Sending, accepting, declining and cancelling go through database functions that check who is calling, the status and the time. Direct status changes are blocked.
 - A database constraint prevents two accepted requests for the same babysitter from overlapping, so two simultaneous clicks cannot double book. Cancelled bookings are not counted.
 - The cancellation notice is read from the database when a page loads. No push, email or SMS service is used.
-- Keys with elevated rights stay on the server and are never sent to the browser or committed.
+- Keys with elevated rights stay on the server and are never sent to the browser or committed. In GitHub they are secrets, given only to the step that needs them.
+- `keep_alive` can be called without signing in. It reads no table and returns only `true`.
 
 ## AI contract
 - **Input:** the sentence, the current date and time in Israel, and the lists of cities and neighborhoods.
