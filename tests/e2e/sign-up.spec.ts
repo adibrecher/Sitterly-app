@@ -70,7 +70,8 @@ test("AC1.2 a short password is named next to its field, and no account is creat
   await page.getByLabel("מייל").fill(email);
   await page.getByLabel("סיסמה").fill("seven-c");
   await page.getByRole("button", { name: "להתחברות" }).click();
-  await expect(page.getByRole("alert")).toHaveText("המייל או הסיסמה לא נכונים.");
+  // Next.js adds an alert of its own for page changes, outside main.
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("המייל או הסיסמה לא נכונים.");
 });
 
 test("AC1.2 an email that already has an account is named", async ({ page }, info) => {

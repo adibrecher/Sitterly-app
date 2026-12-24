@@ -1,0 +1,159 @@
+.main {
+  max-width: 28rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.main h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.field label,
+.choice legend,
+.date legend {
+  font-weight: 500;
+}
+
+.field input,
+.date select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 2px solid var(--pink);
+  border-radius: 1rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.choice,
+.date {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.choice legend,
+.date legend {
+  margin-bottom: 0.5rem;
+}
+
+.choice label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border: 2px solid var(--pink);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.choice label:has(input:checked) {
+  border-color: var(--pink-strong);
+  background: var(--pink);
+}
+
+.date {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1.3fr;
+  gap: 0.5rem;
+}
+
+.date legend,
+.date .error {
+  grid-column: 1 / -1;
+}
+
+.date label span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.date select {
+  padding: 0 0.5rem;
+}
+
+.check label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--pink-strong);
+}
+
+.error,
+.problem {
+  margin: 0;
+  color: #b3261e;
+  white-space: pre-line;
+}
+
+.choice .error {
+  flex-basis: 100%;
+}
+
+.primary,
+.secondary {
+  min-height: 3.5rem;
+  padding: 0 1.5rem;
+  border-radius: 1.75rem;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  border: 0;
+  background: var(--pink-strong);
+}
+
+.secondary {
+  border: 2px solid var(--pink-strong);
+  background: #fff;
+}
+
+.other {
+  margin: 0;
+  text-align: center;
+}
+
+.other a {
+  color: inherit;
+  font-weight: 600;
+}

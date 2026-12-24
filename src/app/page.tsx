@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./page.module.css";
 
 export default function WelcomePage() {
@@ -10,6 +11,14 @@ export default function WelcomePage() {
         </h1>
         <p>מחפשים, שולחים בקשה, ויוצאים.</p>
       </div>
+      <nav className={styles.actions}>
+        <Link href="/sign-up" className={styles.primary}>
+          להרשמה מהירה
+        </Link>
+        <Link href="/sign-in" className={styles.secondary}>
+          להתחברות
+        </Link>
+      </nav>
       <Image
         className={styles.drawing}
         src="/welcome.svg"
