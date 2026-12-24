@@ -1,0 +1,101 @@
+import { beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { admin, at, must, newRequest, type Person, signIn, visitor } from "./people";
+
+let parent: Person;
+let sitter: Person;
+let stranger: Person;
+
+beforeAll(async () => {
+  parent = await signIn("Dana", "parent", "0500000001");
+  sitter = await signIn("Noa", "babysitter", "0500000002", "Invented");
+  stranger = await signIn("Gil", "parent", "0500000003");
+});
+
+beforeEach(async () => {
+  await must(admin.from("requests").delete().in("sitter_id", [sitter.id]));
+});
+
+/** Everything a person can read from the contacts table, not only what a screen asks for. */
+async function phonesSeenBy(person: Person): Promise<string[]> {
+  const rows = await must(person.client.from("contacts").select("phone"));
+  return rows!.map((row) => row.phone).sort();
+}
+
+describe("AC4.4 phones stay hidden until the request is accepted", () => {
+  test("AC4.4 without a request, each person reads only their own phone", async () => {
+    expect(await phonesSeenBy(parent)).toEqual([parent.phone]);
+    expect(await phonesSeenBy(sitter)).toEqual([sitter.phone]);
+  });
+
+  test("AC4.4 while the request is pending, neither side reads the other's phone", async () => {
+    await newRequest(parent, sitter, at(3, 18), at(3, 21));
+    expect(await phonesSeenBy(parent)).toEqual([parent.phone]);
+    expect(await phonesSeenBy(sitter)).toEqual([sitter.phone]);
+  });
+
+  test("AC4.4 after acceptance both sides read the phone, and the parent the last name", async () => {
+    const id = await newRequest(parent, sitter, at(3, 18), at(3, 21));
+    await must(sitter.client.rpc("accept_request", { request_id: id }));
+    expect(await phonesSeenBy(parent)).toEqual([parent.phone, sitter.phone]);
+    expect(await phonesSeenBy(sitter)).toEqual([parent.phone, sitter.phone]);
+    const seen = await must(parent.client.from("contacts").select("last_name").eq("user_id", sitter.id).single());
+    expect(seen).toEqual({ last_name: "Invented" });
+  });
+
+  test("AC4.4 after a decline, neither side reads the other's phone", async () => {
+    const id = await newRequest(parent, sitter, at(3, 18), at(3, 21));
+    await must(sitter.client.rpc("decline_request", { request_id: id }));
+    expect(await phonesSeenBy(parent)).toEqual([parent.phone]);
+    expect(await phonesSeenBy(sitter)).toEqual([sitter.phone]);
+  });
+
+  test("AC4.4 another parent reads nothing from an accepted booking", async () => {
+    const id = await newRequest(parent, sitter, at(3, 18), at(3, 21));
+    await must(sitter.client.rpc("accept_request", { request_id: id }));
+    expect(await phonesSeenBy(stranger)).toEqual([stranger.phone]);
+  });
+
+  test("AC4.4 a visitor who did not sign in reads nothing", async () => {
+    for (const table of ["contacts", "profiles", "requests"]) {
+      const { data, error } = await visitor.from(table).select("*");
+      expect(data ?? [], table).toEqual([]);
+      expect(error, table).not.toBeNull();
+    }
+  });
+
+  test("AC4.4 a parent cannot open the phone by changing or writing a request", async () => {
+    const id = await newRequest(parent, sitter, at(3, 18), at(3, 21));
+    const changed = await parent.client.from("requests").update({ status: "accepted" }).eq("id", id);
+    expect(changed.error).not.toBeNull();
+    const added = await parent.client.from("requests").insert({
+      parent_id: parent.id,
+      sitter_id: sitter.id,
+      starts_at: at(4, 18),
+      ends_at: at(4, 21),
+      status: "accepted",
+    });
+    expect(added.error).not.toBeNull();
+    const accepted = await parent.client.rpc("accept_request", { request_id: id });
+    expect(accepted.error?.message).toBe("request_not_found");
+    expect(await phonesSeenBy(parent)).toEqual([parent.phone]);
+  });
+});
+
+describe("AC4.12 the phone follows the booking", () => {
+  test("AC4.12 cancelling hides the phone again", async () => {
+    const id = await newRequest(parent, sitter, at(3, 18), at(3, 21));
+    await must(sitter.client.rpc("accept_request", { request_id: id }));
+    await must(parent.client.rpc("cancel_booking", { request_id: id }));
+    expect(await phonesSeenBy(parent)).toEqual([parent.phone]);
+    expect(await phonesSeenBy(sitter)).toEqual([sitter.phone]);
+  });
+
+  test("AC4.12 another accepted booking between the same people still shows it", async () => {
+    const first = await newRequest(parent, sitter, at(3, 18), at(3, 21));
+    const second = await newRequest(parent, sitter, at(4, 18), at(4, 21));
+    await must(sitter.client.rpc("accept_request", { request_id: first }));
+    await must(sitter.client.rpc("accept_request", { request_id: second }));
+    await must(sitter.client.rpc("cancel_booking", { request_id: first }));
+    expect(await phonesSeenBy(parent)).toEqual([parent.phone, sitter.phone]);
+  });
+});
