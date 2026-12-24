@@ -31,6 +31,13 @@ async function fillBabysitter(page: Page, email: string, born: { day: string; mo
 
 const create = (page: Page) => page.getByRole("button", { name: "יצירת חשבון" }).click();
 
+/** Signs up again with the same email and valid details: this works only if no account was created before. */
+async function expectNoAccount(page: Page, email: string) {
+  await fillParent(page, email);
+  await create(page);
+  await expect(page).toHaveURL("/home");
+}
+
 test("AC1.1 a parent signs up and is signed in", async ({ page }, info) => {
   await fillParent(page, newEmail("dana", info));
   await create(page);
@@ -66,9 +73,14 @@ test("AC1.2 a short password is named next to its field, and no account is creat
   await expect(page.getByLabel("סיסמה")).toHaveAccessibleDescription("הסיסמה צריכה לפחות 8 תווים.");
   await expect(page.getByLabel("מייל")).toHaveValue(email);
 
+  // No account was created, so the same email can still sign up.
+  await expectNoAccount(page, email);
+});
+
+test("AC1.2 a wrong email or password at sign-in is told in words", async ({ page }, info) => {
   await page.goto("/sign-in");
-  await page.getByLabel("מייל").fill(email);
-  await page.getByLabel("סיסמה").fill("seven-c");
+  await page.getByLabel("מייל").fill(newEmail("nobody", info));
+  await page.getByLabel("סיסמה").fill("eight-ch");
   await page.getByRole("button", { name: "להתחברות" }).click();
   // Next.js adds an alert of its own for page changes, outside main.
   await expect(page.getByRole("main").getByRole("alert")).toHaveText("המייל או הסיסמה לא נכונים.");
@@ -88,12 +100,14 @@ test("AC1.2 an email that already has an account is named", async ({ page }, inf
 test("AC1.4 a babysitter younger than 18 is told why, and no account is created", async ({ page }, info) => {
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }).split("-").map(Number);
   const year = String(today[0] - 17);
-  await fillBabysitter(page, newEmail("young", info), { day: "1", month: "1", year });
+  const email = newEmail("young", info);
+  await fillBabysitter(page, email, { day: "1", month: "1", year });
   await create(page);
   await expect(page).toHaveURL("/sign-up");
   await expect(page.getByRole("group", { name: "תאריך לידה" })).toHaveAccessibleDescription(
     "אפשר להירשם כבייביסיטר רק מגיל 18.",
   );
+  await expectNoAccount(page, email);
 });
 
 test("AC1.1 a signed-up parent signs out and signs in again", async ({ page }, info) => {
@@ -112,12 +126,40 @@ test("AC1.1 a signed-up parent signs out and signs in again", async ({ page }, i
   await expect(page.getByRole("heading", { name: "שלום Dana" })).toBeVisible();
 });
 
-test("AC5.1 the sign-up page fits a phone without scrolling sideways", async ({ page }) => {
+test("AC5.1 sign-up with every message, sign-in and the screen after them fit a phone without scrolling sideways", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "phone", "Only the phone width can show sideways scrolling.");
+  const fits = async () => {
+    const { content, screen } = await page.evaluate(() => ({
+      content: document.documentElement.scrollWidth,
+      screen: document.documentElement.clientWidth,
+    }));
+    expect(content).toBeLessThanOrEqual(screen);
+  };
   await page.goto("/sign-up");
   await page.getByLabel("בייביסיטר", { exact: true }).check();
-  const { content, screen } = await page.evaluate(() => ({
-    content: document.documentElement.scrollWidth,
-    screen: document.documentElement.clientWidth,
-  }));
-  expect(content).toBeLessThanOrEqual(screen);
+  await create(page);
+  await expect(page.getByText("צריך שם משפחה.")).toBeVisible();
+  await fits();
+  await page.goto("/sign-in");
+  await fits();
+  await fillParent(page, newEmail("wide", info));
+  await create(page);
+  await expect(page).toHaveURL("/home");
+  await fits();
+});
+
+test("AC1.2 a password that sign-up would refuse is named before the account is created", async ({ page }, info) => {
+  await fillParent(page, newEmail("long", info));
+  await page.getByLabel("סיסמה").fill("x".repeat(73));
+  await create(page);
+  await expect(page.getByLabel("סיסמה")).toHaveAccessibleDescription("הסיסמה ארוכה מדי: עד 72 תווים באנגלית.");
+});
+
+test("AC1.4 the list of years starts 14 years before this year", async ({ page }) => {
+  const year = Number(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }).slice(0, 4));
+  await page.goto("/sign-up");
+  await page.getByLabel("בייביסיטר", { exact: true }).check();
+  await expect(page.getByLabel("שנה").locator("option").nth(1)).toHaveText(String(year - 14));
 });

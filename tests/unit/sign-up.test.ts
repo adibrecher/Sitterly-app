@@ -51,6 +51,8 @@ describe("AC1.2 a missing or wrong detail names the field to fix", () => {
   test.each([
     ["email", { ...parent, email: "dana" }],
     ["password", { ...parent, password: "seven-c" }],
+    ["password", { ...parent, password: "😀😀😀😀" }],
+    ["password", { ...parent, password: "x".repeat(73) }],
     ["role", { ...parent, role: "" }],
     ["first_name", { ...parent, first_name: "  " }],
     ["phone", { ...parent, phone: "0300000001" }],
