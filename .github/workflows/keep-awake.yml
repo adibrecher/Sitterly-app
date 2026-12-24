@@ -19,10 +19,15 @@ jobs:
           SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          answer=$(curl --fail-with-body --silent --show-error --max-time 30 \
+          # The secret key would also work here, so refuse anything but the public key.
+          case "$SUPABASE_PUBLISHABLE_KEY" in
+            sb_publishable_*) ;;
+            *) echo "SUPABASE_PUBLISHABLE_KEY must be the publishable key (sb_publishable_...)"; exit 1 ;;
+          esac
+          answer=$(curl --silent --show-error --max-time 30 \
             --request POST "https://${SUPABASE_PROJECT_ID}.supabase.co/rest/v1/rpc/keep_alive" \
             --header "apikey: ${SUPABASE_PUBLISHABLE_KEY}" \
             --header "Content-Type: application/json" \
-            --data '{}')
+            --data '{}') || true
           echo "Answer: $answer"
           test "$answer" = "true"

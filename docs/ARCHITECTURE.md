@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** APPROVED by the owner on 2026-12-22 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-24 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
 
 This is the current plan, not a final one. The architecture and its components can change as the work moves forward. The owner decides on each change, and the reason is recorded in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
 
@@ -54,9 +54,9 @@ sequenceDiagram
 **Database tests** run against the real Supabase software in Docker, on the developer's computer and on GitHub, never against the online project. They sign in as different users and call the database address directly, as an attacker could.
 
 ## Updating the online database
-After every merge into `main` that adds a file to `supabase/migrations/`, a GitHub Actions job (`.github/workflows/database.yml`) applies the new files to the online project. A merge is possible only when the checks pass, so the online database gets only migrations that passed the database tests. The job first prints what it is going to apply.
+After every merge into `main` that adds a file to `supabase/migrations/`, a GitHub Actions job (`.github/workflows/database.yml`) applies the new files to the online project. A merge is possible only when the checks pass, so the online database gets only migrations that passed the database tests. Started by hand, it also runs only on `main`. It prints what it applies, but does not wait for anyone to read it.
 
-The job reads three GitHub secrets that the owner adds: an access token, the database password and the project ID. They never appear in the repository or in the conversation with the agent.
+The job reads three GitHub secrets that the owner adds: an access token, the database password and the project ID. They never appear in the repository or in the conversation with the agent. The access token can manage the whole Supabase account, so it is given only to the step that applies the migrations. The database password is made of letters and digits only, so that a log cannot show it in another form.
 
 ## Keeping the database awake
 Supabase pauses a free project that does not have [enough database activity in a week](https://supabase.com/docs/guides/platform/free-project-pausing). A scheduled GitHub Actions job (`.github/workflows/keep-awake.yml`) runs every day and calls `keep_alive`, a database function that reads no table and returns only `true`. It uses only the public key, stored as a GitHub secret. If the call fails, the job fails, so GitHub shows it in red.
@@ -68,7 +68,8 @@ Supabase pauses a free project that does not have [enough database activity in a
 - Sending, accepting, declining and cancelling go through database functions that check who is calling, the status and the time. Direct status changes are blocked.
 - A database constraint prevents two accepted requests for the same babysitter from overlapping, so two simultaneous clicks cannot double book. Cancelled bookings are not counted.
 - The cancellation notice is read from the database when a page loads. No push, email or SMS service is used.
-- Keys with elevated rights stay on the server and are never sent to the browser or committed.
+- Keys with elevated rights stay on the server and are never sent to the browser or committed. In GitHub they are secrets, given only to the step that needs them.
+- `keep_alive` can be called without signing in. It reads no table and returns only `true`.
 
 ## AI contract
 - **Input:** the sentence, the current date and time in Israel, and the lists of cities and neighborhoods.
