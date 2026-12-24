@@ -32,11 +32,15 @@ declare
 begin
   if coalesce(details ->> 'adult', '') <> 'true' then raise exception 'adult_not_declared'; end if;
   if role_text is null or role_text not in ('parent', 'babysitter') then raise exception 'role_invalid'; end if;
-  if first_name = '' then raise exception 'first_name_missing'; end if;
+  if jsonb_typeof(details -> 'first_name') is distinct from 'string' or first_name = '' then
+    raise exception 'first_name_missing';
+  end if;
   if phone is null or phone !~ '^05[0-9]{8}$' then raise exception 'phone_invalid'; end if;
 
   if role_text = 'babysitter' then
-    if last_name is null then raise exception 'last_name_missing'; end if;
+    if jsonb_typeof(details -> 'last_name') is distinct from 'string' or last_name is null then
+      raise exception 'last_name_missing';
+    end if;
     if birth_text is null or birth_text !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'birth_date_invalid'; end if;
     begin
       birth := birth_text::date;
@@ -53,6 +57,7 @@ begin
   if birth is not null then
     insert into public.birth_dates (user_id, birth_date) values (new.id, birth);
   end if;
+
   return new;
 end;
 $$;
@@ -62,3 +67,41 @@ revoke execute on function public.create_profile_from_sign_up() from public, ano
 create trigger create_profile_from_sign_up
   after insert on auth.users
   for each row execute function public.create_profile_from_sign_up();
+
+-- The details now live in the tables above. Supabase Auth writes the user row again right after
+-- sign-up, and the user can change these keys later, so they are removed on every write.
+-- Nothing can then read a stale or faked copy.
+create function public.remove_sign_up_details() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  new.raw_user_meta_data := coalesce(new.raw_user_meta_data, '{}'::jsonb)
+    - array['role', 'first_name', 'phone', 'last_name', 'birth_date', 'adult'];
+  return new;
+end;
+$$;
+
+revoke execute on function public.remove_sign_up_details() from public, anon, authenticated;
+
+create trigger remove_sign_up_details
+  before update on auth.users
+  for each row execute function public.remove_sign_up_details();
+
+-- Only a parent asks, and only a babysitter is asked (AC1.3), whoever writes the request.
+create function public.check_request_roles() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.profiles where user_id = new.parent_id and role = 'parent')
+    or not exists (select 1 from public.profiles where user_id = new.sitter_id and role = 'babysitter') then
+    raise exception 'request_roles_invalid';
+  end if;
+  return new;
+end;
+$$;
+
+revoke execute on function public.check_request_roles() from public, anon, authenticated;
+
+create trigger check_request_roles
+  before insert or update of parent_id, sitter_id on public.requests
+  for each row execute function public.check_request_roles();
