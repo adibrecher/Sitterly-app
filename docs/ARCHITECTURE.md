@@ -49,7 +49,7 @@ sequenceDiagram
 
 `status` is `pending`, `accepted`, `declined` or `cancelled`. *Expired* (from the start time) and *no longer available* (from an overlapping accepted booking or deleted free hours) are calculated, not stored, so a cancellation releases locked requests without extra steps.
 
-**Built so far:** `profiles`, `contacts` and `requests`, without the area, note and closed notice, which come with the screens that need them. The tables and rules are SQL files in `supabase/migrations/`, applied in order. They are written once and then never edited; a change is a new file.
+**Built so far:** `profiles`, `contacts`, `birth_dates` and `requests`, without the area, note and closed notice, which come with the screens that need them. At sign-up the app sends the details with the new user to Supabase Auth. A trigger in the database checks them and creates the profile, contact details and date of birth in the same step, so a wrong detail leaves no account. Email confirmation is off and the shortest password is 8; these two are settings of the online project, made by the owner, and of `supabase/config.jsonc` for the local copy. The tables and rules are SQL files in `supabase/migrations/`, applied in order. They are written once and then never edited; a change is a new file.
 
 **Database tests** run against the real Supabase software in Docker, on the developer's computer and on GitHub, never against the online project. They sign in as different users and call the database address directly, as an attacker could.
 
