@@ -35,6 +35,8 @@ test("S1 shows the drawing of a young woman lifting a child", async ({ page }) =
   await expect(drawing).toBeVisible();
   await expect.poll(() => drawing.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   const box = await drawing.boundingBox();
+  const sentence = await page.getByText("מחפשים, שולחים בקשה, ויוצאים.", { exact: true }).boundingBox();
+  expect(box!.y).toBeGreaterThanOrEqual(sentence!.y + sentence!.height);
   expect(box!.x).toBeGreaterThanOrEqual(0);
   expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
@@ -47,5 +49,6 @@ test("S1 loads its style: the name is on a pink hill at the bottom of the screen
   const bottom = await page.evaluate(() => document.documentElement.scrollHeight);
   expect(box!.width).toBe(page.viewportSize()!.width);
   expect(Math.round(box!.y + box!.height)).toBe(bottom);
-  expect(box!.y).toBeGreaterThan(drawing!.y);
+  // The hill covers only the bottom edge of the drawing.
+  expect(box!.y).toBeGreaterThan(drawing!.y + drawing!.height * 0.75);
 });

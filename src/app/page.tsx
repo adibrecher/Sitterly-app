@@ -16,7 +16,7 @@ export default function WelcomePage() {
         alt="בחורה צעירה מרימה ילד"
         width={390}
         height={420}
-        priority
+        preload
       />
       <p className={styles.name}>Sitterly</p>
     </main>
