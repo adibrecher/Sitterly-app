@@ -69,6 +69,8 @@ Supabase pauses a free project that does not have [enough database activity in a
 - A database constraint prevents two accepted requests for the same babysitter from overlapping, so two simultaneous clicks cannot double book. Cancelled bookings are not counted.
 - The cancellation notice is read from the database when a page loads. No push, email or SMS service is used.
 - Keys with elevated rights stay on the server and are never sent to the browser or committed. In GitHub they are secrets, given only to the step that needs them.
+- The sign-up details live only in the tables above. The copy that Supabase Auth keeps with the user is removed, so the app never reads details from the user's own session.
+- A request always goes from a parent to a babysitter; a trigger checks this on every write.
 - `keep_alive` can be called without signing in. It reads no table and returns only `true`.
 
 ## AI contract

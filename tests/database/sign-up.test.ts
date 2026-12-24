@@ -101,7 +101,7 @@ describe("AC1.3 the role is fixed", () => {
   test("AC1.3 changing the sign-up details afterwards does not change the role", async () => {
     const { client, data } = await signUp(parent);
     const id = data.user!.id;
-    await must(client.auth.updateUser({ data: { role: "babysitter" } }));
+    expect((await client.auth.updateUser({ data: { role: "babysitter" } })).error).toBeNull();
     const role = await must(admin.from("profiles").select("role").eq("user_id", id).single());
     expect(role).toEqual({ role: "parent" });
   });
@@ -150,7 +150,7 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
     const birthDate = await client.from("birth_dates").update({ birth_date: "1990-01-01" }).eq("user_id", id);
     expect(lastName.error?.code).toBe("42501");
     expect(birthDate.error?.code).toBe("42501");
-    await must(client.auth.updateUser({ data: { last_name: "Other", birth_date: "1990-01-01" } }));
+    expect((await client.auth.updateUser({ data: { last_name: "Other", birth_date: "1990-01-01" } })).error).toBeNull();
     expect(await must(admin.from("birth_dates").select("birth_date").eq("user_id", id).single())).toEqual({
       birth_date: "2000-05-17",
     });
