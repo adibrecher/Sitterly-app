@@ -52,3 +52,11 @@ test("S1 loads its style: the name is on a pink hill at the bottom of the screen
   // The hill covers only the bottom edge of the drawing.
   expect(box!.y).toBeGreaterThan(drawing!.y + drawing!.height * 0.75);
 });
+
+test("S1 leads to sign-up and to sign-in", async ({ page }) => {
+  await page.getByRole("link", { name: "להרשמה מהירה" }).click();
+  await expect(page).toHaveURL("/sign-up");
+  await page.goto("/");
+  await page.getByRole("link", { name: "להתחברות" }).click();
+  await expect(page).toHaveURL("/sign-in");
+});
