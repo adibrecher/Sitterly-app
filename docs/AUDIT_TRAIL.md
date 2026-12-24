@@ -282,5 +282,12 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Phones also visible while a request is pending: 2 failed. Expected only `0500000001` (an invented number), received the other side's number too.
   - No constraint against double booking: 3 failed. Two requests accepted at the same moment gave "accepted, accepted".
   - The constraint alone, without waiting: 1 failed. One request was accepted, but the other got "deadlock detected" after a second, instead of "hours already booked".
+- Review: the `reviewer` agent found nothing that must be fixed and made eight suggestions.
+  - It worked out that cancelling a booking and accepting an overlapping request at the same moment could end in "deadlock detected". A new test showed that this really happens; one word in the lock fixed it.
+  - Tests were added for reading other profiles, for direct changes and deletions, and for the last name. With all profiles made readable on purpose, the new test failed; restored.
+  - The shortest password is now 8, as in AC1.1, and the stage in `CLAUDE.md` was updated.
+  - Left for the sign-up and send-request steps: the database does not refuse yet a last name for a parent, or a request sent to a parent. Users cannot write such rows now.
+  - Left for the owner to decide: whether a request that has expired can still be declined. Now it can.
+  - Afterwards `npm run test:db` gave 23 passed. These fixes were not reviewed again.
 - Failures, limitations and open risks: accepting does not check yet that the free hours still exist (AC4.13), because free hours are not in the database yet. Sending a request, sign-up and the screens do not exist yet. The rules are not on any online database.
 - Owner review: pending

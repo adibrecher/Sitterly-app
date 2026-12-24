@@ -3,7 +3,7 @@
 ## Purpose and current stage
 Sitterly is a web app that helps parents find an available babysitter, and helps babysitters find work. It is a personal project for a course on LLM-augmented software development, so the engineering process counts as well as the product.
 
-**Current stage: setup. The documents were approved on 2026-12-22, and the owner approved starting to code the same day, with an empty app and its checks. The next stage starts after the owner approves it.**
+**Current stage: the database and sign-up, approved by the owner on 2026-12-24. The setup stage is finished. The next stage starts after the owner approves it.**
 
 ## Source of truth
 - Why and for whom: `docs/PROJECT_BRIEF.md`
