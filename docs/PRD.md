@@ -18,7 +18,7 @@ Only these four are built. Anything else needs the owner's approval.
 Quality requirements: Hebrew and right to left, works on a phone and a computer, clear loading, empty and error messages, labels on all fields, no paid services.
 
 ## Decisions
-The last column is filled in only where the owner changed the draft.
+The last column is filled in only where the owner changed the draft. Decisions can change again as the work moves forward.
 
 | # | Question | Answer in the draft | Why | What the owner changed |
 |---|---|---|---|---|
@@ -37,11 +37,12 @@ Mark an item only when it is really finished.
 **Stage 1: documents, design, setup**
 - [x] Decisions D1 to D8 are settled and the documents are ready
 - [x] Sketches of the screens are reviewed
-- [ ] Project created; lint, type check, tests and CI run on an empty app
+- [x] Project created; lint, type check, tests and CI run on an empty app
 - [ ] Branch protection on `main`, turned on by the owner in GitHub: merging only through a pull request, and only when the checks pass
 
 **Stage 2: the working product**
-- [ ] Sign-up and roles
+- [ ] Right after the Supabase account is opened: a scheduled GitHub Actions job that keeps the free database awake (see [ARCHITECTURE.md](ARCHITECTURE.md))
+- [ ] Sign-up and roles, and the two buttons on the welcome screen that lead to sign-up and sign-in
 - [ ] Profile and free hours
 - [ ] Regular search
 - [ ] Request, accept, decline, phones after acceptance
@@ -68,6 +69,7 @@ If time is short, drop deployment first, then visual polish. Do not drop access 
 | The main product takes longer than planned | Little time for AI and checks before submission | Finish one path end to end first; cut in the order above |
 | AI misreads a date or city | Wrong results | The parent sees and can fix what was understood before searching |
 | Free AI quota runs out | No smart search in the demo | Regular search always works; check on the morning of the demo |
+| The free database pauses after a week without use | The app does not work when the lecturer opens it | A daily scheduled job; check on the morning of the demo |
 | A phone number leaks | Real harm to a user | Enforce access in the database, test it, use invented data only |
 
 ## To check with the lecturer

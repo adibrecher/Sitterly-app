@@ -3,7 +3,7 @@
 ## Purpose and current stage
 Sitterly is a web app that helps parents find an available babysitter, and helps babysitters find work. It is a personal project for a course on LLM-augmented software development, so the engineering process counts as well as the product.
 
-**Current stage: design sketches. The documents were approved on 2026-12-22. No application code until the owner separately approves starting to code.**
+**Current stage: setup. The documents were approved on 2026-12-22, and the owner approved starting to code the same day, with an empty app and its checks. The next stage starts after the owner approves it.**
 
 ## Source of truth
 - Why and for whom: `docs/PROJECT_BRIEF.md`
@@ -15,9 +15,11 @@ Sitterly is a web app that helps parents find an available babysitter, and helps
 
 Point to these files instead of copying them here. If they conflict with each other or with a request, stop and ask.
 
+The work is iterative: the architecture, the components and the decisions can change. When building shows that something should change, say so and suggest it. Change it only after the owner decides, then update the documents and the audit trail.
+
 ## Working with the owner
 - Talk to the owner in Hebrew, briefly and simply. The owner is new to Git: explain each Git step in one plain sentence.
-- Code, comments, commits and documentation are in English. Text on the app's screens is in Hebrew, right to left.
+- Code, comments, commits and documentation are in English. Text on the app's screens is in Hebrew, right to left. Write "בייביסיטר", and put each sentence on its own line (see `docs/DESIGN.md`).
 - Product decisions, starting to code, and merging need the owner's explicit approval.
 
 ## Workflow for every task
@@ -34,7 +36,22 @@ When the owner changes a document, update the date in the status line at its top
 After two failed attempts at the same fix: stop, write down what was learned, and ask.
 
 ## Commands
-Fill in when the project is set up: install, run, lint, type check, unit tests, database tests, end-to-end tests, AI evaluation.
+Node.js 22 or newer.
+
+| What | Command |
+|---|---|
+| Install | `npm ci`, and once `npx playwright install chromium` |
+| Run | `npm run dev`, then open http://localhost:3000 |
+| Lint | `npm run lint` |
+| Type check | `npm run typecheck` |
+| Unit tests | `npm run test:unit` |
+| Browser tests | `npm run test:e2e` (builds the app and starts it by itself) |
+| Database tests | does not exist yet |
+| AI evaluation | does not exist yet |
+
+GitHub runs lint, type check, unit tests and browser tests on every pull request (`.github/workflows/checks.yml`).
+
+Before using a Next.js feature, read about it in `node_modules/next/dist/docs/`. It matches the installed version, which may be newer than what you remember.
 
 ## Definition of done for a change
 - Every acceptance criterion it touches has a test or recorded evidence.

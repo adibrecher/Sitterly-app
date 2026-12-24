@@ -1,0 +1,50 @@
+.main {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sentences {
+  padding: 2.75rem 1.5rem 2rem;
+}
+
+.sentences h1 {
+  max-width: 20ch;
+  margin: 0 auto 0.875rem;
+  font-size: clamp(2.125rem, 10vw, 3rem);
+  font-weight: 600;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.together {
+  white-space: nowrap;
+}
+
+.sentences p {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  max-width: 24.375rem;
+  height: auto;
+  margin-top: auto;
+}
+
+/* The hill covers the bottom edge of the drawing. */
+.name {
+  position: relative;
+  width: 100%;
+  margin: -5.5rem 0 0;
+  padding: 2.5rem 0 1.25rem;
+  border-radius: 50% 50% 0 0 / 2.875rem 2.875rem 0 0;
+  background: var(--pink);
+  font-size: 3.25rem;
+  font-weight: 600;
+  line-height: 1;
+}

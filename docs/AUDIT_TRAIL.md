@@ -218,4 +218,46 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Decisions, alternatives and reasons: the reviewer can only read files, so it cannot change what it reviews. The kind of test for each criterion is the agent's proposal.
 - Verification (commands, real output, screenshots): a script compared the criteria in `SPEC.md` with the new table: 38 criteria, 38 in the table, none missing or repeated. No other checks exist yet. The `reviewer` agent read the change and found that five criteria (AC1.3, AC3.2, AC4.7, AC4.9, AC4.13) also need a browser test, that the documents were checked after the review instead of before it, and that the reviewer had no instructions for a change without criteria. All three were fixed. A second reading found that fixes were not committed before the next review, and that AC3.6 and AC4.4 also need a browser test. These were fixed too.
 - Failures, limitations and open risks: branch protection is not on yet. It waits until the automatic checks exist. The skill and the reviewer were used for the first time on this change, which has no code.
+- Owner review: accepted; the owner approved merging pull request 3 into `main` (`ac2138a`)
+
+## 2026-12-22: keep the free database awake
+- Intent and why: the owner asked for something that notices when the app has not been used for a week and wakes it, so that Supabase does not pause.
+- Commit before the run (SHA and message): `58e621f` "Log the merge of pull request 3".
+- Plan, and who approved it: the owner first thought of an agent. The agent suggested a scheduled job, because the action is always the same and needs no judgment. The owner agreed.
+- Actions, changed files, branch: a task and a risk in `PRD.md`, and a section in `ARCHITECTURE.md`, on `claude/project-thread-vuf879`. The job itself is written after the Supabase account is opened.
+- Decisions, alternatives and reasons: the first plan was twice a week. The Supabase documentation speaks of a few requests a day, so the agent changed it to every day and told the owner.
+- Failures, limitations and open risks: Supabase does not promise that automatic requests are enough. This can be checked only after more than a week without other use.
+- Owner review: accepted, including the daily run
+
+## 2026-12-22: the plan can change
+- Intent and why: the owner asked to state that the work is dynamic, and that the architecture, the components and the decisions can change.
+- Commit before the run (SHA and message): `207a077` "Log that the owner accepted the daily job".
+- Actions, changed files, branch: a short statement in `README.md`, `ARCHITECTURE.md`, `PRD.md` and `CLAUDE.md`, on `claude/project-thread-vuf879`.
+- Owner review: accepted
+
+## 2026-12-22: first code, an empty app with checks
+- Intent and why: have a small app that runs, with checks that work, before building any feature.
+- Specification / acceptance criteria: stage 1 in `PRD.md`; screen S1 in `DESIGN.md`; AC5.1 for this screen only.
+- Context and constraints given to the agent: no sign-up, search, database or account in this step.
+- Commit before the run (SHA and message): `43a3a4f` "Log that the owner accepted the wording".
+- Plan, and who approved it: an empty Next.js app, one Hebrew welcome page and automatic checks. The owner approved starting to code.
+- Actions, changed files, branch: project setup, tests, welcome screen and `.github/workflows/checks.yml`, in separate commits, on `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: the sentence on the screen is the agent's proposal. The sign-up button and the sign-in link of S1 are left out until sign-up exists, so that nothing leads to a missing page. Next.js can write its own instruction file for agents; this is turned off, so that `CLAUDE.md` stays the only one.
+- Verification (commands, real output, screenshots): before the code, `npm run test:e2e` gave 4 failed and 2 passed. After it: `npm run lint` and `npm run typecheck` without errors, `npm run test:unit` 3 passed, `npm run test:e2e` 6 passed. Broken on purpose: a card 500 pixels wide failed the sideways scroll test (expected at most 360, received 524), and a criterion removed from the table in `SPEC.md` failed the unit test. Both were restored. Looked at screenshots at 360 and 1280 pixels.
+- Review: the `reviewer` agent found that the saved screenshot had no colors or layout, and that no test would notice it. The cause was an old copy of the app still running when the picture was taken, not the app itself. The picture was replaced, and a test that the style loads was added. With the style removed on purpose it failed on both sizes; now `npm run test:e2e` gives 8 passed. The agent also found that `PRD.md` marked the setup as finished before the checks had run on GitHub, and that the planned daily job was described as if it exists. Both were corrected, and the item in `PRD.md` was marked as done only after the [first run on GitHub](https://github.com/adibrecher/Sitterly-app/actions/runs/51098224876) passed.
+- Failures, limitations and open risks: on a wide screen one word was left alone on a second line; fixed. The colors and the font were checked by eye only.
+- Owner feedback: replaced the sentence on the welcome screen, after going over several versions. In English it means "Find a babysitter without asking the whole neighborhood. Search, send a request, and go out." The test was changed first and failed, and after the change `npm run test:e2e` gave 8 passed.
+- Owner feedback: two rules for Hebrew text on the screens. The word for a babysitter is "בייביסיטר" instead of "שמרטפית", after a search found that Israeli services and news sites use it. Each sentence starts on a new line. Both are in `DESIGN.md` and `CLAUDE.md`, and the welcome screen follows them. The test for separate lines was written first and failed. The Hebrew sentences in the AI evaluation set stay, because parents may write either word.
+- Owner review: pending
+
+## 2026-12-24: the welcome screen gets the owner's design
+- Intent and why: the owner asked for a welcome screen with the sentence in large letters, a quick-start button, and at the bottom the name with a picture of a young woman lifting a child. It replaces the pink card of the first version.
+- Specification / acceptance criteria: screen S1 in `DESIGN.md`; AC5.1 for this screen only.
+- Commit before the run (SHA and message): `952ee64` "Write babysitter as the owner chose, with one sentence per line".
+- Plan, and who approved it: the agent made a sketch, and the owner changed the button labels to "להרשמה מהירה" (quick sign-up) and "להתחברות" (sign in). The owner accepted the sketch, and the screen is built from it.
+- Actions, changed files, branch: the welcome page and its style, `public/welcome.svg`, its tests, a new screenshot, S1 in `DESIGN.md` and the status in `README.md`, on `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: the picture is a drawing that Claude made, not a photo, so there is no question of image rights. The two buttons are left out until sign-up and sign-in exist, so that nothing leads to a missing page.
+- Verification (commands, real output, screenshots): the tests were changed first; `npm run test:e2e` gave 6 failed and 6 passed. After the code: `npm run lint` and `npm run typecheck` without errors, `npm run test:unit` 3 passed, `npm run test:e2e` 12 passed. Broken on purpose: with the drawing file removed, its test failed on both sizes; restored. Looked at screenshots at 360 and 1280 pixels.
+- Review: the `reviewer` agent found nothing that must be fixed, and made five suggestions. All were done: the missing buttons are now part of the sign-up item in `PRD.md`; the browser tests no longer run against an old copy of the app that is still open; the tests check the order on the screen and that the hill does not cover the drawing; a deprecated image property was replaced; the testing section in `README.md` was updated. Afterwards `npm run test:e2e` gave 12 passed, and a hill that covers the woman, made on purpose, failed on both sizes. These fixes were not reviewed again.
+- Failures, limitations and open risks: until the buttons exist there is an empty space in their place.
 - Owner review: pending

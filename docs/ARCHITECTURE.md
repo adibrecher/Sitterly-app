@@ -2,6 +2,8 @@
 
 **Status:** APPROVED by the owner on 2026-12-22 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
 
+This is the current plan, not a final one. The architecture and its components can change as the work moves forward. The owner decides on each change, and the reason is recorded in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
+
 ## Stack
 | Part | Proposal | Why | Free-tier limits to know |
 |---|---|---|---|
@@ -46,6 +48,11 @@ sequenceDiagram
 | `ai_usage` | user id, day, count | Server only |
 
 `status` is `pending`, `accepted`, `declined` or `cancelled`. *Expired* (from the start time) and *no longer available* (from an overlapping accepted booking or deleted free hours) are calculated, not stored, so a cancellation releases locked requests without extra steps.
+
+## Keeping the database awake
+Supabase pauses a free project that does not have [enough database activity in a week](https://supabase.com/docs/guides/platform/free-project-pausing). Planned, not built yet: a scheduled GitHub Actions job that runs every day and sends a few small read queries that return no personal data. It will use only the public key, stored as a GitHub secret. If a query fails, the job will fail, so GitHub shows it in red.
+
+**Limits:** Supabase says that a few requests a day are usually enough, but does not promise it, so the project is still checked before the demo. GitHub [stops scheduled jobs](https://docs.github.com/actions/managing-workflow-runs/disabling-and-enabling-a-workflow) in a public repository after 60 days without activity. A paused project keeps its data and is resumed by hand.
 
 ## Security and integrity
 - Row-level security is on for every table. The phone and last name are in their own table, and the date of birth in another, so that a profile query cannot return them.

@@ -2,7 +2,7 @@
 
 A web app that helps parents find and book available babysitters.
 
-> **Status, 22 December 2026:** the documents and the screen sketches are ready. No application code has been written yet, so there is nothing to run. This page describes the planned product and is updated as the work moves forward.
+> **Status, 24 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app itself has only a welcome screen so far. This page describes the planned product and is updated as the work moves forward.
 
 Sitterly is a personal project for the Vibe Coding course. Submission date: 18 January 2027.
 
@@ -88,17 +88,19 @@ Everything uses free plans. The reasons for each choice, the alternatives and th
 
 ## Testing
 
-Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests will be written from them:
+Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests are written from them. So far there are tests only for the welcome screen; the rest of this list is the plan:
 
 - Unit tests for time rules, form checks and AI answers.
 - Tests against a real test database for access rules, phone privacy and double booking.
 - Browser tests for the full scenario, with a fake AI.
 - For the most critical rules, the rule is broken on purpose once, to prove that a test catches it.
-- Each test will be written before the code, and a table in the specification will show which test covers each criterion.
+- Each test is written before the code, and a table in the specification shows which test covers each criterion.
 
 ## How the project is built
 
 The project is developed with Claude Code, an AI coding agent. The owner makes the product decisions and approves every merge.
+
+The work is iterative. The architecture, the components and the decisions can change as the project moves forward and teaches us more. Every change is decided by the owner and recorded in the audit trail with its reason.
 
 - The documents come before the code, and the owner approved them.
 - [CLAUDE.md](CLAUDE.md) holds the rules the agent follows.
@@ -108,7 +110,7 @@ The project is developed with Claude Code, an AI coding agent. The owner makes t
 | Stage | State |
 |---|---|
 | Documents and screen sketches | Ready |
-| Project setup and automated checks | Not started |
+| Project setup and automated checks | Ready, except branch protection |
 | Sign-up, profile, search and requests | Not started |
 | AI search, full check and deployment | Not started |
 
@@ -126,4 +128,23 @@ The project is developed with Claude Code, an AI coding agent. The owner makes t
 
 ## Running the project
 
-There is no code to run yet. Installation, setup and test commands will be added here together with the first code.
+You need [Node.js](https://nodejs.org) 22 or newer. No account or key is needed yet.
+
+```
+npm ci
+npm run dev
+```
+
+Then open http://localhost:3000. So far there is only a welcome screen.
+
+To run the checks:
+
+```
+npm run lint
+npm run typecheck
+npm run test:unit
+npx playwright install chromium
+npm run test:e2e
+```
+
+The Playwright line downloads the test browser and is needed only once. GitHub runs the same checks on every pull request.
