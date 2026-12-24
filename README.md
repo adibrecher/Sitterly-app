@@ -110,7 +110,7 @@ The work is iterative. The architecture, the components and the decisions can ch
 | Stage | State |
 |---|---|
 | Documents and screen sketches | Ready |
-| Project setup and automated checks | Ready, except branch protection |
+| Project setup and automated checks | Ready |
 | Sign-up, profile, search and requests | Not started |
 | AI search, full check and deployment | Not started |
 
