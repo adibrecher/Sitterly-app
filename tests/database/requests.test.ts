@@ -125,3 +125,34 @@ test("AC4.10 after a cancellation, a request that was locked by it can be accept
   await must(cancel(dana, first));
   await must(accept(sitter, locked));
 });
+
+test("AC4.10 cancelling one booking while accepting an overlapping request gives a clear answer", async () => {
+  // Repeated, because the two actions must meet at the right moment.
+  for (let day = 1; day <= 25; day++) {
+    const booked = await newRequest(dana, sitter, at(day, 17), at(day, 20));
+    const locked = await newRequest(gil, sitter, at(day, 19), at(day, 22));
+    await must(accept(sitter, booked));
+    const [cancelled, accepted] = await Promise.all([cancel(sitter, booked), accept(sitter, locked)]);
+    expect(cancelled.error).toBeNull();
+    expect([undefined, "hours_already_booked"]).toContain(accepted.error?.message);
+  }
+});
+
+test("AC4.3 nobody can change or delete anything directly, not even their own", async () => {
+  const id = await newRequest(dana, sitter, at(3, 17), at(3, 20));
+  for (const person of [dana, sitter]) {
+    const { client } = person;
+    const attempts = [
+      client.from("requests").update({ status: "accepted" }).eq("id", id),
+      client.from("requests").update({ starts_at: at(3, 18) }).eq("id", id),
+      client.from("requests").delete().eq("id", id),
+      client.from("profiles").update({ role: "babysitter" }).eq("user_id", person.id),
+      client.from("profiles").delete().eq("user_id", person.id),
+      client.from("contacts").update({ phone: "0500000099" }).eq("user_id", person.id),
+      client.from("contacts").delete().eq("user_id", person.id),
+    ];
+    // 42501 means: no permission.
+    for (const attempt of attempts) expect((await attempt).error?.code).toBe("42501");
+  }
+  expect(await statusOf(id)).toBe("pending");
+});

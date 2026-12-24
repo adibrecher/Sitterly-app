@@ -15,10 +15,20 @@ beforeEach(async () => {
   await must(admin.from("requests").delete().in("sitter_id", [sitter.id]));
 });
 
-/** Everything a person can read from the contacts table, not only what a screen asks for. */
+/**
+ * The phones a person can read from the contacts table, not only those that a screen asks for.
+ * Also checks that no last name is readable without its phone.
+ */
 async function phonesSeenBy(person: Person): Promise<string[]> {
-  const rows = await must(person.client.from("contacts").select("phone"));
-  return rows!.map((row) => row.phone).sort();
+  const rows = await must(person.client.from("contacts").select("*"));
+  const everything = JSON.stringify([
+    rows,
+    await must(person.client.from("profiles").select("*")),
+    await must(person.client.from("requests").select("*")),
+  ]);
+  const phones = rows!.map((row) => row.phone).sort();
+  expect(everything.includes("Invented")).toBe(phones.includes(sitter.phone));
+  return phones;
 }
 
 describe("AC4.4 phones stay hidden until the request is accepted", () => {
@@ -79,6 +89,14 @@ describe("AC4.4 phones stay hidden until the request is accepted", () => {
     expect(accepted.error?.message).toBe("request_not_found");
     expect(await phonesSeenBy(parent)).toEqual([parent.phone]);
   });
+});
+
+test("AC4.8 users read only their own profile", async () => {
+  await newRequest(parent, sitter, at(3, 18), at(3, 21));
+  for (const person of [parent, sitter, stranger]) {
+    const rows = await must(person.client.from("profiles").select("user_id"));
+    expect(rows).toEqual([{ user_id: person.id }]);
+  }
 });
 
 describe("AC4.12 the phone follows the booking", () => {
