@@ -46,10 +46,11 @@ Node.js 22 or newer.
 | Type check | `npm run typecheck` |
 | Unit tests | `npm run test:unit` |
 | Browser tests | `npm run test:e2e` (builds the app and starts it by itself) |
-| Database tests | does not exist yet |
+| Local database | `npm run db:start` (needs Docker; the first time downloads a lot), `npm run db:stop` |
+| Database tests | `npm run test:db`, after the local database is on (empties it and applies the migrations again) |
 | AI evaluation | does not exist yet |
 
-GitHub runs lint, type check, unit tests and browser tests on every pull request (`.github/workflows/checks.yml`).
+GitHub runs lint, type check, unit tests, database tests and browser tests on every pull request (`.github/workflows/checks.yml`).
 
 Before using a Next.js feature, read about it in `node_modules/next/dist/docs/`. It matches the installed version, which may be newer than what you remember.
 

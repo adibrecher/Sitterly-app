@@ -269,3 +269,18 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Verification (commands, real output, screenshots): read the settings with `gh api repos/adibrecher/sitterly-app/rulesets/30427841`: active on the default branch; a pull request is required, with 0 approvals; the check named `checks` is required; deleting `main` and force pushes are blocked; nobody can bypass the rules.
 - Decisions, alternatives and reasons: 0 approvals, because the owner works alone and GitHub does not let people approve their own pull requests.
 - Failures, limitations and open risks: only the settings were read. No forbidden push was tried.
+
+## 2026-12-24: the first two rules in the database
+- Intent and why: the owner approved starting the database and sign-up stage. It starts with the two most critical rules, because the rest of the database depends on them: phone numbers stay hidden until a request is accepted, and a babysitter cannot be booked twice for the same time.
+- Specification / acceptance criteria: AC4.3, AC4.4, AC4.6 to AC4.10 and AC4.12, the database part only.
+- Context and constraints given to the agent: no online account yet, no screens in this step, invented data only.
+- Commit before the run (SHA and message): `9da6db8` "Show the project setup as ready".
+- Plan, and who approved it: tests first, then the tables and rules, on a local copy of Supabase. The owner approved starting with these two rules.
+- Actions, changed files, branch: `supabase/` (local settings and the first migration), `tests/database/`, database tests in `.github/workflows/checks.yml`, and the documents, on `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: the tests use the real Supabase software in Docker and not a plain PostgreSQL, so that they go through the same address and sign-in as an attacker would. This adds the official Supabase library and command line tool, which belong to the chosen technology. A database constraint decides about double booking, and answers for one babysitter also wait for each other; the reason is under "Verification".
+- Verification (commands, real output, screenshots): before the tables, `npm run test:db` failed ("Could not find the table 'public.profiles'"). After: 20 passed. Broken on purpose, one at a time, and restored:
+  - Phones also visible while a request is pending: 2 failed. Expected only `0500000001` (an invented number), received the other side's number too.
+  - No constraint against double booking: 3 failed. Two requests accepted at the same moment gave "accepted, accepted".
+  - The constraint alone, without waiting: 1 failed. One request was accepted, but the other got "deadlock detected" after a second, instead of "hours already booked".
+- Failures, limitations and open risks: accepting does not check yet that the free hours still exist (AC4.13), because free hours are not in the database yet. Sending a request, sign-up and the screens do not exist yet. The rules are not on any online database.
+- Owner review: pending

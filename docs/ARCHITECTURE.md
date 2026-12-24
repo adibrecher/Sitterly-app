@@ -49,6 +49,10 @@ sequenceDiagram
 
 `status` is `pending`, `accepted`, `declined` or `cancelled`. *Expired* (from the start time) and *no longer available* (from an overlapping accepted booking or deleted free hours) are calculated, not stored, so a cancellation releases locked requests without extra steps.
 
+**Built so far:** `profiles`, `contacts` and `requests`, without the area, note and closed notice, which come with the screens that need them. The tables and rules are SQL files in `supabase/migrations/`, applied in order. They are written once and then never edited; a change is a new file.
+
+**Database tests** run against the real Supabase software in Docker, on the developer's computer and on GitHub, never against the online project. They sign in as different users and call the database address directly, as an attacker could.
+
 ## Keeping the database awake
 Supabase pauses a free project that does not have [enough database activity in a week](https://supabase.com/docs/guides/platform/free-project-pausing). Planned, not built yet: a scheduled GitHub Actions job that runs every day and sends a few small read queries that return no personal data. It will use only the public key, stored as a GitHub secret. If a query fails, the job will fail, so GitHub shows it in red.
 

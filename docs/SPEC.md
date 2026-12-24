@@ -93,14 +93,16 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC3.8 | unit, database | |
 | AC3.9 | unit, database | |
 | AC3.10 | unit, browser | |
-| AC4.1, AC4.2, AC4.3 | database, browser for the main path | |
-| AC4.4 | database, browser (nothing private in the server's answer), broken on purpose | |
+| AC4.1, AC4.2 | database, browser for the main path | |
+| AC4.3 | database, browser for the main path | `tests/database/requests.test.ts` (database part only) |
+| AC4.4 | database, browser (nothing private in the server's answer), broken on purpose | `tests/database/phone-privacy.test.ts` (database part only) |
 | AC4.5 | database | |
-| AC4.6 | database with two attempts at the same moment, broken on purpose | |
-| AC4.7, AC4.9 | database, browser | |
-| AC4.8, AC4.10 | database | |
+| AC4.6 | database with two attempts at the same moment, broken on purpose | `tests/database/requests.test.ts` |
+| AC4.7, AC4.9 | database, browser | `tests/database/requests.test.ts` (database part only) |
+| AC4.8 | database | `tests/database/requests.test.ts` |
+| AC4.10 | database | `tests/database/requests.test.ts` (accepting a request that was locked; search does not exist yet) |
 | AC4.11 | database, browser | |
-| AC4.12 | database, browser | |
+| AC4.12 | database, browser | `tests/database/phone-privacy.test.ts` (database part only) |
 | AC4.13 | database, browser | |
 | AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts` (welcome screen only) |
 | AC5.2 | browser, owner's walk-through | |
