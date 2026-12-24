@@ -322,3 +322,14 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Afterwards `npm run test:db` gave 50 passed. These fixes were not reviewed again.
 - Failures, limitations and open risks: when the database refuses, Supabase answers only "Database error saving new user", without the field. So the screens will check the details first and name the field.
 - Owner review: pending
+
+## 2026-12-24: sign-up, the screens
+- Intent and why: the second part of the sign-up plan the owner approved. People sign up and sign in on screens in Hebrew, and the welcome screen gets its two buttons.
+- Specification / acceptance criteria: AC1.1, AC1.2 and AC1.4 on the screen; AC5.1 at phone width.
+- Commit before the run (SHA and message): `ed2e673` "Document the review of the sign-up database part".
+- Plan, and who approved it: as in the previous entry; the owner approved it with "כן, להתחיל". The owner approved adding the library `@supabase/ssr` ("כן, להוסיף את @supabase/ssr").
+- Actions, changed files, branch: `src/app/sign-up/`, `src/app/sign-in/`, a temporary `src/app/home/`, `src/lib/sign-up.ts`, `src/lib/supabase/server.ts`, `src/proxy.ts`, the welcome screen, `.env.example`, unit and browser tests, `playwright.config.ts`, `vitest.config.mts`, documents and screenshots.
+- Decisions, alternatives and reasons: the screen checks the details itself and names each wrong field, because Supabase answers only "Database error saving new user". The date of birth is three lists (day, month, year), as in the plan. The browser tests get the local database's address from the Supabase CLI, so no key is written anywhere.
+- Verification (commands, real output, screenshots): the tests were written first; `npm run test:unit` could not find `src/lib/sign-up.ts`, and the browser tests could not build. After the code: `npm run test:unit` gave 20 passed and `npm run test:e2e` 30 passed. One browser test first failed because Next.js adds an alert of its own outside the page; the test now looks only inside the page. Screenshots at 360 pixels: `docs/screenshots/S1-welcome.png`, `S2-sign-up-errors.png`, `S2-sign-in.png`.
+- Failures, limitations and open risks: AC1.1 says a parent lands on search and a babysitter on her profile; until those screens exist, both land on a temporary screen. Texts on the screen were written by the agent and are shown to the owner in the pull request.
+- Owner review: pending

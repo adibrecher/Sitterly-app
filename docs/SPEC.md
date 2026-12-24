@@ -74,9 +74,9 @@ Every test has the criterion number in its name. The test column is filled in wh
 
 | Criterion | Kind of test | Test |
 |---|---|---|
-| AC1.1, AC1.2 | unit, database, browser | `tests/database/sign-up.test.ts` (database part only) |
-| AC1.3 | database, browser | `tests/database/sign-up.test.ts` (database part only) |
-| AC1.4 | unit, database | `tests/database/sign-up.test.ts` (database part only) |
+| AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` (until S3 and S7 exist, both roles land on a temporary screen) |
+| AC1.3 | database, browser | `tests/database/sign-up.test.ts` (the browser part comes with the screens of each role) |
+| AC1.4 | unit, database | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
 | AC2.1 | unit, database | |
 | AC2.2, AC2.3 | unit, database | |
 | AC2.4, AC2.5 | database | |

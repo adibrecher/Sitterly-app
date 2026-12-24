@@ -51,6 +51,8 @@ sequenceDiagram
 
 **Built so far:** `profiles`, `contacts`, `birth_dates` and `requests`, without the area, note and closed notice, which come with the screens that need them. At sign-up the app sends the details with the new user to Supabase Auth. A trigger in the database checks them and creates the profile, contact details and date of birth in the same step, so a wrong detail leaves no account. Email confirmation is off and the shortest password is 8; these two are settings of the online project, made by the owner, and of `supabase/config.jsonc` for the local copy. The tables and rules are SQL files in `supabase/migrations/`, applied in order. They are written once and then never edited; a change is a new file.
 
+**Signing in:** the screens run on the Next.js server and use `@supabase/ssr` (approved by the owner on 2026-12-24), which keeps the session in cookies, so the server knows who is signed in. A proxy (`src/proxy.ts`) refreshes the session before each page. The sign-up screen checks every detail first (`src/lib/sign-up.ts`) and names the field to fix, because the database says only that it refused. Until search (S3) and the babysitter's profile (S7) exist, both roles land on a temporary screen with their first name and a sign-out button.
+
 **Database tests** run against the real Supabase software in Docker, on the developer's computer and on GitHub, never against the online project. They sign in as different users and call the database address directly, as an attacker could.
 
 ## Updating the online database
