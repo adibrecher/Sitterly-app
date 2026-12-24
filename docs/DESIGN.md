@@ -1,6 +1,6 @@
 # Design: screens and flows
 
-**Status:** APPROVED by the owner on 2026-12-22. Behavior is defined in [SPEC.md](SPEC.md).
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-24. Behavior is defined in [SPEC.md](SPEC.md).
 
 ## Principles
 One main action per screen, plain Hebrew, large buttons, phone first. After every action, the screen says what happened and what comes next.
@@ -43,7 +43,7 @@ flowchart TD
 ## Screens
 | # | Screen | Shown first | Main action | Special states |
 |---|---|---|---|---|
-| S1 | Welcome | One sentence on what Sitterly does | Sign up | Link to sign in |
+| S1 | Welcome | Large sentence on what Sitterly does; below it a drawing of a young woman lifting a child, and the name Sitterly on a pink hill | "להרשמה מהירה" (quick sign-up), filled pink button | "להתחברות" (sign in), white button with a pink border |
 | S2 | Sign up / sign in | Parent or babysitter choice; a babysitter is also asked for last name and date of birth | Create account | Error next to the field; email already used |
 | S3 | Search (parent) | Sentence box, with the regular form below | Search | AI working; AI unavailable; details missing |
 | S4 | Results (parent) | The search in words, then babysitter cards | Open profile | Loading; no results; connection error |

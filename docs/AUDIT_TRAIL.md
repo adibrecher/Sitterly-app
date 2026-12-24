@@ -249,3 +249,14 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Owner feedback: replaced the sentence on the welcome screen, after going over several versions. In English it means "Find a babysitter without asking the whole neighborhood. Search, send a request, and go out." The test was changed first and failed, and after the change `npm run test:e2e` gave 8 passed.
 - Owner feedback: two rules for Hebrew text on the screens. The word for a babysitter is "בייביסיטר" instead of "שמרטפית", after a search found that Israeli services and news sites use it. Each sentence starts on a new line. Both are in `DESIGN.md` and `CLAUDE.md`, and the welcome screen follows them. The test for separate lines was written first and failed. The Hebrew sentences in the AI evaluation set stay, because parents may write either word.
 - Owner review: pending
+
+## 2026-12-24: the welcome screen gets the owner's design
+- Intent and why: the owner asked for a welcome screen with the sentence in large letters, a quick-start button, and at the bottom the name with a picture of a young woman lifting a child. It replaces the pink card of the first version.
+- Specification / acceptance criteria: screen S1 in `DESIGN.md`; AC5.1 for this screen only.
+- Commit before the run (SHA and message): `952ee64` "Write babysitter as the owner chose, with one sentence per line".
+- Plan, and who approved it: the agent made a sketch, and the owner changed the button labels to "להרשמה מהירה" (quick sign-up) and "להתחברות" (sign in). The owner accepted the sketch, and the screen is built from it.
+- Actions, changed files, branch: the welcome page and its style, `public/welcome.svg`, its tests, a new screenshot, S1 in `DESIGN.md` and the status in `README.md`, on `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: the picture is a drawing that Claude made, not a photo, so there is no question of image rights. The two buttons are left out until sign-up and sign-in exist, so that nothing leads to a missing page.
+- Verification (commands, real output, screenshots): the tests were changed first; `npm run test:e2e` gave 6 failed and 6 passed. After the code: `npm run lint` and `npm run typecheck` without errors, `npm run test:unit` 3 passed, `npm run test:e2e` 12 passed. Broken on purpose: with the drawing file removed, its test failed on both sizes; restored. Looked at screenshots at 360 and 1280 pixels.
+- Failures, limitations and open risks: until the buttons exist there is an empty space in their place.
+- Owner review: pending

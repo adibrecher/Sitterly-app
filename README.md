@@ -2,7 +2,7 @@
 
 A web app that helps parents find and book available babysitters.
 
-> **Status, 22 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app itself has only a welcome screen so far. This page describes the planned product and is updated as the work moves forward.
+> **Status, 24 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app itself has only a welcome screen so far. This page describes the planned product and is updated as the work moves forward.
 
 Sitterly is a personal project for the Vibe Coding course. Submission date: 18 January 2027.
 
