@@ -261,3 +261,11 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Review: the `reviewer` agent found nothing that must be fixed, and made five suggestions. All were done: the missing buttons are now part of the sign-up item in `PRD.md`; the browser tests no longer run against an old copy of the app that is still open; the tests check the order on the screen and that the hill does not cover the drawing; a deprecated image property was replaced; the testing section in `README.md` was updated. Afterwards `npm run test:e2e` gave 12 passed, and a hill that covers the woman, made on purpose, failed on both sizes. These fixes were not reviewed again.
 - Failures, limitations and open risks: until the buttons exist there is an empty space in their place.
 - Owner review: accepted; the owner approved merging pull request 4 into `main` (`d254027`)
+
+## 2026-12-24: branch protection on `main`
+- Intent and why: nothing enters `main` without a pull request and passing checks.
+- Commit before the run (SHA and message): `e6acbd8` "Log the merge of pull request 4".
+- Actions, changed files, branch: the owner turned it on in the GitHub settings, with steps from the agent. The item in `PRD.md` is marked as done, on `claude/project-thread-vuf879`.
+- Verification (commands, real output, screenshots): read the settings with `gh api repos/adibrecher/sitterly-app/rulesets/30427841`: active on the default branch; a pull request is required, with 0 approvals; the check named `checks` is required; deleting `main` and force pushes are blocked; nobody can bypass the rules.
+- Decisions, alternatives and reasons: 0 approvals, because the owner works alone and GitHub does not let people approve their own pull requests.
+- Failures, limitations and open risks: only the settings were read. No forbidden push was tried.
