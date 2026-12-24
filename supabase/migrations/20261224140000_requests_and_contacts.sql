@@ -87,7 +87,7 @@ declare
   found_request public.requests;
 begin
   -- One answer at a time for each babysitter. The constraint above still decides.
-  perform 1 from public.profiles where user_id = auth.uid() for update;
+  perform 1 from public.profiles where user_id = auth.uid() for no key update;
 
   select * into found_request from public.requests
   where id = request_id and sitter_id = auth.uid() for update;
