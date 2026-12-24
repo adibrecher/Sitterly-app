@@ -6,8 +6,8 @@ test.beforeEach(async ({ page }) => {
 
 test("S1 shows the name and says in short what Sitterly does", async ({ page }) => {
   await expect(page).toHaveTitle("Sitterly");
-  await expect(page.getByRole("heading", { level: 1, name: "Sitterly" })).toBeVisible();
-  await expect(page.getByText("מוצאים בייביסיטר בלי לשאול את כל השכונה.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "מוצאים בייביסיטר בלי לשאול את כל השכונה." })).toBeVisible();
+  await expect(page.getByText("Sitterly", { exact: true })).toBeVisible();
   await expect(page.getByText("מחפשים, שולחים בקשה, ויוצאים.", { exact: true })).toBeVisible();
 });
 
@@ -30,11 +30,22 @@ test("AC5.1 the page does not scroll sideways", async ({ page }) => {
   expect(content).toBeLessThanOrEqual(screen);
 });
 
-test("S1 loads its style: a pink card with space on both sides", async ({ page }) => {
-  const card = page.getByRole("heading", { level: 1 }).locator("..");
-  await expect(card).toHaveCSS("background-color", "rgb(246, 213, 220)");
-  const box = await card.boundingBox();
-  const width = page.viewportSize()!.width;
-  expect(box!.x).toBeGreaterThan(0);
-  expect(box!.x + box!.width).toBeLessThan(width);
+test("S1 shows the drawing of a young woman lifting a child", async ({ page }) => {
+  const drawing = page.getByRole("img", { name: "בחורה צעירה מרימה ילד" });
+  await expect(drawing).toBeVisible();
+  await expect.poll(() => drawing.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  const box = await drawing.boundingBox();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test("S1 loads its style: the name is on a pink hill at the bottom of the screen", async ({ page }) => {
+  const hill = page.getByText("Sitterly", { exact: true });
+  await expect(hill).toHaveCSS("background-color", "rgb(246, 213, 220)");
+  const box = await hill.boundingBox();
+  const drawing = await page.getByRole("img").boundingBox();
+  const bottom = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(box!.width).toBe(page.viewportSize()!.width);
+  expect(Math.round(box!.y + box!.height)).toBe(bottom);
+  expect(box!.y).toBeGreaterThan(drawing!.y);
 });
