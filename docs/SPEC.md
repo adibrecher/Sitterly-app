@@ -1,6 +1,6 @@
 # Specification: Sitterly
 
-**Status:** APPROVED by the owner on 2026-12-22. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-24. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
 
 ## 1. Goal and reason
 Let a parent find a babysitter who is free for specific hours, ask them, and get an answer. The result is only useful if "free" is true, and only safe if phone numbers stay private until both sides agree. When two choices conflict, prefer correct availability and privacy over convenience.
@@ -43,7 +43,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC4.4** After acceptance, both sides see the other's phone number, and the parent also sees the babysitter's last name. Before it, or after a decline, neither can obtain them in any way, including a direct call to the server or database.
 - **AC4.5** After acceptance, the hours no longer appear in search. Hours before or after the booking in the same block stay available.
 - **AC4.6** Two overlapping requests can never both be accepted, even at the same moment. The second attempt gets "these hours are already booked" (D5).
-- **AC4.7** A pending request whose start time has passed is shown as *expired* and cannot be accepted.
+- **AC4.7** A pending request whose start time has passed is shown as *expired* and cannot be accepted or declined.
 - **AC4.8** Users see only their own requests.
 - **AC4.9** Until the start time, either side of an accepted booking can cancel it, after confirming (D6). It is cancelled immediately, without the other side's approval, and its status is *cancelled*. Nobody else can cancel it. A cancelled booking cannot be restored; the parent can send a new request.
 - **AC4.10** After a cancellation, the hours appear in search again if the free hours still exist. Pending requests that were locked only because of that booking can be accepted again (D5).
