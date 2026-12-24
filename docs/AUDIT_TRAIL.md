@@ -291,4 +291,4 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Owner feedback: a request whose time has passed without an answer should not stay open. The agent showed three ways (*expired* as in the specification, *cancelled*, or deleted) and recommended *expired*, because *cancelled* sends the other side a cancellation notice. The owner chose *expired* ("פג תוקף"). AC4.7 now also forbids declining. The test was changed first and failed (1 failed, 22 passed); after the change `npm run test:db` gave 23 passed.
   - Afterwards `npm run test:db` gave 23 passed. These fixes were not reviewed again.
 - Failures, limitations and open risks: accepting does not check yet that the free hours still exist (AC4.13), because free hours are not in the database yet. Sending a request, sign-up and the screens do not exist yet. The rules are not on any online database.
-- Owner review: pending
+- Owner review: accepted; the owner approved merging pull request 5 into `main` (`e2d8dfd`), after the checks on GitHub passed
