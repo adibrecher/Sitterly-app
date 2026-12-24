@@ -321,7 +321,8 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Left as a known limit: the tests cannot tell the date in Israel from the date in UTC, except between midnight and 02:00 or 03:00.
   - Afterwards `npm run test:db` gave 50 passed. These fixes were not reviewed again.
 - Failures, limitations and open risks: when the database refuses, Supabase answers only "Database error saving new user", without the field. So the screens will check the details first and name the field.
-- Owner review: pending
+- Owner review: accepted; the owner approved merging pull request 7 into `main` (`c7aaa0e`), after the checks on GitHub passed.
+- Online database: the database job [applied](https://github.com/adibrecher/Sitterly-app/actions/runs/51625913252) `20261224170000_sign_up.sql`.
 
 ## 2026-12-24: sign-up, the screens
 - Intent and why: the second part of the sign-up plan the owner approved. People sign up and sign in on screens in Hebrew, and the welcome screen gets its two buttons.
