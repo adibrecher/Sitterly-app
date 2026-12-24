@@ -88,13 +88,13 @@ Everything uses free plans. The reasons for each choice, the alternatives and th
 
 ## Testing
 
-Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests will be written from them:
+Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests are written from them. So far there are tests only for the welcome screen; the rest of this list is the plan:
 
 - Unit tests for time rules, form checks and AI answers.
 - Tests against a real test database for access rules, phone privacy and double booking.
 - Browser tests for the full scenario, with a fake AI.
 - For the most critical rules, the rule is broken on purpose once, to prove that a test catches it.
-- Each test will be written before the code, and a table in the specification will show which test covers each criterion.
+- Each test is written before the code, and a table in the specification shows which test covers each criterion.
 
 ## How the project is built
 
