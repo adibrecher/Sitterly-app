@@ -248,7 +248,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Failures, limitations and open risks: on a wide screen one word was left alone on a second line; fixed. The colors and the font were checked by eye only.
 - Owner feedback: replaced the sentence on the welcome screen, after going over several versions. In English it means "Find a babysitter without asking the whole neighborhood. Search, send a request, and go out." The test was changed first and failed, and after the change `npm run test:e2e` gave 8 passed.
 - Owner feedback: two rules for Hebrew text on the screens. The word for a babysitter is "בייביסיטר" instead of "שמרטפית", after a search found that Israeli services and news sites use it. Each sentence starts on a new line. Both are in `DESIGN.md` and `CLAUDE.md`, and the welcome screen follows them. The test for separate lines was written first and failed. The Hebrew sentences in the AI evaluation set stay, because parents may write either word.
-- Owner review: pending
+- Owner review: accepted; the owner approved merging pull request 4 into `main` (`d254027`)
 
 ## 2026-12-24: the welcome screen gets the owner's design
 - Intent and why: the owner asked for a welcome screen with the sentence in large letters, a quick-start button, and at the bottom the name with a picture of a young woman lifting a child. It replaces the pink card of the first version.
@@ -260,4 +260,4 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Verification (commands, real output, screenshots): the tests were changed first; `npm run test:e2e` gave 6 failed and 6 passed. After the code: `npm run lint` and `npm run typecheck` without errors, `npm run test:unit` 3 passed, `npm run test:e2e` 12 passed. Broken on purpose: with the drawing file removed, its test failed on both sizes; restored. Looked at screenshots at 360 and 1280 pixels.
 - Review: the `reviewer` agent found nothing that must be fixed, and made five suggestions. All were done: the missing buttons are now part of the sign-up item in `PRD.md`; the browser tests no longer run against an old copy of the app that is still open; the tests check the order on the screen and that the hill does not cover the drawing; a deprecated image property was replaced; the testing section in `README.md` was updated. Afterwards `npm run test:e2e` gave 12 passed, and a hill that covers the woman, made on purpose, failed on both sizes. These fixes were not reviewed again.
 - Failures, limitations and open risks: until the buttons exist there is an empty space in their place.
-- Owner review: pending
+- Owner review: accepted; the owner approved merging pull request 4 into `main` (`d254027`)
