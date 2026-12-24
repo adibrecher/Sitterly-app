@@ -113,6 +113,7 @@ begin
 
   if not found then raise exception 'request_not_found'; end if;
   if found_request.status <> 'pending' then raise exception 'request_already_answered'; end if;
+  if found_request.starts_at <= now() then raise exception 'request_expired'; end if;
 
   update public.requests set status = 'declined' where id = found_request.id;
 end;
