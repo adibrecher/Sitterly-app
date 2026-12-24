@@ -12,7 +12,7 @@ export const visitor = createClient(url, publicKey, options);
 
 export type Person = { id: string; phone: string; client: SupabaseClient };
 
-/** Creates an invented user and signs in the way the app does, with the public key. */
+/** Creates an invented user with the details of sign-up, and signs in the way the app does, with the public key. */
 export async function signIn(
   name: string,
   role: "parent" | "babysitter",
@@ -21,12 +21,11 @@ export async function signIn(
 ): Promise<Person> {
   const email = `${name}-${crypto.randomUUID()}@example.com`;
   const password = crypto.randomUUID();
-  const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });
+  const user_metadata = { role, first_name: name, phone, adult: true, last_name: lastName, birth_date: null as string | null };
+  if (role === "babysitter") user_metadata.birth_date = "2000-01-01";
+  const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata });
   if (error) throw error;
   const id = data.user.id;
-
-  await must(admin.from("profiles").insert({ user_id: id, role, first_name: name }));
-  await must(admin.from("contacts").insert({ user_id: id, phone, last_name: lastName }));
 
   const client = createClient(url, publicKey, options);
   const signedIn = await client.auth.signInWithPassword({ email, password });
