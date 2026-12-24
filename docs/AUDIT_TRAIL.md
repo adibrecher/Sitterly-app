@@ -331,5 +331,13 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Actions, changed files, branch: `src/app/sign-up/`, `src/app/sign-in/`, a temporary `src/app/home/`, `src/lib/sign-up.ts`, `src/lib/supabase/server.ts`, `src/proxy.ts`, the welcome screen, `.env.example`, unit and browser tests, `playwright.config.ts`, `vitest.config.mts`, documents and screenshots.
 - Decisions, alternatives and reasons: the screen checks the details itself and names each wrong field, because Supabase answers only "Database error saving new user". The date of birth is three lists (day, month, year), as in the plan. The browser tests get the local database's address from the Supabase CLI, so no key is written anywhere.
 - Verification (commands, real output, screenshots): the tests were written first; `npm run test:unit` could not find `src/lib/sign-up.ts`, and the browser tests could not build. After the code: `npm run test:unit` gave 20 passed and `npm run test:e2e` 30 passed. One browser test first failed because Next.js adds an alert of its own outside the page; the test now looks only inside the page. Screenshots at 360 pixels: `docs/screenshots/S1-welcome.png`, `S2-sign-up-errors.png`, `S2-sign-in.png`.
+- Review: the `reviewer` agent found one thing that must be fixed: the plan item for sign-up was ticked in `PRD.md`, but a parent does not land on search yet, nor a babysitter on her profile. The tick was removed. From its suggestions, tests were written first and two failed (`npm run test:unit` 2 failed, `npm run test:e2e` 2 failed), then:
+  - A refused sign-up is shown to leave no account by signing up again with the same email.
+  - The width check covers the error messages, sign-in and the screen after them, at phone width only.
+  - The password is counted in characters, and one longer than the 72 bytes Supabase keeps is named. Two other refusals from Supabase now name their field.
+  - The sign-up page is built on each visit, so the list of years follows today's date. Its test passed before the fix too, because the build and the test ran in the same year.
+  - `CLAUDE.md` says that the browser tests need the local database.
+  - Left for later: words while the form is sending (AC5.2), and sending a signed-in user away from sign-up and sign-in.
+  - Afterwards `npm run test:unit` gave 22 passed, and `npm run test:e2e` 35 passed and 1 skipped (the width check on the computer width). These fixes were not reviewed again.
 - Failures, limitations and open risks: AC1.1 says a parent lands on search and a babysitter on her profile; until those screens exist, both land on a temporary screen. Texts on the screen were written by the agent and are shown to the owner in the pull request.
 - Owner review: pending

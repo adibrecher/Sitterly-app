@@ -18,6 +18,7 @@ export type SignUpCheck =
 export const messages = {
   email: "צריך כתובת מייל תקינה.",
   password: "הסיסמה צריכה לפחות 8 תווים.",
+  password_long: "הסיסמה ארוכה מדי: עד 72 תווים באנגלית.",
   role: "צריך לבחור הורה או בייביסיטר.",
   first_name: "צריך שם פרטי.",
   phone: "צריך מספר נייד ישראלי: 10 ספרות שמתחילות ב-05.",
@@ -55,7 +56,9 @@ export function checkSignUp(form: Record<string, string | undefined>, today: str
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = messages.email;
 
   const password = form.password ?? "";
-  if (password.length < 8) errors.password = messages.password;
+  // Counted in characters, as AC1.1 says. Supabase keeps at most 72 bytes of a password.
+  if ([...password].length < 8) errors.password = messages.password;
+  else if (new TextEncoder().encode(password).length > 72) errors.password = messages.password_long;
 
   const role = text("role");
   if (role !== "parent" && role !== "babysitter") errors.role = messages.role;
