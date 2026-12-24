@@ -49,14 +49,14 @@ sequenceDiagram
 
 `status` is `pending`, `accepted`, `declined` or `cancelled`. *Expired* (from the start time) and *no longer available* (from an overlapping accepted booking or deleted free hours) are calculated, not stored, so a cancellation releases locked requests without extra steps.
 
-**Built so far:** `profiles`, `contacts` and `requests`, without the area, note and closed notice, which come with the screens that need them. The tables and rules are SQL files in `supabase/migrations/`, applied in order. They are written once and then never edited; a change is a new file.
+**Built so far:** `profiles`, `contacts`, `birth_dates` and `requests`, without the area, note and closed notice, which come with the screens that need them. At sign-up the app sends the details with the new user to Supabase Auth. A trigger in the database checks them and creates the profile, contact details and date of birth in the same step, so a wrong detail leaves no account. Email confirmation is off and the shortest password is 8; these two are settings of the online project, made by the owner, and of `supabase/config.jsonc` for the local copy. The tables and rules are SQL files in `supabase/migrations/`, applied in order. They are written once and then never edited; a change is a new file.
 
 **Database tests** run against the real Supabase software in Docker, on the developer's computer and on GitHub, never against the online project. They sign in as different users and call the database address directly, as an attacker could.
 
 ## Updating the online database
 After every merge into `main` that adds a file to `supabase/migrations/`, a GitHub Actions job (`.github/workflows/database.yml`) applies the new files to the online project. A merge is possible only when the checks pass, so the online database gets only migrations that passed the database tests. Started by hand, it also runs only on `main`. It prints what it applies, but does not wait for anyone to read it.
 
-The job reads three GitHub secrets that the owner adds: an access token, the database password and the project ID. They never appear in the repository or in the conversation with the agent. The access token is limited to this project and to reading its settings and keys, as Supabase [recommends for CI](https://supabase.com/docs/guides/platform/personal-access-tokens). It is still given only to the step that applies the migrations. The database password is made of letters and digits only, so that a log cannot show it in another form.
+The job reads three GitHub secrets that the owner adds: an access token, the database password and the project ID. They never appear in the repository or in the conversation with the agent. The access token is limited to this project and to reading its settings, keys and connection pooling (GitHub's computers reach the database only through the pooler), as Supabase [recommends for CI](https://supabase.com/docs/guides/platform/personal-access-tokens). It is still given only to the step that applies the migrations. The database password is made of letters and digits only, so that a log cannot show it in another form.
 
 ## Keeping the database awake
 Supabase pauses a free project that does not have [enough database activity in a week](https://supabase.com/docs/guides/platform/free-project-pausing). A scheduled GitHub Actions job (`.github/workflows/keep-awake.yml`) runs every day and calls `keep_alive`, a database function that reads no table and returns only `true`. It uses only the public key, stored as a GitHub secret. If the call fails, the job fails, so GitHub shows it in red.
@@ -69,6 +69,8 @@ Supabase pauses a free project that does not have [enough database activity in a
 - A database constraint prevents two accepted requests for the same babysitter from overlapping, so two simultaneous clicks cannot double book. Cancelled bookings are not counted.
 - The cancellation notice is read from the database when a page loads. No push, email or SMS service is used.
 - Keys with elevated rights stay on the server and are never sent to the browser or committed. In GitHub they are secrets, given only to the step that needs them.
+- The sign-up details live only in the tables above. The copy that Supabase Auth keeps with the user is removed, so the app never reads details from the user's own session.
+- A request always goes from a parent to a babysitter; a trigger checks this on every write.
 - `keep_alive` can be called without signing in. It reads no table and returns only `true`.
 
 ## AI contract

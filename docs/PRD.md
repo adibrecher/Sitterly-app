@@ -41,7 +41,7 @@ Mark an item only when it is really finished.
 - [x] Branch protection on `main`, turned on by the owner in GitHub: merging only through a pull request, and only when the checks pass
 
 **Stage 2: the working product**
-- [ ] Right after the Supabase account is opened: a scheduled GitHub Actions job that keeps the free database awake (see [ARCHITECTURE.md](ARCHITECTURE.md))
+- [x] Right after the Supabase account is opened: a scheduled GitHub Actions job that keeps the free database awake (see [ARCHITECTURE.md](ARCHITECTURE.md))
 - [ ] Sign-up and roles, and the two buttons on the welcome screen that lead to sign-up and sign-in
 - [ ] Profile and free hours
 - [ ] Regular search
