@@ -88,7 +88,7 @@ Everything uses free plans. The reasons for each choice, the alternatives and th
 
 ## Testing
 
-Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests are written from them. So far there are tests only for the welcome screen; the rest of this list is the plan:
+Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests are written from them. So far there are tests for the welcome screen, phone privacy, answering requests and double booking; the rest of this list is the plan:
 
 - Unit tests for time rules, form checks and AI answers.
 - Tests against a real test database for access rules, phone privacy and double booking.
@@ -110,8 +110,8 @@ The work is iterative. The architecture, the components and the decisions can ch
 | Stage | State |
 |---|---|
 | Documents and screen sketches | Ready |
-| Project setup and automated checks | Ready, except branch protection |
-| Sign-up, profile, search and requests | Not started |
+| Project setup and automated checks | Ready |
+| Sign-up, profile, search and requests | Started: the database rules for hidden phones and double booking |
 | AI search, full check and deployment | Not started |
 
 ## Documents
@@ -145,6 +145,13 @@ npm run typecheck
 npm run test:unit
 npx playwright install chromium
 npm run test:e2e
+```
+
+The database tests also need [Docker](https://www.docker.com). The first start downloads the local database and takes a few minutes.
+
+```
+npm run db:start
+npm run test:db
 ```
 
 The Playwright line downloads the test browser and is needed only once. GitHub runs the same checks on every pull request.

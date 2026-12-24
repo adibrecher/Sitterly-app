@@ -38,7 +38,7 @@ Mark an item only when it is really finished.
 - [x] Decisions D1 to D8 are settled and the documents are ready
 - [x] Sketches of the screens are reviewed
 - [x] Project created; lint, type check, tests and CI run on an empty app
-- [ ] Branch protection on `main`, turned on by the owner in GitHub: merging only through a pull request, and only when the checks pass
+- [x] Branch protection on `main`, turned on by the owner in GitHub: merging only through a pull request, and only when the checks pass
 
 **Stage 2: the working product**
 - [ ] Right after the Supabase account is opened: a scheduled GitHub Actions job that keeps the free database awake (see [ARCHITECTURE.md](ARCHITECTURE.md))

@@ -1,0 +1,66 @@
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { inject } from "vitest";
+
+const { url, publicKey, secretKey } = inject("database");
+const options = { auth: { persistSession: false, autoRefreshToken: false } };
+
+/** Skips the access rules. Used only to prepare data and to look at the real result. */
+export const admin = createClient(url, secretKey, options);
+
+/** Someone who did not sign in. */
+export const visitor = createClient(url, publicKey, options);
+
+export type Person = { id: string; phone: string; client: SupabaseClient };
+
+/** Creates an invented user and signs in the way the app does, with the public key. */
+export async function signIn(
+  name: string,
+  role: "parent" | "babysitter",
+  phone: string,
+  lastName: string | null = null,
+): Promise<Person> {
+  const email = `${name}-${crypto.randomUUID()}@example.com`;
+  const password = crypto.randomUUID();
+  const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });
+  if (error) throw error;
+  const id = data.user.id;
+
+  await must(admin.from("profiles").insert({ user_id: id, role, first_name: name }));
+  await must(admin.from("contacts").insert({ user_id: id, phone, last_name: lastName }));
+
+  const client = createClient(url, publicKey, options);
+  const signedIn = await client.auth.signInWithPassword({ email, password });
+  if (signedIn.error) throw signedIn.error;
+  return { id, phone, client };
+}
+
+/** Fails loudly when preparing data goes wrong, so that a test cannot pass by accident. */
+export async function must<T>(call: PromiseLike<{ data: T; error: unknown }>): Promise<T> {
+  const { data, error } = await call;
+  if (error) throw error;
+  return data;
+}
+
+/** An hour on an invented evening, a number of days from now. A negative number is in the past. */
+export function at(days: number, hour: number): string {
+  const time = new Date();
+  time.setUTCDate(time.getUTCDate() + days);
+  time.setUTCHours(hour, 0, 0, 0);
+  return time.toISOString();
+}
+
+export async function newRequest(parent: Person, sitter: Person, starts_at: string, ends_at: string): Promise<string> {
+  const row = await must(
+    admin
+      .from("requests")
+      .insert({ parent_id: parent.id, sitter_id: sitter.id, starts_at, ends_at })
+      .select("id")
+      .single(),
+  );
+  return row!.id;
+}
+
+export async function statusOf(id: string): Promise<string> {
+  const row = await must(admin.from("requests").select("status").eq("id", id).single());
+  return row!.status;
+}

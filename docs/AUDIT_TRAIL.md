@@ -248,7 +248,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Failures, limitations and open risks: on a wide screen one word was left alone on a second line; fixed. The colors and the font were checked by eye only.
 - Owner feedback: replaced the sentence on the welcome screen, after going over several versions. In English it means "Find a babysitter without asking the whole neighborhood. Search, send a request, and go out." The test was changed first and failed, and after the change `npm run test:e2e` gave 8 passed.
 - Owner feedback: two rules for Hebrew text on the screens. The word for a babysitter is "בייביסיטר" instead of "שמרטפית", after a search found that Israeli services and news sites use it. Each sentence starts on a new line. Both are in `DESIGN.md` and `CLAUDE.md`, and the welcome screen follows them. The test for separate lines was written first and failed. The Hebrew sentences in the AI evaluation set stay, because parents may write either word.
-- Owner review: pending
+- Owner review: accepted; the owner approved merging pull request 4 into `main` (`d254027`)
 
 ## 2026-12-24: the welcome screen gets the owner's design
 - Intent and why: the owner asked for a welcome screen with the sentence in large letters, a quick-start button, and at the bottom the name with a picture of a young woman lifting a child. It replaces the pink card of the first version.
@@ -260,4 +260,35 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Verification (commands, real output, screenshots): the tests were changed first; `npm run test:e2e` gave 6 failed and 6 passed. After the code: `npm run lint` and `npm run typecheck` without errors, `npm run test:unit` 3 passed, `npm run test:e2e` 12 passed. Broken on purpose: with the drawing file removed, its test failed on both sizes; restored. Looked at screenshots at 360 and 1280 pixels.
 - Review: the `reviewer` agent found nothing that must be fixed, and made five suggestions. All were done: the missing buttons are now part of the sign-up item in `PRD.md`; the browser tests no longer run against an old copy of the app that is still open; the tests check the order on the screen and that the hill does not cover the drawing; a deprecated image property was replaced; the testing section in `README.md` was updated. Afterwards `npm run test:e2e` gave 12 passed, and a hill that covers the woman, made on purpose, failed on both sizes. These fixes were not reviewed again.
 - Failures, limitations and open risks: until the buttons exist there is an empty space in their place.
+- Owner review: accepted; the owner approved merging pull request 4 into `main` (`d254027`)
+
+## 2026-12-24: branch protection on `main`
+- Intent and why: nothing enters `main` without a pull request and passing checks.
+- Commit before the run (SHA and message): `e6acbd8` "Log the merge of pull request 4".
+- Actions, changed files, branch: the owner turned it on in the GitHub settings, with steps from the agent. The item in `PRD.md` is marked as done, on `claude/project-thread-vuf879`.
+- Verification (commands, real output, screenshots): read the settings with `gh api repos/adibrecher/sitterly-app/rulesets/30427841`: active on the default branch; a pull request is required, with 0 approvals; the check named `checks` is required; deleting `main` and force pushes are blocked; nobody can bypass the rules.
+- Decisions, alternatives and reasons: 0 approvals, because the owner works alone and GitHub does not let people approve their own pull requests.
+- Failures, limitations and open risks: only the settings were read. No forbidden push was tried.
+
+## 2026-12-24: the first two rules in the database
+- Intent and why: the owner approved starting the database and sign-up stage. It starts with the two most critical rules, because the rest of the database depends on them: phone numbers stay hidden until a request is accepted, and a babysitter cannot be booked twice for the same time.
+- Specification / acceptance criteria: AC4.3, AC4.4, AC4.6 to AC4.10 and AC4.12, the database part only.
+- Context and constraints given to the agent: no online account yet, no screens in this step, invented data only.
+- Commit before the run (SHA and message): `9da6db8` "Show the project setup as ready".
+- Plan, and who approved it: tests first, then the tables and rules, on a local copy of Supabase. The owner approved starting with these two rules.
+- Actions, changed files, branch: `supabase/` (local settings and the first migration), `tests/database/`, database tests in `.github/workflows/checks.yml`, and the documents, on `claude/project-thread-vuf879`.
+- Decisions, alternatives and reasons: the tests use the real Supabase software in Docker and not a plain PostgreSQL, so that they go through the same address and sign-in as an attacker would. This adds the official Supabase library and command line tool, which belong to the chosen technology. A database constraint decides about double booking, and answers for one babysitter also wait for each other; the reason is under "Verification".
+- Verification (commands, real output, screenshots): before the tables, `npm run test:db` failed ("Could not find the table 'public.profiles'"). After: 20 passed. Broken on purpose, one at a time, and restored:
+  - Phones also visible while a request is pending: 2 failed. Expected only `0500000001` (an invented number), received the other side's number too.
+  - No constraint against double booking: 3 failed. Two requests accepted at the same moment gave "accepted, accepted".
+  - The constraint alone, without waiting: 1 failed. One request was accepted, but the other got "deadlock detected" after a second, instead of "hours already booked".
+- Review: the `reviewer` agent found nothing that must be fixed and made eight suggestions.
+  - It worked out that cancelling a booking and accepting an overlapping request at the same moment could end in "deadlock detected". A new test showed that this really happens; one word in the lock fixed it.
+  - Tests were added for reading other profiles, for direct changes and deletions, and for the last name. With all profiles made readable on purpose, the new test failed; restored.
+  - The shortest password is now 8, as in AC1.1, and the stage in `CLAUDE.md` was updated.
+  - Left for the sign-up and send-request steps: the database does not refuse yet a last name for a parent, or a request sent to a parent. Users cannot write such rows now.
+  - Left for the owner to decide: whether a request that has expired can still be declined.
+- Owner feedback: a request whose time has passed without an answer should not stay open. The agent showed three ways (*expired* as in the specification, *cancelled*, or deleted) and recommended *expired*, because *cancelled* sends the other side a cancellation notice. The owner chose *expired* ("פג תוקף"). AC4.7 now also forbids declining. The test was changed first and failed (1 failed, 22 passed); after the change `npm run test:db` gave 23 passed.
+  - Afterwards `npm run test:db` gave 23 passed. These fixes were not reviewed again.
+- Failures, limitations and open risks: accepting does not check yet that the free hours still exist (AC4.13), because free hours are not in the database yet. Sending a request, sign-up and the screens do not exist yet. The rules are not on any online database.
 - Owner review: pending

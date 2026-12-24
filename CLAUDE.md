@@ -3,7 +3,7 @@
 ## Purpose and current stage
 Sitterly is a web app that helps parents find an available babysitter, and helps babysitters find work. It is a personal project for a course on LLM-augmented software development, so the engineering process counts as well as the product.
 
-**Current stage: setup. The documents were approved on 2026-12-22, and the owner approved starting to code the same day, with an empty app and its checks. The next stage starts after the owner approves it.**
+**Current stage: the database and sign-up, approved by the owner on 2026-12-24. The setup stage is finished. The next stage starts after the owner approves it.**
 
 ## Source of truth
 - Why and for whom: `docs/PROJECT_BRIEF.md`
@@ -46,10 +46,11 @@ Node.js 22 or newer.
 | Type check | `npm run typecheck` |
 | Unit tests | `npm run test:unit` |
 | Browser tests | `npm run test:e2e` (builds the app and starts it by itself) |
-| Database tests | does not exist yet |
+| Local database | `npm run db:start` (needs Docker; the first time downloads a lot), `npm run db:stop` |
+| Database tests | `npm run test:db`, after the local database is on (empties it and applies the migrations again) |
 | AI evaluation | does not exist yet |
 
-GitHub runs lint, type check, unit tests and browser tests on every pull request (`.github/workflows/checks.yml`).
+GitHub runs lint, type check, unit tests, database tests and browser tests on every pull request (`.github/workflows/checks.yml`).
 
 Before using a Next.js feature, read about it in `node_modules/next/dist/docs/`. It matches the installed version, which may be newer than what you remember.
 
