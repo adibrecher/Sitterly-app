@@ -29,11 +29,59 @@
   background: #fff;
 }
 
+.card h2,
 .card p,
 .explain,
 .saved,
 .neighborhoods p {
   margin: 0;
+}
+
+/* The free hours. */
+.card h2 {
+  margin-bottom: 0.625rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.card > button {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.card > form {
+  margin-top: 0.75rem;
+}
+
+form + .card {
+  margin-top: 1.5rem;
+}
+
+.hours {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hours li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.hours button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: #8c3f50;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .name {

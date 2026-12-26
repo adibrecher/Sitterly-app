@@ -1,23 +1,18 @@
 "use client";
 
-import { unstable_rethrow } from "next/navigation";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { cities, cityName, type CityId } from "@/lib/cities";
 import { badgeColors, badgeShapes, type ProfileField, type SitterProfile } from "@/lib/sitter-profile";
 import { NameBadge } from "../name-badge";
 import { saveProfile, type ProfileState } from "./actions";
+import { orTell } from "./or-tell";
 import form from "../form.module.css";
 import styles from "./profile.module.css";
 
-/** Without a connection the server never answers. She is told, and what she typed stays. */
-async function save(previous: ProfileState, details: FormData): Promise<ProfileState> {
-  try {
-    return await saveProfile(previous, details);
-  } catch (error) {
-    unstable_rethrow(error); // a move to another screen, such as sign-in
-    return { errors: {}, problem: "לא הצלחנו לשמור את הפרופיל.\nאפשר לנסות שוב." };
-  }
-}
+const save = orTell<ProfileState>(saveProfile, {
+  errors: {},
+  problem: "לא הצלחנו לשמור את הפרופיל.\nאפשר לנסות שוב.",
+});
 
 const Required = () => <span className={styles.required}> *</span>;
 

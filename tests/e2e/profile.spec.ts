@@ -24,7 +24,7 @@ async function fillProfile(page: Page) {
 }
 
 const save = (page: Page) => page.getByRole("button", { name: "שמירה" }).click();
-const saved = (page: Page) => expect(page.getByRole("status")).toHaveText("הפרופיל נשמר.");
+const saved = (page: Page) => expect(page.getByRole("status").filter({ hasText: "הפרופיל נשמר." })).toBeVisible();
 
 test("AC2.6 the profile shows the name and age from sign-up, and they cannot be edited", async ({ page }, info) => {
   await newSitter(page, info);
