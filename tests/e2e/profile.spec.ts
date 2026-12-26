@@ -252,4 +252,9 @@ test("AC2.7 a neighborhood to fix is shown each time, also if its list was close
     await expect(page.getByLabel("שכונה אחרת בחולון")).toBeFocused();
     await expect(page.getByLabel("שכונה אחרת בחולון")).toHaveAccessibleDescription("שם השכונה ארוך מדי: עד 40 תווים.");
   }
+  // Added again, the city starts clean, without the old message.
+  await page.getByRole("button", { name: "הסרת חולון" }).click();
+  await addCity(page, "חולון");
+  await page.getByText("שכונות בחולון").click();
+  await expect(page.getByLabel("שכונה אחרת בחולון")).toHaveAccessibleDescription("");
 });

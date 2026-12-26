@@ -364,5 +364,8 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - When the connection was lost while saving, the form disappeared with what she typed. Now she is told and the details stay. A refused save is always told, also if she kept typing.
   - A neighborhood to fix could stay hidden in a closed list, the keyboard lost its place when all ten cities were chosen, and a typed name that is on the list was not marked there until a reload. All three are fixed.
   - The keyboard test did less than its name said. Now it fills in and saves a whole profile with the keyboard only.
-- Failures, limitations and open risks: the error screen has no automated test. When the database does not answer at all, the page keeps waiting instead of showing the error screen. The new texts on the screen were written by the agent.
+  - A second review found nothing that must be fixed, and four suggestions, all done. An old message about a neighborhood no longer appears on a city that was added again. A fault in the sign-in service no longer looks like being signed out. A database that does not answer ends in a message after 10 seconds: by hand, with the local database service paused, saving told her after 10 seconds and the page showed the error screen. The final test results are below. These last fixes were not reviewed again.
+  - A full browser run after the first review failed in one older sign-up test, on both widths (2 failed, 63 passed). The test did not wait for the sign-out to finish, and a signed-in user is now sent away from sign-up. The test now waits.
+  - Final results: `npm run test:unit` 49 passed, `npm run test:db` 62 passed, `npm run test:e2e` 65 passed and 3 skipped; lint and type check passed.
+- Failures, limitations and open risks: the error screen and the 10-second limit have no automated test. The new texts on the screen were written by the agent.
 - Owner review: pending

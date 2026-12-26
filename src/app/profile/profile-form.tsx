@@ -31,6 +31,8 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
   const [changed, setChanged] = useState(false);
   // Cities that were removed: added again, they start without their saved neighborhoods.
   const [removed, setRemoved] = useState<CityId[]>([]);
+  // Cities that were removed since the last save: its messages about their neighborhoods no longer apply.
+  const [answered, setAnswered] = useState<CityId[]>([]);
   // A save brings a new profile. The neighborhood lists are then built again from what was saved,
   // unless she already changed something else.
   const [shown, setShown] = useState({ profile, version: 0 });
@@ -53,7 +55,9 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
 
   function changeCities(next: CityId[]) {
     setChosen(cities.map((city) => city.id).filter((id) => next.includes(id)));
-    setRemoved([...removed, ...chosen.filter((id) => !next.includes(id))]);
+    const gone = chosen.filter((id) => !next.includes(id));
+    setRemoved([...removed, ...gone]);
+    setAnswered([...answered, ...gone]);
     setListOpen(false);
     setChanged(true);
     // The button that was pressed is gone, so the keyboard continues from here.
@@ -83,6 +87,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
         if (pending) return;
         const details = new FormData(event.currentTarget);
         setChanged(false);
+        setAnswered([]);
         startTransition(() => action(details));
       }}
       onChange={() => setChanged(true)}
@@ -260,10 +265,10 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
                   id={`other.${id}`}
                   name={`other.${id}`}
                   defaultValue={marked.filter((one) => !listed.includes(one)).join(", ")}
-                  {...invalid(`other.${id}`)}
+                  {...(answered.includes(id) ? undefined : invalid(`other.${id}`))}
                 />
                 <p className={styles.note}>בין שתי שכונות שמים פסיק.</p>
-                {error(`other.${id}`)}
+                {!answered.includes(id) && error(`other.${id}`)}
               </div>
             </details>
           );

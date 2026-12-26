@@ -61,6 +61,7 @@ test("AC1.2 an email that already has an account is named", async ({ page }, inf
   await create(page);
   await expect(page).toHaveURL("/home");
   await page.getByRole("button", { name: "יציאה" }).click();
+  await expect(page).toHaveURL("/");
   await fillParent(page, email);
   await create(page);
   await expect(page.getByLabel("מייל")).toHaveAccessibleDescription("כבר יש חשבון עם המייל הזה.");
