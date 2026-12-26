@@ -43,7 +43,7 @@ Mark an item only when it is really finished.
 **Stage 2: the working product**
 - [x] Right after the Supabase account is opened: a scheduled GitHub Actions job that keeps the free database awake (see [ARCHITECTURE.md](ARCHITECTURE.md))
 - [ ] Sign-up and roles, and the two buttons on the welcome screen that lead to sign-up and sign-in
-- [ ] Profile and free hours
+- [x] Profile and free hours
 - [ ] Regular search
 - [ ] Request, accept, decline, phones after acceptance
 - [ ] Cancellation and its in-app notice

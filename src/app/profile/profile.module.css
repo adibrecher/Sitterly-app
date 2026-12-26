@@ -323,7 +323,7 @@ form + .card {
   font-weight: 500;
 }
 
-.saved:empty {
+form > .saved:empty {
   margin-top: -1.125rem;
 }
 

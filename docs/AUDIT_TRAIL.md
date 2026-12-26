@@ -372,3 +372,18 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Final results: `npm run test:unit` 49 passed, `npm run test:db` 62 passed, `npm run test:e2e` 65 passed and 3 skipped; lint and type check passed.
 - Failures, limitations and open risks: the error screen and the 10-second limit have no automated test. The new texts on the screen were written by the agent.
 - Owner review: pending
+
+## 2026-12-26: the babysitter's free hours
+- Intent and why: the second part of the profile plan the owner approved.
+- Specification / acceptance criteria: AC2.2, AC2.3, AC2.4, the lists of AC3.10, and AC1.3 for free hours.
+- Commit before the run (SHA and message): `67f95aa` "Check that each badge option shows its shape and her name".
+- Plan, and who approved it: as in the previous entry.
+- Actions, changed files, branch: a new migration, `src/lib/times.ts`, `src/app/pick-list.tsx`, `src/app/profile/free-hours.tsx`, `src/app/profile/hours-actions.ts`, tests and documents.
+- Decisions, alternatives and reasons:
+  - The lists are built in the app and not with the browser's own list, because on a phone that one covers the screen, which AC3.10 forbids. No library was added.
+  - The month starts empty, and the day list asks to choose a month first. Choosing another month clears the day.
+  - The database calculates the times, so a wrong clock on a phone or a server cannot change them.
+  - Deleting is done at once, without a question, because the hours can be added again.
+- Verification (commands, real output, screenshots): the tests were written first and failed (unit: 1 file failed; database: 12 failed, 2 skipped), and passed after the code. By hand, with an accepted booking written into the local database, the screen refused to delete its hours and said why. The screenshots showed a message covered by the button below it; fixed.
+- Failures, limitations and open risks: accepting a request does not check yet that the free hours still exist (AC4.13); that comes with requests. The words that the screen shows for a booked hour and for the summer-time hour have no automated test. The new texts were written by the agent.
+- Owner review: pending
