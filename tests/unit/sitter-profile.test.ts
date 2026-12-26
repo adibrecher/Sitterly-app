@@ -119,14 +119,14 @@ describe("AC2.7 neighborhoods", () => {
 });
 
 describe("AC2.9 the badge", () => {
-  test("AC2.9 without a choice, the badge is a pink circle", () => {
+  test("AC2.9 without a choice, the badge is a pink star", () => {
     const result = check({ badge_shape: [], badge_color: [] });
-    expect(result.ok && [result.profile.badge_shape, result.profile.badge_color]).toEqual(["circle", "pink"]);
+    expect(result.ok && [result.profile.badge_shape, result.profile.badge_color]).toEqual(["star", "pink"]);
   });
 
-  test("AC2.9 a shape or color that is not offered becomes the pink circle", () => {
-    const result = check({ badge_shape: "star", badge_color: "black" });
-    expect(result.ok && [result.profile.badge_shape, result.profile.badge_color]).toEqual(["circle", "pink"]);
+  test("AC2.9 a shape or color that is not offered becomes the pink star", () => {
+    const result = check({ badge_shape: "circle", badge_color: "black" });
+    expect(result.ok && [result.profile.badge_shape, result.profile.badge_color]).toEqual(["star", "pink"]);
   });
 });
 

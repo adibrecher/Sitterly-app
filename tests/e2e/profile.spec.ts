@@ -115,9 +115,11 @@ test("AC1.3 a parent and a visitor cannot open the babysitter's profile screen",
   await expect(page).toHaveURL("/home");
 });
 
-test("AC2.9 the badge starts as a pink circle, and her choice is saved", async ({ page }, info) => {
+test("AC2.9 the badge starts as a pink star, and her choice is saved", async ({ page }, info) => {
   await newSitter(page, info);
-  await expect(page.getByLabel("עיגול")).toBeChecked();
+  for (const shape of ["כוכב", "ענן", "לב"]) await expect(page.getByLabel(shape, { exact: true })).toBeVisible();
+  await expect(page.getByRole("group", { name: "הצורה שלי" }).getByRole("radio")).toHaveCount(3);
+  await expect(page.getByLabel("כוכב")).toBeChecked();
   await expect(page.getByLabel("ורוד")).toBeChecked();
   await fillProfile(page);
   await page.getByLabel("ענן").check();
@@ -160,7 +162,7 @@ async function tabTo(page: Page, target: Locator) {
 
 test("AC5.2 the whole profile can be filled in and saved with the keyboard", async ({ page }, info) => {
   await newSitter(page, info);
-  await tabTo(page, page.getByLabel("עיגול"));
+  await tabTo(page, page.getByLabel("כוכב"));
   await page.keyboard.press("ArrowDown");
   await tabTo(page, page.getByLabel("ורוד"));
   await page.keyboard.press("ArrowDown");

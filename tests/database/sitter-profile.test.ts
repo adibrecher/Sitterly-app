@@ -128,14 +128,14 @@ describe("AC2.7 neighborhoods", () => {
   });
 });
 
-test("AC2.9 without a choice the badge is a pink circle, and only the offered ones are saved", async () => {
+test("AC2.9 without a choice the badge is a pink star, and only the offered ones are saved", async () => {
   const sitter = await newSitter();
   await must(save(sitter, { new_badge_shape: null, new_badge_color: null }));
-  expect((await stored(sitter)).profile).toMatchObject({ badge_shape: "circle", badge_color: "pink" });
-  expect((await save(sitter, { new_badge_shape: "star" })).error).not.toBeNull();
+  expect((await stored(sitter)).profile).toMatchObject({ badge_shape: "star", badge_color: "pink" });
+  expect((await save(sitter, { new_badge_shape: "circle" })).error).not.toBeNull();
   expect((await save(sitter, { new_badge_color: "black" })).error).not.toBeNull();
-  await must(save(sitter, { new_badge_shape: "rectangle", new_badge_color: "green" }));
-  expect((await stored(sitter)).profile).toMatchObject({ badge_shape: "rectangle", badge_color: "green" });
+  await must(save(sitter, { new_badge_shape: "heart", new_badge_color: "green" }));
+  expect((await stored(sitter)).profile).toMatchObject({ badge_shape: "heart", badge_color: "green" });
 });
 
 describe("AC1.3 only a babysitter has a babysitter's profile", () => {
