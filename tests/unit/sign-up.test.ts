@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { checkSignUp } from "@/lib/sign-up";
+import { checkSignUp, messages } from "@/lib/sign-up";
 
 const today = "2026-12-24";
 const parent = {
@@ -106,5 +106,18 @@ describe("AC1.4 a babysitter gives her last name and an adult date of birth", ()
   test("AC1.4 a parent's last name and date of birth are not sent", () => {
     const result = checkSignUp({ ...babysitter, role: "parent" }, today);
     expect(result.ok && result.data).toEqual({ role: "parent", first_name: "Dana", phone: "0500000001", adult: true });
+  });
+});
+
+test("AC1.2 the messages use the owner's words", () => {
+  expect(messages).toMatchObject({
+    email: "חסרה כתובת מייל תקינה.",
+    password: "הסיסמה צריכה להכיל לפחות 8 תווים.",
+    role: "יש לבחור הורה או בייביסיטר.",
+    first_name: "חסר שם פרטי.",
+    phone: "חסר מספר נייד ישראלי: 10 ספרות שמתחילות ב-05.",
+    adult: "יש לאשר שמלאו לך 18.",
+    last_name: "חסר שם משפחה.",
+    birth_date_missing: "חסר תאריך לידה מלא.",
   });
 });

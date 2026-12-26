@@ -70,7 +70,7 @@ test("AC1.2 a short password is named next to its field, and no account is creat
   await page.getByLabel("סיסמה").fill("seven-c");
   await create(page);
   await expect(page).toHaveURL("/sign-up");
-  await expect(page.getByLabel("סיסמה")).toHaveAccessibleDescription("הסיסמה צריכה לפחות 8 תווים.");
+  await expect(page.getByLabel("סיסמה")).toHaveAccessibleDescription("הסיסמה צריכה להכיל לפחות 8 תווים.");
   await expect(page.getByLabel("מייל")).toHaveValue(email);
 
   // No account was created, so the same email can still sign up.
@@ -140,7 +140,7 @@ test("AC5.1 sign-up with every message, sign-in and the screen after them fit a 
   await page.goto("/sign-up");
   await page.getByLabel("בייביסיטר", { exact: true }).check();
   await create(page);
-  await expect(page.getByText("צריך שם משפחה.")).toBeVisible();
+  await expect(page.getByText("חסר שם משפחה.")).toBeVisible();
   await fits();
   await page.goto("/sign-in");
   await fits();

@@ -60,3 +60,9 @@ test("S1 leads to sign-up and to sign-in", async ({ page }) => {
   await page.getByRole("link", { name: "להתחברות" }).click();
   await expect(page).toHaveURL("/sign-in");
 });
+
+test("AC5.1 the whole welcome screen, with the name, fits a small phone without scrolling", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "Only the small phone is short enough to cut the screen.");
+  const box = await page.getByText("Sitterly", { exact: true }).boundingBox();
+  expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+});
