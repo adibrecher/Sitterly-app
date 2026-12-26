@@ -5,7 +5,7 @@ create type public.city as enum (
   'tel_aviv', 'ramat_gan', 'givatayim', 'holon', 'bat_yam',
   'rishon_lezion', 'petah_tikva', 'jerusalem', 'haifa', 'beer_sheva'
 );
-create type public.badge_shape as enum ('circle', 'rectangle', 'cloud');
+create type public.badge_shape as enum ('star', 'cloud', 'heart');
 create type public.badge_color as enum ('pink', 'blue', 'green');
 
 create table public.sitter_profiles (
@@ -13,7 +13,7 @@ create table public.sitter_profiles (
   experience_years integer not null check (experience_years between 0 and 60),
   description text not null check (description ~ '\S' and char_length(description) <= 300),
   hourly_rate integer not null check (hourly_rate between 1 and 300),
-  badge_shape public.badge_shape not null default 'circle',
+  badge_shape public.badge_shape not null default 'star',
   badge_color public.badge_color not null default 'pink'
 );
 
@@ -80,7 +80,7 @@ begin
     (user_id, experience_years, description, hourly_rate, badge_shape, badge_color)
   values (
     sitter, new_experience_years, new_description, new_hourly_rate,
-    coalesce(new_badge_shape, 'circle'), coalesce(new_badge_color, 'pink')
+    coalesce(new_badge_shape, 'star'), coalesce(new_badge_color, 'pink')
   )
   on conflict (user_id) do update set
     experience_years = excluded.experience_years,

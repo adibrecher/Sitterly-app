@@ -1,9 +1,9 @@
 import { cities, type CityId } from "./cities";
 
 export const badgeShapes = [
-  { id: "circle", name: "עיגול" },
+  { id: "star", name: "כוכב" },
   { id: "cloud", name: "ענן" },
-  { id: "rectangle", name: "מלבן" },
+  { id: "heart", name: "לב" },
 ] as const;
 
 export const badgeColors = [
@@ -99,7 +99,7 @@ export function checkSitterProfile(
       experience_years,
       hourly_rate,
       description,
-      badge_shape: badgeShapes.find((shape) => shape.id === form.get("badge_shape"))?.id ?? "circle",
+      badge_shape: badgeShapes.find((shape) => shape.id === form.get("badge_shape"))?.id ?? "star",
       badge_color: badgeColors.find((color) => color.id === form.get("badge_color"))?.id ?? "pink",
     },
   };

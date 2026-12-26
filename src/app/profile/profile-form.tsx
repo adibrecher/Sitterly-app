@@ -25,7 +25,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
   const [state, action, pending] = useActionState(save, { errors: {} });
   const [chosen, setChosen] = useState<CityId[]>(profile?.cities ?? []);
   const [listOpen, setListOpen] = useState(false);
-  const [shape, setShape] = useState(profile?.badge_shape ?? "circle");
+  const [shape, setShape] = useState(profile?.badge_shape ?? "star");
   const [color, setColor] = useState(profile?.badge_color ?? "pink");
   // The answer of the last save is hidden once something changes after it.
   const [changed, setChanged] = useState(false);

@@ -1,6 +1,6 @@
 # Design: screens and flows
 
-**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-24. Behavior is defined in [SPEC.md](SPEC.md).
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-26. Behavior is defined in [SPEC.md](SPEC.md).
 
 ## Principles
 One main action per screen, plain Hebrew, large buttons, phone first. After every action, the screen says what happened and what comes next.
@@ -61,6 +61,8 @@ Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with 
 
 ### Sketches, version 3 (soft and round)
 **Status:** style and name badge accepted by the owner on 2026-12-22. All names, numbers and texts are invented.
+
+**Changed on 2026-12-26:** the badge shapes are star, cloud and heart. The sketches still show the earlier circle and rectangle; the real screen is in [S7-my-profile.png](screenshots/S7-my-profile.png).
 
 The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. Earlier color and style options are in the Git history, and the reasons are in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
 

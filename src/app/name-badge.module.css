@@ -5,7 +5,7 @@
   justify-content: center;
   width: 100%;
   max-width: 6.25rem;
-  aspect-ratio: 108 / 84;
+  aspect-ratio: 108 / 96;
   font-size: 1.125rem;
   font-weight: 600;
 }
@@ -35,19 +35,43 @@
   overflow-wrap: anywhere;
 }
 
+/* The name sits where each shape is widest. */
 .cloud .name,
 .cloud .long {
   top: 0.375rem;
 }
 
+.heart .name,
+.heart .long {
+  top: -0.5rem;
+}
+
+.star .name,
+.star .long {
+  top: -0.125rem;
+}
+
+.star .long {
+  font-size: 0.75rem;
+}
+
+/* The line around the star, in its own color, rounds its points. */
+.star svg {
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+
 .pink {
   fill: #f6d5dc;
+  stroke: #f6d5dc;
 }
 
 .blue {
   fill: #cfe4f1;
+  stroke: #cfe4f1;
 }
 
 .green {
   fill: #cfe5d0;
+  stroke: #cfe5d0;
 }
