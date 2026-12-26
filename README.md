@@ -2,7 +2,7 @@
 
 A web app that helps parents find and book available babysitters.
 
-> **Status, 24 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up and sign-in so far. This page describes the planned product and is updated as the work moves forward.
+> **Status, 26 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in and the babysitter's profile so far, without her free hours. This page describes the planned product and is updated as the work moves forward.
 
 Sitterly is a personal project for the Vibe Coding course. Submission date: 18 January 2027.
 
@@ -88,7 +88,7 @@ Everything uses free plans. The reasons for each choice, the alternatives and th
 
 ## Testing
 
-Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests are written from them. So far there are tests for the welcome screen, phone privacy, answering requests and double booking; the rest of this list is the plan:
+Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests are written from them. So far there are tests for the welcome screen, sign-up, the babysitter's profile, phone privacy, answering requests and double booking; the rest of this list is the plan:
 
 - Unit tests for time rules, form checks and AI answers.
 - Tests against a real test database for access rules, phone privacy and double booking.
@@ -111,7 +111,7 @@ The work is iterative. The architecture, the components and the decisions can ch
 |---|---|
 | Documents and screen sketches | Ready |
 | Project setup and automated checks | Ready |
-| Sign-up, profile, search and requests | Started: sign-up and sign-in screens, the database rules for sign-up, hidden phones and double booking, and an online database that GitHub keeps up to date |
+| Sign-up, profile, search and requests | Started: sign-up and sign-in screens, the babysitter's profile without free hours, the database rules for sign-up, hidden phones and double booking, and an online database that GitHub keeps up to date |
 | AI search, full check and deployment | Not started |
 
 ## Documents
@@ -135,7 +135,7 @@ npm ci
 npm run dev
 ```
 
-Then open http://localhost:3000. So far there is only a welcome screen.
+Then open http://localhost:3000. The welcome screen works right away. Sign-up and the screens after it also need the local database below, and its address and public key in `.env.local`, as in `.env.example`.
 
 To run the checks:
 
@@ -143,15 +143,15 @@ To run the checks:
 npm run lint
 npm run typecheck
 npm run test:unit
-npx playwright install chromium
-npm run test:e2e
 ```
 
-The database tests also need [Docker](https://www.docker.com). The first start downloads the local database and takes a few minutes.
+The database and browser tests also need [Docker](https://www.docker.com). The first start downloads the local database and takes a few minutes.
 
 ```
 npm run db:start
 npm run test:db
+npx playwright install chromium
+npm run test:e2e
 ```
 
 The Playwright line downloads the test browser and is needed only once. GitHub runs the same checks on every pull request.
