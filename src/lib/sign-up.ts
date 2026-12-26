@@ -16,15 +16,15 @@ export type SignUpCheck =
   | { ok: false; errors: Partial<Record<Field, string>> };
 
 export const messages = {
-  email: "צריך כתובת מייל תקינה.",
-  password: "הסיסמה צריכה לפחות 8 תווים.",
+  email: "חסרה כתובת מייל תקינה.",
+  password: "הסיסמה צריכה להכיל לפחות 8 תווים.",
   password_long: "הסיסמה ארוכה מדי: עד 72 תווים באנגלית.",
-  role: "צריך לבחור הורה או בייביסיטר.",
-  first_name: "צריך שם פרטי.",
-  phone: "צריך מספר נייד ישראלי: 10 ספרות שמתחילות ב-05.",
-  adult: "צריך לאשר שמלאו לך 18.",
-  last_name: "צריך שם משפחה.",
-  birth_date_missing: "צריך תאריך לידה מלא.",
+  role: "יש לבחור הורה או בייביסיטר.",
+  first_name: "חסר שם פרטי.",
+  phone: "חסר מספר נייד ישראלי: 10 ספרות שמתחילות ב-05.",
+  adult: "יש לאשר שמלאו לך 18.",
+  last_name: "חסר שם משפחה.",
+  birth_date_missing: "חסר תאריך לידה מלא.",
   birth_date_impossible: "התאריך הזה לא קיים.",
   birth_date_young: "אפשר להירשם כבייביסיטר רק מגיל 18.",
   email_taken: "כבר יש חשבון עם המייל הזה.",
