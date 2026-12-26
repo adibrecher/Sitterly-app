@@ -117,8 +117,14 @@ test("AC1.3 a parent and a visitor cannot open the babysitter's profile screen",
 
 test("AC2.9 the badge starts as a pink star, and her choice is saved", async ({ page }, info) => {
   await newSitter(page, info);
-  for (const shape of ["כוכב", "ענן", "לב"]) await expect(page.getByLabel(shape, { exact: true })).toBeVisible();
-  await expect(page.getByRole("group", { name: "הצורה שלי" }).getByRole("radio")).toHaveCount(3);
+  const shapes = page.getByRole("group", { name: "הצורה שלי" });
+  await expect(shapes.getByRole("radio")).toHaveCount(3);
+  for (const shape of ["כוכב", "ענן", "לב"]) {
+    await expect(shapes.getByRole("radio", { name: shape, exact: true })).toBeVisible();
+    const option = shapes.locator("label", { hasText: shape });
+    await expect(option.locator("svg > *")).toBeVisible();
+    await expect(option.getByText("Noa", { exact: true })).toBeVisible();
+  }
   await expect(page.getByLabel("כוכב")).toBeChecked();
   await expect(page.getByLabel("ורוד")).toBeChecked();
   await fillProfile(page);
