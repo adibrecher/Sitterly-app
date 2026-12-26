@@ -92,7 +92,12 @@ export function PickList(props: {
           aria-activedescendant={open && options.length > 0 ? `${name}-${active}` : undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${name}-error` : undefined}
-          onClick={() => (open ? setOpen(false) : show())}
+          onClick={(event) => {
+            // Safari does not focus a button that is pressed, and the list closes when the focus leaves.
+            event.currentTarget.focus();
+            if (open) setOpen(false);
+            else show();
+          }}
           onKeyDown={onKeyDown}
           onBlur={() => setOpen(false)}
         >

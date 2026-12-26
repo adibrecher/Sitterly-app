@@ -34,12 +34,12 @@ declare
   new_end timestamptz;
   chosen time;
 begin
-  if not exists (select 1 from public.profiles where user_id = auth.uid() and role = 'babysitter') then
-    raise exception 'not_a_babysitter';
-  end if;
+  -- One change at a time for each babysitter, so two additions cannot block each other.
+  perform 1 from public.profiles where user_id = auth.uid() and role = 'babysitter' for no key update;
+  if not found then raise exception 'not_a_babysitter'; end if;
   if on_day is null then raise exception 'hours_invalid'; end if;
   foreach chosen in array array[start_time, end_time] loop
-    if chosen is null or chosen >= '24:00' or extract(epoch from chosen)::integer % 1800 <> 0 then
+    if chosen is null or chosen >= '24:00' or extract(epoch from chosen) % 1800 <> 0 then
       raise exception 'hours_invalid';
     end if;
   end loop;

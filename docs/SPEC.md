@@ -75,7 +75,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | Criterion | Kind of test | Test |
 |---|---|---|
 | AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` (until S3 exists, a parent lands on a temporary screen) |
-| AC1.3 | database, browser | `tests/database/sign-up.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` (the profile screen so far; the rest comes with the other screens) |
+| AC1.3 | database, browser | `tests/database/sign-up.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/database/free-hours.test.ts`, `tests/e2e/profile.spec.ts` (the profile screen so far; the rest comes with the other screens) |
 | AC1.4 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
 | AC2.1 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` |
 | AC2.2, AC2.3 | unit, database, browser | `tests/unit/times.test.ts`, `tests/database/free-hours.test.ts`, `tests/e2e/free-hours.spec.ts` |

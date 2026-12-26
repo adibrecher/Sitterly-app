@@ -20,6 +20,7 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
   const [state, action, pending] = useActionState(change, { errors: {} });
   const [adding, setAdding] = useState(false);
   const [chosen, setChosen] = useState<Record<TimeField, string>>(nothing);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
 
   // After a change is saved, close the form.
@@ -31,9 +32,10 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
       setChosen(nothing);
     }
   }
-  // The button that was pressed is gone, so the keyboard continues from here.
+  // The button that was pressed is gone, so the keyboard continues from here,
+  // or from the title if the form is open.
   useEffect(() => {
-    if (state.done) openRef.current?.focus();
+    if (state.done) (openRef.current ?? titleRef.current)?.focus();
   }, [state]);
 
   const send = (details: FormData) => {
@@ -51,7 +53,7 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
 
   return (
     <section className={styles.card} aria-labelledby="hours-title">
-      <h2 id="hours-title">השעות הפנויות שלי</h2>
+      <h2 id="hours-title" ref={titleRef} tabIndex={-1}>השעות הפנויות שלי</h2>
       {hours.length === 0 && <p>עוד לא הוספת שעות פנויות.</p>}
       <ul className={styles.hours}>
         {hours.map(({ id, text }) => (

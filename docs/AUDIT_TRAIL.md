@@ -385,5 +385,12 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - The database calculates the times, so a wrong clock on a phone or a server cannot change them.
   - Deleting is done at once, without a question, because the hours can be added again.
 - Verification (commands, real output, screenshots): the tests were written first and failed (unit: 1 file failed; database: 12 failed, 2 skipped), and passed after the code. By hand, with an accepted booking written into the local database, the screen refused to delete its hours and said why. The screenshots showed a message covered by the button below it; fixed.
+- Review: the `reviewer` agent found three things that must be fixed and five suggestions, and all were done. Tests were written first where the fault can be shown.
+  - The database rounded parts of a second, so 21:00:00.4 passed as a half hour, and touching hours could be added. Now it is refused.
+  - Two additions at the same moment could block each other and end in a general error. They now wait for each other. The fault did not show itself in the test, also with six additions at once, ten times.
+  - Adding free hours after a refused save of the profile dropped neighborhoods that were not saved yet. Now they stay.
+  - A day that passed while the screen was open is no longer called missing. The keyboard keeps its place after deleting. In Safari a list should now close when another is opened; the tests run only in Chromium, so this was not checked.
+  - The plan item in `PRD.md` was ticked too early. The tick was removed until the owner approves the merge.
+  - Results after the fixes: `npm run test:unit` 60 passed, `npm run test:db` 76 passed, `npm run test:e2e` 84 passed and 4 skipped (checks for phone width only); lint and type check passed.
 - Failures, limitations and open risks: accepting a request does not check yet that the free hours still exist (AC4.13); that comes with requests. The words that the screen shows for a booked hour and for the summer-time hour have no automated test. The new texts were written by the agent.
 - Owner review: pending

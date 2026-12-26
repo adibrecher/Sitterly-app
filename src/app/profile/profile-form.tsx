@@ -29,11 +29,12 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
   // Cities that were removed since the last save: its messages about their neighborhoods no longer apply.
   const [answered, setAnswered] = useState<CityId[]>([]);
   // A save brings a new profile. The neighborhood lists are then built again from what was saved,
-  // unless she already changed something else.
+  // unless she already changed something else, or the last save was refused.
   const [shown, setShown] = useState({ profile, version: 0 });
   if (shown.profile !== profile) {
-    setShown({ profile, version: changed ? shown.version : shown.version + 1 });
-    if (!changed) setRemoved([]);
+    const rebuild = state.saved && !changed;
+    setShown({ profile, version: rebuild ? shown.version + 1 : shown.version });
+    if (rebuild) setRemoved([]);
   }
   const formRef = useRef<HTMLFormElement>(null);
   const addRef = useRef<HTMLButtonElement>(null);
