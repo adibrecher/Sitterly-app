@@ -1,35 +1,5 @@
-import { expect, test, type Page, type TestInfo } from "@playwright/test";
-
-/** An invented email that no earlier run used. */
-function newEmail(name: string, info: TestInfo) {
-  return `${name}-${info.project.name}-${Date.now()}@example.com`;
-}
-
-async function fillParent(page: Page, email: string) {
-  await page.goto("/sign-up");
-  await page.getByLabel("הורה", { exact: true }).check();
-  await page.getByLabel("שם פרטי").fill("Dana");
-  await page.getByLabel("טלפון נייד").fill("0500000001");
-  await page.getByLabel("מייל").fill(email);
-  await page.getByLabel("סיסמה").fill("eight-ch");
-  await page.getByLabel("מלאו לי 18").check();
-}
-
-async function fillBabysitter(page: Page, email: string, born: { day: string; month: string; year: string }) {
-  await page.goto("/sign-up");
-  await page.getByLabel("בייביסיטר", { exact: true }).check();
-  await page.getByLabel("שם פרטי").fill("Noa");
-  await page.getByLabel("שם משפחה").fill("Invented");
-  await page.getByLabel("יום").selectOption(born.day);
-  await page.getByLabel("חודש").selectOption(born.month);
-  await page.getByLabel("שנה").selectOption(born.year);
-  await page.getByLabel("טלפון נייד").fill("0500000002");
-  await page.getByLabel("מייל").fill(email);
-  await page.getByLabel("סיסמה").fill("eight-ch");
-  await page.getByLabel("מלאו לי 18").check();
-}
-
-const create = (page: Page) => page.getByRole("button", { name: "יצירת חשבון" }).click();
+import { expect, test, type Page } from "@playwright/test";
+import { create, fillBabysitter, fillParent, newEmail } from "./people";
 
 /** Signs up again with the same email and valid details: this works only if no account was created before. */
 async function expectNoAccount(page: Page, email: string) {
@@ -56,12 +26,11 @@ test("AC1.4 only a babysitter is asked for her last name and date of birth", asy
   await expect(page.getByLabel("יום")).toBeVisible();
 });
 
-test("AC1.1 a babysitter signs up with her last name and date of birth", async ({ page }, info) => {
+test("AC1.1 a babysitter signs up with her last name and date of birth, and lands on her profile", async ({ page }, info) => {
   await fillBabysitter(page, newEmail("noa", info), { day: "17", month: "5", year: "2000" });
   await create(page);
-  await expect(page).toHaveURL("/home");
-  await expect(page.getByRole("heading", { name: "שלום Noa" })).toBeVisible();
-  await expect(page.getByText("נרשמת כבייביסיטר.")).toBeVisible();
+  await expect(page).toHaveURL("/profile");
+  await expect(page.getByText("Noa Invented")).toBeVisible();
 });
 
 test("AC1.2 a short password is named next to its field, and no account is created", async ({ page }, info) => {
