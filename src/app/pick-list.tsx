@@ -59,7 +59,7 @@ export function PickList(props: {
       End: options.length - 1,
     };
     if (!open) {
-      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return; // Enter and space click the button
+      if (!["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key)) return;
       show();
     } else if (event.key in moves) {
       setActive(Math.min(Math.max(moves[event.key], 0), Math.max(options.length - 1, 0)));
@@ -99,6 +99,8 @@ export function PickList(props: {
             else show();
           }}
           onKeyDown={onKeyDown}
+          // A browser may also press a button when the space key goes up, which would undo onKeyDown.
+          onKeyUp={(event) => event.key === " " && event.preventDefault()}
           onBlur={() => setOpen(false)}
         >
           {options[chosen]?.label ?? "בחירה"}

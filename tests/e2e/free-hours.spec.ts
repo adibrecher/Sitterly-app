@@ -59,10 +59,15 @@ test("AC2.2 missing details are named next to their fields", async ({ page }, in
 test("AC2.2 the form can be closed without adding hours", async ({ page }, info) => {
   await newSitter(page, info);
   await pick(page, "משעה", "20:00");
+  await add(page);
+  await expect(page.getByText("חסר חודש.")).toBeVisible();
   await page.getByRole("button", { name: "ביטול" }).click();
   await expect(field(page, "חודש")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "הוספת שעות" })).toBeFocused();
   await expect(page.getByText("עוד לא הוספת שעות פנויות.")).toBeVisible();
+  await page.getByRole("button", { name: "הוספת שעות" }).click();
+  await expect(field(page, "משעה")).toHaveText("בחירה");
+  await expect(page.getByText("חסר חודש.")).toHaveCount(0);
 });
 
 test("AC2.3 hours that touch existing ones are refused with an explanation, and the choice stays", async ({ page }, info) => {
@@ -108,7 +113,8 @@ test("AC3.10 choosing another month clears the day", async ({ page }, info) => {
 test("AC5.2 free hours can be added with the keyboard", async ({ page }, info) => {
   await newSitter(page, info);
   await expect(field(page, "חודש")).toBeFocused();
-  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("listbox", { name: "חודש" })).toBeVisible();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(field(page, "חודש")).toHaveText(monthName(nextMonth()));

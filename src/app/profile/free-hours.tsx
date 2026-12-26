@@ -19,7 +19,11 @@ const nothing = { month: "", day: "", start: "", end: "" };
 export function FreeHours({ hours, today }: { hours: { id: string; text: string }[]; today: string }) {
   const [state, action, pending] = useActionState(change, { errors: {} });
   const [adding, setAdding] = useState(false);
+  // The form was closed without adding: the keyboard continues from the button that opens it,
+  // and old messages do not come back with the form.
+  const [closed, setClosed] = useState(false);
   const [chosen, setChosen] = useState<Record<TimeField, string>>(nothing);
+  const formRef = useRef<HTMLFormElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
 
@@ -36,16 +40,20 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
   // or from the title if the form is open.
   useEffect(() => {
     if (state.done) (openRef.current ?? titleRef.current)?.focus();
+    // After a refused addition, move to the first field to fix.
+    else formRef.current?.querySelector<HTMLElement>("[aria-invalid]")?.focus();
   }, [state]);
 
   const send = (details: FormData) => {
-    if (!pending) startTransition(() => action(details));
+    if (pending) return;
+    setClosed(false);
+    startTransition(() => action(details));
   };
   const pick = (field: TimeField, label: string) => ({
     name: field,
     label,
     value: chosen[field],
-    error: state.errors[field],
+    error: closed ? undefined : state.errors[field],
     onChange: (value: string) =>
       // The days belong to a month, so another month clears the day.
       setChosen({ ...chosen, ...(field === "month" && value !== chosen.month && { day: "" }), [field]: value }),
@@ -73,7 +81,7 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
           </li>
         ))}
       </ul>
-      {state.problem && !pending && (
+      {state.problem && !pending && !closed && (
         <p role="alert" className={form.problem}>
           {state.problem}
         </p>
@@ -83,6 +91,7 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
       </p>
       {adding ? (
         <form
+          ref={formRef}
           noValidate
           className={form.form}
           onSubmit={(event) => {
@@ -104,9 +113,20 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
           <button type="submit" className={form.primary} aria-disabled={pending}>
             הוספה
           </button>
+          <button
+            type="button"
+            className={form.secondary}
+            onClick={() => {
+              setChosen(nothing);
+              setAdding(false);
+              setClosed(true);
+            }}
+          >
+            ביטול
+          </button>
         </form>
       ) : (
-        <button ref={openRef} type="button" className={form.secondary} onClick={() => setAdding(true)}>
+        <button ref={openRef} type="button" className={form.secondary} autoFocus={closed} onClick={() => setAdding(true)}>
           הוספת שעות
         </button>
       )}

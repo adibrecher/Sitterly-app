@@ -6,13 +6,14 @@ import { checkTimes, messages, type TimeErrors } from "@/lib/times";
 
 export type HoursState = { errors: TimeErrors; problem?: string; done?: string; added?: boolean };
 
+const fix = "השעות לא נוספו.\nיש לתקן את השדות המסומנים.";
 const again = "לא הצלחנו לשמור את השינוי.\nאפשר לנסות שוב.";
 
 /** What the database answers when it refuses, in words. */
 const refusals: Record<string, HoursState> = {
   hours_overlap: { errors: {}, problem: "השעות האלה חופפות או צמודות לשעות שכבר הוספת." },
-  hours_already_started: { errors: { start: messages.started } },
-  hours_identical: { errors: { end: messages.identical } },
+  hours_already_started: { errors: { start: messages.started }, problem: fix },
+  hours_identical: { errors: { end: messages.identical }, problem: fix },
   hour_does_not_exist: { errors: {}, problem: "אחת השעות לא קיימת בתאריך הזה, בגלל המעבר לשעון קיץ." },
   hours_booked: { errors: {}, problem: "אי אפשר למחוק שעות שיש בהן הזמנה שאושרה." },
 };
@@ -24,7 +25,7 @@ export async function addHours(_previous: HoursState, form: FormData): Promise<H
     { month: text("month"), day: text("day"), start: text("start"), end: text("end") },
     new Date(),
   );
-  if (!check.ok) return { errors: check.errors };
+  if (!check.ok) return { errors: check.errors, problem: fix };
 
   const { error } = await supabase.rpc("add_free_hours", {
     on_day: check.day,
