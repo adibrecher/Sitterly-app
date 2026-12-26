@@ -87,7 +87,7 @@
 }
 
 /* On a short phone the drawing is smaller, so the hill covers less of it. */
-@media (max-height: 800px) {
+@media (max-height: 800px) and (max-width: 40rem) {
   .name {
     margin-top: -4.25rem;
     padding-top: 2rem;
