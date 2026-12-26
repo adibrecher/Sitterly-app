@@ -52,6 +52,7 @@ describe("AC2.2 adding and deleting free hours", () => {
     const sitter = await newSitter();
     expect((await add(sitter, day(3), "20:15", "22:00")).error?.message).toBe("hours_invalid");
     expect((await add(sitter, day(3), "20:00", "22:00:30")).error?.message).toBe("hours_invalid");
+    expect((await add(sitter, day(3), "20:00:00.4", "22:00")).error?.message).toBe("hours_invalid");
     expect((await add(sitter, day(3), "20:00", null as never)).error?.message).toBe("hours_invalid");
     expect((await add(sitter, day(3), "24:00", "02:00")).error?.message).toBe("hours_invalid");
     expect(await hoursOf(sitter)).toEqual([]);
@@ -99,8 +100,15 @@ describe("AC2.3 hours that cannot be added", () => {
 
   test("AC2.3 two overlapping additions at the same moment: only one is saved", async () => {
     const sitter = await newSitter();
-    const answers = await Promise.all([add(sitter, day(3), "18:00", "21:00"), add(sitter, day(3), "20:00", "23:00")]);
-    expect(answers.map(({ error }) => error?.message ?? "saved").sort()).toEqual(["hours_overlap", "saved"]);
+    // Many at once and a few times, because a deadlock between them shows only sometimes.
+    for (let days = 3; days < 13; days++) {
+      const starts = ["16:00", "16:30", "17:00", "17:30", "18:00", "18:30"];
+      const answers = await Promise.all(starts.map((start) => add(sitter, day(days), start, "21:00")));
+      expect(answers.map(({ error }) => error?.message ?? "saved").sort()).toEqual([
+        ...Array(5).fill("hours_overlap"),
+        "saved",
+      ]);
+    }
   });
 
   test("AC2.3 the hours of another babysitter do not matter", async () => {

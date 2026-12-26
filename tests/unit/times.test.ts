@@ -53,9 +53,13 @@ describe("AC2.2 AC2.3 checking the free hours", () => {
 
   test("AC3.10 what is not on the lists is refused", () => {
     expect(errors({ start: "20:15" })).toEqual({ start: messages.start });
-    expect(errors({ day: "2026-12-25" })).toEqual({ day: messages.day });
     expect(errors({ day: "2027-01-05" })).toEqual({ day: messages.day }); // not in the chosen month
     expect(errors({ month: "2027-03", day: "2027-03-01" })).toEqual({ month: messages.month, day: messages.day });
+  });
+
+  test("AC2.3 a day that passed while the screen was open is not called missing", () => {
+    expect(errors({ day: "2026-12-25" })).toEqual({ day: messages.day_passed });
+    expect(errors({ month: "2026-11", day: "2026-11-30" })).toEqual({ day: messages.day_passed });
   });
 
   test("AC2.2 identical start and end are refused", () => {

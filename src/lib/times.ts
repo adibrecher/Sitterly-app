@@ -54,6 +54,7 @@ export type TimeErrors = Partial<Record<TimeField, string>>;
 export const messages = {
   month: "חסר חודש.",
   day: "חסר יום.",
+  day_passed: "היום הזה כבר עבר.",
   start: "חסרה שעת התחלה.",
   end: "חסרה שעת סיום.",
   identical: "שעת הסיום זהה לשעת ההתחלה.",
@@ -71,8 +72,13 @@ export function checkTimes(
   const errors: TimeErrors = {};
 
   const monthIsListed = has(monthOptions(today), month);
-  if (!monthIsListed) errors.month = messages.month;
-  if (!monthIsListed || !has(dayOptions(month, today), day)) errors.day = messages.day;
+  if (month && day.startsWith(month) && /^\d{4}-\d{2}-\d{2}$/.test(day) && day < today) {
+    // It passed while the screen was open, for example at midnight.
+    errors.day = messages.day_passed;
+  } else {
+    if (!monthIsListed) errors.month = messages.month;
+    if (!monthIsListed || !has(dayOptions(month, today), day)) errors.day = messages.day;
+  }
   if (!has(hourOptions, start)) errors.start = messages.start;
   else if (!errors.day && day === today && start <= hour) errors.start = messages.started;
   if (!has(hourOptions, end)) errors.end = messages.end;

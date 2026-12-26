@@ -134,3 +134,49 @@ test("AC5.1 the free hours fit a phone without scrolling sideways", async ({ pag
     expect(content, name).toBeLessThanOrEqual(screen);
   }
 });
+
+test("AC2.7 adding free hours after a refused save keeps the neighborhoods she marked", async ({ page }, info) => {
+  await fillBabysitter(page, newEmail("noa", info), { day: "1", month: "1", year: "2000" });
+  await create(page);
+  await page.getByRole("button", { name: "הוספת עיר" }).click();
+  await page.getByRole("button", { name: "חולון", exact: true }).click();
+  await page.getByLabel("שנות ניסיון").fill("5");
+  await page.getByLabel("₪ לשעה").fill("50");
+  await page.getByLabel("תיאור קצר").fill("סבלנית.");
+  await page.getByRole("button", { name: "שמירה" }).click();
+  await expect(page.getByText("הפרופיל נשמר.")).toBeVisible();
+  await page.reload();
+
+  await page.getByText("שכונות בחולון").click();
+  await page.getByLabel("קריית שרת").check();
+  await page.getByLabel("תיאור קצר").fill("");
+  await page.getByRole("button", { name: "שמירה" }).click();
+  await expect(page.getByText("חסר תיאור קצר.")).toBeVisible();
+
+  await page.getByRole("button", { name: "הוספת שעות" }).click();
+  await pickTimes(page, "18:00", "21:00");
+  await add(page);
+  await expect(page.getByRole("button", { name: /^מחיקת / })).toBeVisible();
+  await expect(page.getByLabel("קריית שרת")).toBeChecked();
+});
+
+test("AC5.2 the keyboard keeps its place when hours are deleted while the form is open", async ({ page }, info) => {
+  await newSitter(page, info);
+  await pickTimes(page, "18:00", "21:00");
+  await add(page);
+  await expect(page.getByText("השעות נוספו.")).toBeVisible();
+  await page.getByRole("button", { name: "הוספת שעות" }).click();
+  await page.getByRole("button", { name: /^מחיקת / }).press("Enter");
+  await expect(page.getByText("השעות נמחקו.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "השעות הפנויות שלי" })).toBeFocused();
+});
+
+test("AC5.2 when the connection is lost while adding hours, she is told and keeps what she chose", async ({ page }, info) => {
+  await newSitter(page, info);
+  await pickTimes(page, "18:00", "21:00");
+  await page.context().setOffline(true);
+  await add(page);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("לא הצלחנו לשמור את השינוי. אפשר לנסות שוב.");
+  await expect(field(page, "משעה")).toHaveText("18:00");
+  await page.context().setOffline(false);
+});
