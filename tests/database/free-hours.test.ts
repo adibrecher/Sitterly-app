@@ -68,6 +68,14 @@ describe("AC2.2 adding and deleting free hours", () => {
     expect(inIsrael(night.ends_at)).toBe("2034-03-24 05:00");
   });
 
+  test("AC2.2 an hour that happens twice when summer time ends means the second one", async () => {
+    const sitter = await newSitter();
+    // On Sunday 29 October 2034, 02:00 in Israel goes back to 01:00.
+    await must(add(sitter, "2034-10-28", "22:00", "01:30"));
+    const [night] = await hoursOf(sitter);
+    expect(new Date(night.ends_at).toISOString()).toBe("2034-10-28T23:30:00.000Z");
+  });
+
   test("AC2.2 she deletes her own hours, and nobody else can", async () => {
     const sitter = await newSitter();
     const other = await newSitter();

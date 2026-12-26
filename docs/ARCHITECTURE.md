@@ -55,7 +55,7 @@ sequenceDiagram
 
 **The babysitter's profile:** a database function, `save_sitter_profile`, saves the details, cities and neighborhoods together. If one detail is wrong, nothing is saved, so a row in `sitter_profiles` always means a complete profile. The app checks the form first (`src/lib/sitter-profile.ts`) to name the field to fix. The cities and neighborhoods are in `src/lib/cities.ts`, and a test compares them with [NEIGHBORHOODS.md](NEIGHBORHOODS.md).
 
-**Free hours:** `add_free_hours` gets a date and two hours in Israel time and stores the moments in UTC. A database constraint refuses hours that overlap or touch. `delete_free_hours` refuses hours with an accepted booking. An hour that is skipped when summer time starts is refused. The lists of months, days and hours (`src/app/pick-list.tsx`, `src/lib/times.ts`) are shared, so that search can use them too.
+**Free hours:** `add_free_hours` gets a date and two hours in Israel time and stores the moments in UTC. A database constraint refuses hours that overlap or touch. `delete_free_hours` refuses hours with an accepted booking. An hour that is skipped when summer time starts is refused, and one that happens twice when it ends means the second one. The lists of months, days and hours (`src/app/pick-list.tsx`, `src/lib/times.ts`) are shared, so that search can use them too.
 
 **Database tests** run against the real Supabase software in Docker, on the developer's computer and on GitHub, never against the online project. They sign in as different users and call the database address directly, as an attacker could.
 
