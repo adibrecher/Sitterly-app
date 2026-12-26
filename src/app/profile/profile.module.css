@@ -189,10 +189,6 @@
   cursor: pointer;
 }
 
-.add:disabled {
-  display: none;
-}
-
 .cityList {
   display: flex;
   flex-wrap: wrap;

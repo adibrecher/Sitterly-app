@@ -357,5 +357,12 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Several typed neighborhoods are separated by commas, and a name has at most 40 characters. A typed name that is on the list gets the spelling of the list.
 - Verification (commands, real output, screenshots): the tests were written first and failed, because the code did not exist (unit: 2 files failed; database: 1 file failed; browser: the build failed). After the code one unit test still failed: it expected the cities in the order they were sent, which no criterion asks for, and the test was corrected. Then `npm run test:unit` gave 49 passed, `npm run test:db` 62 passed, and `npm run test:e2e` 53 passed and 3 skipped (checks for phone width only). By hand: with a table renamed in the local database, the profile showed the error screen, and "לנסות שוב" brought it back. Screenshots at 360 pixels: `docs/screenshots/S7-my-profile.png` and `S7-my-profile-errors.png`.
   - The screenshots showed that a long first name was cut in the badge. It is now smaller and takes two lines.
+- Review: the `reviewer` agent found three things that must be fixed and six suggestions, and all were done. Tests were written first; six failed, then passed after the fixes.
+  - A city that was removed and added again before saving came back with its saved neighborhoods. Now it starts without them.
+  - There were no words while a screen loads. Now there is "טוענים...".
+  - The database part of the tests planned for AC2.8 was dropped from the table in `SPEC.md` without a word. It is back, marked as not covered yet.
+  - When the connection was lost while saving, the form disappeared with what she typed. Now she is told and the details stay. A refused save is always told, also if she kept typing.
+  - A neighborhood to fix could stay hidden in a closed list, the keyboard lost its place when all ten cities were chosen, and a typed name that is on the list was not marked there until a reload. All three are fixed.
+  - The keyboard test did less than its name said. Now it fills in and saves a whole profile with the keyboard only.
 - Failures, limitations and open risks: the error screen has no automated test. When the database does not answer at all, the page keeps waiting instead of showing the error screen. The new texts on the screen were written by the agent.
 - Owner review: pending

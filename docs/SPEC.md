@@ -81,7 +81,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC2.2, AC2.3 | unit, database | |
 | AC2.4, AC2.5 | database | |
 | AC2.6 | unit (age), browser | `tests/unit/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` (AC1.4 in `tests/database/sign-up.test.ts` checks that the details cannot be changed) |
-| AC2.8 | browser | `tests/e2e/profile.spec.ts` (until S8 exists, she stays on her profile also after saving) |
+| AC2.8 | database, browser | `tests/e2e/profile.spec.ts` (browser part only; the database part comes with requests. Until S8 exists, she stays on her profile also after saving) |
 | AC2.7 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/unit/cities.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` |
 | AC2.9 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` (what parents see comes with S4 and S5) |
 | AC3.1 | database, broken on purpose | |
@@ -106,7 +106,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.12 | database, browser | `tests/database/phone-privacy.test.ts` (database part only) |
 | AC4.13 | database, browser | |
 | AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts` (welcome, sign-up, sign-in and profile so far) |
-| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts` (choosing a city and a badge with the keyboard, so far) |
+| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts` (the profile so far) |
 
 ### AI evaluation set
 **Why the sentences are in Hebrew:** parents will write to the app in Hebrew, so the AI has to be tested on real Hebrew. Only the Hebrew sentence is sent to the AI. The English translation is there for the reader.

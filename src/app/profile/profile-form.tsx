@@ -1,29 +1,51 @@
 "use client";
 
+import { unstable_rethrow } from "next/navigation";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { cities, cityName, type CityId } from "@/lib/cities";
 import { badgeColors, badgeShapes, type ProfileField, type SitterProfile } from "@/lib/sitter-profile";
 import { NameBadge } from "../name-badge";
-import { saveProfile } from "./actions";
+import { saveProfile, type ProfileState } from "./actions";
 import form from "../form.module.css";
 import styles from "./profile.module.css";
+
+/** Without a connection the server never answers. She is told, and what she typed stays. */
+async function save(previous: ProfileState, details: FormData): Promise<ProfileState> {
+  try {
+    return await saveProfile(previous, details);
+  } catch (error) {
+    unstable_rethrow(error); // a move to another screen, such as sign-in
+    return { errors: {}, problem: "לא הצלחנו לשמור את הפרופיל.\nאפשר לנסות שוב." };
+  }
+}
 
 const Required = () => <span className={styles.required}> *</span>;
 
 export function ProfileForm({ firstName, profile }: { firstName: string; profile: SitterProfile | null }) {
-  const [state, action, pending] = useActionState(saveProfile, { errors: {} });
+  const [state, action, pending] = useActionState(save, { errors: {} });
   const [chosen, setChosen] = useState<CityId[]>(profile?.cities ?? []);
   const [listOpen, setListOpen] = useState(false);
   const [shape, setShape] = useState(profile?.badge_shape ?? "circle");
   const [color, setColor] = useState(profile?.badge_color ?? "pink");
   // The answer of the last save is hidden once something changes after it.
   const [changed, setChanged] = useState(false);
+  // Cities that were removed: added again, they start without their saved neighborhoods.
+  const [removed, setRemoved] = useState<CityId[]>([]);
+  // A save brings a new profile. The neighborhood lists are then built again from what was saved,
+  // unless she already changed something else.
+  const [shown, setShown] = useState({ profile, version: 0 });
+  if (shown.profile !== profile) {
+    setShown({ profile, version: changed ? shown.version : shown.version + 1 });
+    if (!changed) setRemoved([]);
+  }
   const formRef = useRef<HTMLFormElement>(null);
   const addRef = useRef<HTMLButtonElement>(null);
 
-  // After a refused save, move to the first field to fix.
+  // After a refused save, move to the first field to fix. It may be inside a closed list.
   useEffect(() => {
-    formRef.current?.querySelector<HTMLElement>("[data-invalid]")?.focus();
+    const fields = formRef.current?.querySelectorAll<HTMLElement>("[data-invalid]") ?? [];
+    for (const field of fields) field.closest("details")?.setAttribute("open", "");
+    fields[0]?.focus();
   }, [state]);
 
   // Choosing a city answers this message at once.
@@ -31,6 +53,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
 
   function changeCities(next: CityId[]) {
     setChosen(cities.map((city) => city.id).filter((id) => next.includes(id)));
+    setRemoved([...removed, ...chosen.filter((id) => !next.includes(id))]);
     setListOpen(false);
     setChanged(true);
     // The button that was pressed is gone, so the keyboard continues from here.
@@ -135,7 +158,6 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
             type="button"
             className={styles.add}
             aria-expanded={listOpen}
-            disabled={chosen.length === cities.length}
             data-invalid={citiesMissing ? true : undefined}
             onClick={() => setListOpen(!listOpen)}
           >
@@ -144,6 +166,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
         </div>
         {listOpen && (
           <div className={styles.cityList}>
+            {chosen.length === cities.length && "כל הערים כבר נבחרו."}
             {cities
               .filter(({ id }) => !chosen.includes(id))
               .map(({ id, name }) => (
@@ -210,9 +233,11 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
         .filter(({ id }) => chosen.includes(id))
         .map(({ id, name, neighborhoods }) => {
           const listed: readonly string[] = neighborhoods;
-          const marked = profile?.neighborhoods.filter((one) => one.city === id).map((one) => one.name) ?? [];
+          const marked = removed.includes(id)
+            ? []
+            : (profile?.neighborhoods.filter((one) => one.city === id).map((one) => one.name) ?? []);
           return (
-            <details key={id} className={styles.neighborhoods} open={state.errors[`other.${id}`] ? true : undefined}>
+            <details key={`${id} ${shown.version}`} className={styles.neighborhoods}>
               <summary>
                 שכונות ב{name} <span className={styles.note}>(לא חובה)</span>
               </summary>
@@ -244,7 +269,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
           );
         })}
 
-      {state.problem && !changed && !pending && (
+      {state.problem && !pending && (
         <p role="alert" className={form.problem}>
           {state.problem}
         </p>
