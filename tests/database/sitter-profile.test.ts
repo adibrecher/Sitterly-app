@@ -158,8 +158,9 @@ describe("AC1.3 only a babysitter has a babysitter's profile", () => {
     for (const person of [parent, sitter]) {
       for (const table of tables) {
         const column = table === "sitter_profiles" ? "user_id" : "sitter_id";
-        expect((await person.client.from(table).insert({ [column]: person.id })).error?.code, table).toBe("42501");
-        expect((await person.client.from(table).update({ [column]: person.id }).eq(column, sitter.id)).error?.code, table).toBe("42501");
+        const row: Record<string, unknown> = { [column]: person.id };
+        expect((await person.client.from(table).insert(row as never)).error?.code, table).toBe("42501");
+        expect((await person.client.from(table).update(row as never).eq(column, sitter.id)).error?.code, table).toBe("42501");
         expect((await person.client.from(table).delete().eq(column, sitter.id)).error?.code, table).toBe("42501");
       }
     }

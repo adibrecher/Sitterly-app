@@ -36,7 +36,7 @@ describe("AC2.1 the profile fields", () => {
     expect(check()).toEqual({
       ok: true,
       profile: {
-        cities: ["holon", "tel_aviv"],
+        cities: ["tel_aviv", "holon"], // in the order of the list of cities
         neighborhoods: [],
         experience_years: 5,
         hourly_rate: 50,
