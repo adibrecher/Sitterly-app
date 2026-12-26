@@ -1,5 +1,7 @@
+/* The screen is as tall as the phone, so the drawing shrinks on a short phone and the name stays in view. */
 .main {
-  min-height: 100dvh;
+  height: 100dvh;
+  min-height: 40rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -28,12 +30,47 @@
   font-size: 1.25rem;
 }
 
-.drawing {
-  display: block;
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   width: 100%;
   max-width: 24.375rem;
-  height: auto;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.primary,
+.secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  border-radius: 1.75rem;
+  color: inherit;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--pink-strong);
+  font-weight: 600;
+}
+
+.secondary {
+  border: 2px solid var(--pink-strong);
+  background: #fff;
+}
+
+.drawing {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  max-width: 24.375rem;
+  min-height: 0;
+  max-height: 26.25rem;
   margin-top: auto;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 /* The hill covers the bottom edge of the drawing. */
@@ -47,4 +84,12 @@
   font-size: 3.25rem;
   font-weight: 600;
   line-height: 1;
+}
+
+/* On a short phone the drawing is smaller, so the hill covers less of it. */
+@media (max-height: 800px) and (max-width: 40rem) {
+  .name {
+    margin-top: -4.25rem;
+    padding-top: 2rem;
+  }
 }

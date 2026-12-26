@@ -1,4 +1,10 @@
+import { execFileSync } from "node:child_process";
 import { defineConfig } from "@playwright/test";
+
+/** The local database's address and public key, from `npm run db:start`. */
+const database = JSON.parse(
+  execFileSync("npx", ["supabase", "status", "--output", "json"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }),
+);
 
 const url = "http://localhost:3000";
 
@@ -22,5 +28,9 @@ export default defineConfig({
     url,
     reuseExistingServer: false,
     timeout: 180_000,
+    env: {
+      NEXT_PUBLIC_SUPABASE_URL: database.API_URL,
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: database.PUBLISHABLE_KEY,
+    },
   },
 });

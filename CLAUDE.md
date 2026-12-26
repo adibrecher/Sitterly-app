@@ -45,7 +45,7 @@ Node.js 22 or newer.
 | Lint | `npm run lint` |
 | Type check | `npm run typecheck` |
 | Unit tests | `npm run test:unit` |
-| Browser tests | `npm run test:e2e` (builds the app and starts it by itself) |
+| Browser tests | `npm run test:e2e`, after the local database is on (builds the app and starts it by itself) |
 | Local database | `npm run db:start` (needs Docker; the first time downloads a lot), `npm run db:stop` |
 | Database tests | `npm run test:db`, after the local database is on (empties it and applies the migrations again) |
 | AI evaluation | does not exist yet |

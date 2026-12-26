@@ -74,9 +74,9 @@ Every test has the criterion number in its name. The test column is filled in wh
 
 | Criterion | Kind of test | Test |
 |---|---|---|
-| AC1.1, AC1.2 | unit, database, browser | `tests/database/sign-up.test.ts` (database part only) |
-| AC1.3 | database, browser | `tests/database/sign-up.test.ts` (database part only) |
-| AC1.4 | unit, database | `tests/database/sign-up.test.ts` (database part only) |
+| AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` (until S3 and S7 exist, both roles land on a temporary screen) |
+| AC1.3 | database, browser | `tests/database/sign-up.test.ts` (the browser part comes with the screens of each role) |
+| AC1.4 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
 | AC2.1 | unit, database | |
 | AC2.2, AC2.3 | unit, database | |
 | AC2.4, AC2.5 | database | |
@@ -104,7 +104,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.11 | database, browser | |
 | AC4.12 | database, browser | `tests/database/phone-privacy.test.ts` (database part only) |
 | AC4.13 | database, browser | |
-| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts` (welcome screen only) |
+| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts` (welcome, sign-up and sign-in so far) |
 | AC5.2 | browser, owner's walk-through | |
 
 ### AI evaluation set

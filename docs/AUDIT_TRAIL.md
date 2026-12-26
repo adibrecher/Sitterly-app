@@ -321,4 +321,25 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Left as a known limit: the tests cannot tell the date in Israel from the date in UTC, except between midnight and 02:00 or 03:00.
   - Afterwards `npm run test:db` gave 50 passed. These fixes were not reviewed again.
 - Failures, limitations and open risks: when the database refuses, Supabase answers only "Database error saving new user", without the field. So the screens will check the details first and name the field.
+- Owner review: accepted; the owner approved merging pull request 7 into `main` (`c7aaa0e`), after the checks on GitHub passed.
+- Online database: the database job [applied](https://github.com/adibrecher/Sitterly-app/actions/runs/51625913252) `20261224170000_sign_up.sql`.
+
+## 2026-12-24: sign-up, the screens
+- Intent and why: the second part of the sign-up plan the owner approved. People sign up and sign in on screens in Hebrew, and the welcome screen gets its two buttons.
+- Specification / acceptance criteria: AC1.1, AC1.2 and AC1.4 on the screen; AC5.1 at phone width.
+- Commit before the run (SHA and message): `ed2e673` "Document the review of the sign-up database part".
+- Plan, and who approved it: as in the previous entry; the owner approved it with "כן, להתחיל". The owner approved adding the library `@supabase/ssr` ("כן, להוסיף את @supabase/ssr").
+- Actions, changed files, branch: `src/app/sign-up/`, `src/app/sign-in/`, a temporary `src/app/home/`, `src/lib/sign-up.ts`, `src/lib/supabase/server.ts`, `src/proxy.ts`, the welcome screen, `.env.example`, unit and browser tests, `playwright.config.ts`, `vitest.config.mts`, documents and screenshots.
+- Decisions, alternatives and reasons: the screen checks the details itself and names each wrong field, because Supabase answers only "Database error saving new user". The date of birth is three lists (day, month, year), as in the plan. The browser tests get the local database's address from the Supabase CLI, so no key is written anywhere.
+- Verification (commands, real output, screenshots): the tests were written first; `npm run test:unit` could not find `src/lib/sign-up.ts`, and the browser tests could not build. After the code: `npm run test:unit` gave 20 passed and `npm run test:e2e` 30 passed. One browser test first failed because Next.js adds an alert of its own outside the page; the test now looks only inside the page. Screenshots at 360 pixels: `docs/screenshots/S1-welcome.png`, `S2-sign-up-errors.png`, `S2-sign-in.png`.
+- Review: the `reviewer` agent found one thing that must be fixed: the plan item for sign-up was ticked in `PRD.md`, but a parent does not land on search yet, nor a babysitter on her profile. The tick was removed. From its suggestions, tests were written first and two failed (`npm run test:unit` 2 failed, `npm run test:e2e` 2 failed), then:
+  - A refused sign-up is shown to leave no account by signing up again with the same email.
+  - The width check covers the error messages, sign-in and the screen after them, at phone width only.
+  - The password is counted in characters, and one longer than the 72 bytes Supabase keeps is named. Two other refusals from Supabase now name their field.
+  - The sign-up page is built on each visit, so the list of years follows today's date. Its test passed before the fix too, because the build and the test ran in the same year.
+  - `CLAUDE.md` says that the browser tests need the local database.
+  - Left for later: words while the form is sending (AC5.2), and sending a signed-in user away from sign-up and sign-in.
+  - Afterwards `npm run test:unit` gave 22 passed, and `npm run test:e2e` 35 passed and 1 skipped (the width check on the computer width). These fixes were not reviewed again.
+- Owner remarks before the merge: the owner looked at screenshots of the points marked as important, and changed the messages: "חסר" instead of "צריך", "יש לאשר שמלאו לך 18." for the box, and "הסיסמה צריכה להכיל לפחות 8 תווים.". The role message became "יש לבחור הורה או בייביסיטר." in the same style. The owner also asked whether the welcome screen can fit a small phone whole. Tests were written first and failed (unit 1 failed, browser 4 failed). Now the welcome screen is as tall as the phone, the drawing shrinks on a short phone, and there the hill covers a little less of it; on a common phone and on a computer it looks as before. The reviewer checked this change; it found nothing that must be fixed, and its suggestion to keep the computer layout unchanged was done. Afterwards `npm run test:unit` gave 23 passed and `npm run test:e2e` 36 passed and 2 skipped. Only the welcome screen has a picture that can push the name out of view; the forms are longer than a phone by nature and scroll down as usual.
+- Failures, limitations and open risks: AC1.1 says a parent lands on search and a babysitter on her profile; until those screens exist, both land on a temporary screen. The other texts on the screens (for example "כבר יש חשבון עם המייל הזה." and "אפשר להירשם כבייביסיטר רק מגיל 18.") were written by the agent and shown to the owner in screenshots.
 - Owner review: pending
