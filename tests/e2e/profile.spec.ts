@@ -1,4 +1,5 @@
-import { expect, test, type Page, type TestInfo } from "@playwright/test";
+import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test";
+import { cities } from "../../src/lib/cities";
 import { create, fillBabysitter, fillParent, newEmail } from "./people";
 
 /** Signs up an invented babysitter, who lands on her profile. */
@@ -148,14 +149,107 @@ test("AC5.1 the profile fits a phone without scrolling sideways", async ({ page 
   await fits();
 });
 
-test("AC5.2 the whole profile can be filled in with the keyboard", async ({ page }, info) => {
+/** Moves with the Tab key, as a keyboard user does, until the element has the focus. */
+async function tabTo(page: Page, target: Locator) {
+  for (let i = 0; i < 80; i++) {
+    if (await target.evaluate((element) => element === document.activeElement)) return;
+    await page.keyboard.press("Tab");
+  }
+  throw new Error("The Tab key does not reach the element.");
+}
+
+test("AC5.2 the whole profile can be filled in and saved with the keyboard", async ({ page }, info) => {
   await newSitter(page, info);
-  await page.getByRole("button", { name: "הוספת עיר" }).focus();
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: "הסרת תל אביב" })).toBeVisible();
-  await page.getByLabel("עיגול").focus();
+  await tabTo(page, page.getByLabel("עיגול"));
   await page.keyboard.press("ArrowDown");
+  await tabTo(page, page.getByLabel("ורוד"));
+  await page.keyboard.press("ArrowDown");
+  await tabTo(page, page.getByRole("button", { name: "הוספת עיר" }));
+  await page.keyboard.press("Enter");
+  await tabTo(page, page.getByRole("button", { name: "חולון", exact: true }));
+  await page.keyboard.press("Enter");
+  await tabTo(page, page.getByLabel("שנות ניסיון"));
+  await page.keyboard.type("5");
+  await tabTo(page, page.getByLabel("₪ לשעה"));
+  await page.keyboard.type("50");
+  await tabTo(page, page.getByLabel("תיאור קצר"));
+  await page.keyboard.type("סבלנית.");
+  await tabTo(page, page.locator("summary"));
+  await page.keyboard.press("Enter");
+  await tabTo(page, page.getByLabel("קריית שרת"));
+  await page.keyboard.press("Space");
+  await tabTo(page, page.getByRole("button", { name: "שמירה" }));
+  await page.keyboard.press("Enter");
+  await saved(page);
+  await page.reload();
   await expect(page.getByLabel("ענן")).toBeChecked();
+  await expect(page.getByLabel("תכלת")).toBeChecked();
+  await expect(page.getByLabel("קריית שרת")).toBeChecked();
+});
+
+test("AC5.2 the keyboard keeps its place when all the cities are chosen", async ({ page }, info) => {
+  await newSitter(page, info);
+  for (const { name } of cities) await addCity(page, name);
+  await expect(page.getByRole("button", { name: "הוספת עיר" })).toBeFocused();
+  await page.getByRole("button", { name: "הסרת חיפה" }).click();
+  await expect(page.getByRole("button", { name: "הוספת עיר" })).toBeFocused();
+});
+
+test("AC5.2 while the profile loads, the screen says so in words", async ({ page }, info) => {
+  await newSitter(page, info);
+  // The server sends these words first, and the profile replaces them.
+  expect(await (await page.request.get("/profile")).text()).toContain("טוענים...");
+  await page.reload();
+  await expect(page.getByLabel("תיאור קצר")).toBeVisible();
+  await expect(page.getByText("טוענים...")).toHaveCount(0);
+});
+
+test("AC5.2 when the connection is lost while saving, she is told and keeps what she typed", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  await page.context().setOffline(true);
+  await save(page);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("לא הצלחנו לשמור את הפרופיל. אפשר לנסות שוב.");
+  await expect(page.getByLabel("תיאור קצר")).toHaveValue("סבלנית ואוהבת ילדים.");
+  await page.context().setOffline(false);
+  await save(page);
+  await saved(page);
+});
+
+test("AC2.7 a city that is removed and added again before saving starts without neighborhoods", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  await page.getByText("שכונות בחולון").click();
+  await page.getByLabel("קריית שרת").check();
+  await save(page);
+  await saved(page);
+  await page.getByRole("button", { name: "הסרת חולון" }).click();
+  await addCity(page, "חולון");
+  await page.getByText("שכונות בחולון").click();
+  await expect(page.getByLabel("קריית שרת")).not.toBeChecked();
+});
+
+test("AC2.7 a typed name that is on the list is marked on the list after saving", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  await page.getByText("שכונות בחולון").click();
+  await page.getByLabel("שכונה אחרת בחולון").fill("קריית-שרת");
+  await save(page);
+  await saved(page);
+  await expect(page.getByLabel("קריית שרת")).toBeChecked();
+  await expect(page.getByLabel("שכונה אחרת בחולון")).toHaveValue("");
+});
+
+test("AC2.7 a neighborhood to fix is shown each time, also if its list was closed", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  await page.getByText("שכונות בחולון").click();
+  await page.getByLabel("שכונה אחרת בחולון").fill("א".repeat(41));
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await page.getByText("שכונות בחולון").click(); // closes it
+    await expect(page.getByLabel("שכונה אחרת בחולון")).toBeHidden();
+    await save(page);
+    await expect(page.getByLabel("שכונה אחרת בחולון")).toBeFocused();
+    await expect(page.getByLabel("שכונה אחרת בחולון")).toHaveAccessibleDescription("שם השכונה ארוך מדי: עד 40 תווים.");
+  }
 });
