@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { create, fillBabysitter, fillParent, newEmail } from "./people";
+import { create, fillBabysitter, fillParent, newEmail, send } from "./people";
 
 /** Signs up again with the same email and valid details: this works only if no account was created before. */
 async function expectNoAccount(page: Page, email: string) {
@@ -37,7 +37,7 @@ test("AC1.2 a short password is named next to its field, and no account is creat
   const email = newEmail("short", info);
   await fillParent(page, email);
   await page.getByLabel("סיסמה").fill("seven-c");
-  await create(page);
+  await send(page);
   await expect(page).toHaveURL("/sign-up");
   await expect(page.getByLabel("סיסמה")).toHaveAccessibleDescription("הסיסמה צריכה להכיל לפחות 8 תווים.");
   await expect(page.getByLabel("מייל")).toHaveValue(email);
@@ -72,7 +72,7 @@ test("AC1.4 a babysitter younger than 18 is told why, and no account is created"
   const year = String(today[0] - 17);
   const email = newEmail("young", info);
   await fillBabysitter(page, email, { day: "1", month: "1", year });
-  await create(page);
+  await send(page);
   await expect(page).toHaveURL("/sign-up");
   await expect(page.getByRole("group", { name: "תאריך לידה" })).toHaveAccessibleDescription(
     "אפשר להירשם כבייביסיטר רק מגיל 18.",
@@ -109,7 +109,7 @@ test("AC5.1 sign-up with every message, sign-in and the screen after them fit a 
   };
   await page.goto("/sign-up");
   await page.getByLabel("בייביסיטר", { exact: true }).check();
-  await create(page);
+  await send(page);
   await expect(page.getByText("חסר שם משפחה.")).toBeVisible();
   await fits();
   await page.goto("/sign-in");
@@ -123,7 +123,7 @@ test("AC5.1 sign-up with every message, sign-in and the screen after them fit a 
 test("AC1.2 a password that sign-up would refuse is named before the account is created", async ({ page }, info) => {
   await fillParent(page, newEmail("long", info));
   await page.getByLabel("סיסמה").fill("x".repeat(73));
-  await create(page);
+  await send(page);
   await expect(page.getByLabel("סיסמה")).toHaveAccessibleDescription("הסיסמה ארוכה מדי: עד 72 תווים באנגלית.");
 });
 
@@ -132,4 +132,40 @@ test("AC1.4 the list of years starts 14 years before this year", async ({ page }
   await page.goto("/sign-up");
   await page.getByLabel("בייביסיטר", { exact: true }).check();
   await expect(page.getByLabel("שנה").locator("option").nth(1)).toHaveText(String(year - 14));
+});
+
+test("AC1.5 before the account is created, a babysitter confirms the details that cannot change", async ({ page }, info) => {
+  const email = newEmail("sure", info);
+  await fillBabysitter(page, email, { day: "17", month: "5", year: "2000" });
+  await send(page);
+  const window = page.getByRole("dialog", { name: "הפרטים נכונים?" });
+  await expect(window).toHaveAccessibleDescription("אחרי יצירת החשבון אי אפשר לשנות את השם, שם המשפחה ותאריך הלידה.");
+
+  // Going back creates nothing and keeps everything, the password too.
+  await window.getByRole("button", { name: "חזרה לתיקון" }).click();
+  await expect(window).toBeHidden();
+  await expect(page).toHaveURL("/sign-up");
+  await expect(page.getByLabel("שם פרטי")).toHaveValue("Noa");
+  await expect(page.getByLabel("שנה")).toHaveValue("2000");
+  await expect(page.getByLabel("סיסמה")).toHaveValue("eight-ch");
+  await expectNoAccount(page, email);
+});
+
+test("AC1.5 a parent is told only about the first name, and Escape goes back", async ({ page }, info) => {
+  await fillParent(page, newEmail("sure-parent", info));
+  await send(page);
+  const window = page.getByRole("dialog");
+  await expect(window).toHaveAccessibleDescription("אחרי יצירת החשבון אי אפשר לשנות את השם.");
+  await page.keyboard.press("Escape");
+  await expect(window).toBeHidden();
+  await create(page);
+  await expect(page).toHaveURL("/home");
+});
+
+test("AC1.5 wrong details are named without asking to confirm", async ({ page }, info) => {
+  await fillParent(page, newEmail("unsure", info));
+  await page.getByLabel("שם פרטי").fill("");
+  await send(page);
+  await expect(page.getByLabel("שם פרטי")).toHaveAccessibleDescription("חסר שם פרטי.");
+  await expect(page.getByRole("dialog")).toBeHidden();
 });

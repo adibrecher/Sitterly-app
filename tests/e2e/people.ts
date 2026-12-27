@@ -29,4 +29,11 @@ export async function fillBabysitter(page: Page, email: string, born: { day: str
   await page.getByLabel("מלאו לי 18").check();
 }
 
-export const create = (page: Page) => page.getByRole("button", { name: "יצירת חשבון" }).click();
+/** Presses the button of the sign-up form. */
+export const send = (page: Page) => page.getByRole("button", { name: "יצירת חשבון" }).click();
+
+/** Signs up with valid details, which also need a confirmation (AC1.5). */
+export async function create(page: Page) {
+  await send(page);
+  await page.getByRole("dialog").getByRole("button", { name: "כן, ליצור חשבון" }).click();
+}
