@@ -75,41 +75,41 @@ Every test has the criterion number in its name. The test column is filled in wh
 
 | Criterion | Kind of test | Test |
 |---|---|---|
-| AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` (until S3 exists, a parent lands on a temporary screen) |
-| AC1.3 | database, browser | `tests/database/sign-up.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/database/free-hours.test.ts`, `tests/e2e/profile.spec.ts` (the profile screen so far; the rest comes with the other screens) |
+| AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
+| AC1.3 | database, browser | `tests/database/sign-up.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/database/free-hours.test.ts`, `tests/database/search.test.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/search.spec.ts` (the profile and the search so far; the rest comes with the other screens) |
 | AC1.4 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
 | AC1.5 | browser | `tests/e2e/sign-up.spec.ts` |
 | AC2.1 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` |
 | AC2.2, AC2.3 | unit, database, browser | `tests/unit/times.test.ts`, `tests/database/free-hours.test.ts`, `tests/e2e/free-hours.spec.ts` |
 | AC2.4 | database | `tests/database/free-hours.test.ts` |
-| AC2.5 | database | |
+| AC2.5 | database | `tests/database/search.test.ts` |
 | AC2.6 | unit (age), browser | `tests/unit/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` (AC1.4 in `tests/database/sign-up.test.ts` checks that the details cannot be changed) |
 | AC2.8 | database, browser | `tests/e2e/profile.spec.ts` (browser part only; the database part comes with requests. Until S8 exists, she stays on her profile also after saving) |
 | AC2.7 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/unit/cities.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` |
-| AC2.9 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` (what parents see comes with S4 and S5) |
-| AC3.1 | database, broken on purpose | |
-| AC3.2 | unit (order and age), database (privacy), browser (fields shown, and nothing private in the server's answer) | |
-| AC3.3 | browser | |
-| AC3.4 | unit, browser | |
+| AC2.9 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/search.spec.ts` |
+| AC3.1 | database, browser, broken on purpose | `tests/database/search.test.ts`, `tests/e2e/search.spec.ts` |
+| AC3.2 | unit (words), database (order, age and privacy), browser (fields shown, and nothing private in the server's answer) | `tests/unit/search.test.ts`, `tests/database/search.test.ts`, `tests/e2e/search.spec.ts` |
+| AC3.3 | unit, browser | `tests/unit/search.test.ts`, `tests/e2e/search.spec.ts` |
+| AC3.4 | unit, database, browser | `tests/unit/search.test.ts`, `tests/database/search.test.ts`, `tests/e2e/search.spec.ts` |
 | AC3.5 | browser with a fake AI, AI evaluation | |
 | AC3.6 | unit, browser with a fake AI, AI evaluation | |
 | AC3.7 | unit, browser with a fake AI | |
 | AC3.8 | unit, database | |
-| AC3.9 | unit, database | |
-| AC3.10 | unit, database (half hours), browser | `tests/unit/times.test.ts`, `tests/database/free-hours.test.ts`, `tests/e2e/free-hours.spec.ts` (free hours use the lists so far; search comes later) |
+| AC3.9 | unit, database, browser | `tests/unit/search.test.ts`, `tests/database/search.test.ts`, `tests/e2e/search.spec.ts` |
+| AC3.10 | unit, database (half hours), browser | `tests/unit/times.test.ts`, `tests/database/free-hours.test.ts`, `tests/database/search.test.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts` |
 | AC4.1, AC4.2 | database, browser for the main path | |
 | AC4.3 | database, browser for the main path | `tests/database/requests.test.ts` (database part only) |
 | AC4.4 | database, browser (nothing private in the server's answer), broken on purpose | `tests/database/phone-privacy.test.ts` (database part only) |
-| AC4.5 | database | |
+| AC4.5 | database | `tests/database/search.test.ts` |
 | AC4.6 | database with two attempts at the same moment, broken on purpose | `tests/database/requests.test.ts` |
 | AC4.7, AC4.9 | database, browser | `tests/database/requests.test.ts` (database part only) |
 | AC4.8 | database | `tests/database/requests.test.ts` |
-| AC4.10 | database | `tests/database/requests.test.ts` (accepting a request that was locked; search does not exist yet) |
+| AC4.10 | database | `tests/database/requests.test.ts`, `tests/database/search.test.ts` |
 | AC4.11 | database, browser | |
 | AC4.12 | database, browser | `tests/database/phone-privacy.test.ts` (database part only) |
 | AC4.13 | database, browser | |
-| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts` (welcome, sign-up, sign-in and profile so far) |
-| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts` (the profile and free hours so far) |
+| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts` (welcome, sign-up, sign-in, profile and search so far) |
+| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts` (the profile, free hours and search so far) |
 
 ### AI evaluation set
 **Why the sentences are in Hebrew:** parents will write to the app in Hebrew, so the AI has to be tested on real Hebrew. Only the Hebrew sentence is sent to the AI. The English translation is there for the reader.

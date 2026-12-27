@@ -401,3 +401,22 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Owner review: the owner approved merging pull request 10 into `main` (`45067eb`), after the checks on GitHub passed.
 - Online database: the database job [applied](https://github.com/adibrecher/Sitterly-app/actions/runs/52073589859) `20261226170000_free_hours.sql`.
 - After the merge: "Profile and free hours" is ticked in `PRD.md`.
+
+## 2026-12-27: the parent's regular search
+- Intent and why: the owner asked to move to building the search. It is the center of the product, and requests need it.
+- Specification / acceptance criteria: AC3.1 to AC3.4, AC3.9 and AC3.10, AC2.5, what parents see in AC2.9, AC4.5 and AC4.10 for search, and AC1.1 and AC1.3 for these screens. The AI search (AC3.5 to AC3.8) is a later stage.
+- Commit before the run (SHA and message): `45067eb` "Merge pull request #10", then the log line of that merge.
+- Plan, and who approved it: one pull request with the search form (S3), the results (S4) and a profile to look at (S5). The agent listed four assumptions that were not in the documents, and the owner approved the plan and them ("כן, להתחיל"): the sentence box, sending a request and "My requests" appear only when they are built; parents reach a babysitter's details only through search; going back keeps the form filled and another city clears the neighborhood; sign-out is at the bottom of the search screen.
+- Actions, changed files, branch: a new migration, `src/app/search/`, `src/app/time-fields.tsx`, `src/lib/search.ts`, `src/lib/find-sitters.ts`, tests and documents, on `claude/project-thread-as7qqg`. The temporary screen of parents was removed.
+- Decisions, alternatives and reasons:
+  - Owner change to `ARCHITECTURE.md`: the plan let every signed-in user read the profile tables. Now a parent gets the details only from the search function, so a direct call to the database cannot list all the babysitters or read free hours.
+  - The database sorts the results, and not the screen as the test table in `SPEC.md` planned, because only it may know the neighborhoods. The table was updated.
+  - The checks of the hours moved from `add_free_hours` to a function that search uses too.
+  - The profile runs the search again. If she was booked meanwhile, it says that she is no longer free.
+- Verification (commands, real output, screenshots): the tests were written first and failed (database: 12 failed, 3 skipped; unit: 2 files failed; the browser tests were not run before the code). Two mistakes were in the tests themselves: Hebrew names were used inside email addresses, and one text for two years of experience was changed to the wording of the sketches.
+  - Broken on purpose for AC3.1, one at a time, and restored. With hours that only overlap the request accepted as free: 2 failed, 14 passed ("17:30 to 20:00: expected [ 'Noa' ] to deeply equal []"). With accepted bookings ignored: 1 failed, 15 passed (the test of booked hours, AC3.1 and AC4.5).
+  - The first full browser run: 1 failed, 114 passed, 5 skipped. An older profile test stayed on the sign-up screen, and passed when run again. The likely reason: it started together with another test, and both made the same invented email from the time. The emails are now random.
+  - The screenshots showed the hourly rate alone in a second row on the profile. Now the cities have their own row.
+  - Results before the review: `npm run test:unit` 70 passed, `npm run test:db` 93 passed, `npm run test:e2e` 115 passed and 5 skipped (checks for phone width only); lint and type check passed. Screenshots at 360 pixels: `docs/screenshots/S3-search.png`, `S4-results.png`, `S4-no-results.png` and `S5-profile.png`.
+- Failures, limitations and open risks: the tests run only in Chromium. The new texts on the screens were written by the agent, following the sketches where they have a text.
+- Owner review: pending

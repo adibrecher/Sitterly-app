@@ -2,7 +2,7 @@
 
 A web app that helps parents find and book available babysitters.
 
-> **Status, 26 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in and the babysitter's profile with her free hours so far. This page describes the planned product and is updated as the work moves forward.
+> **Status, 27 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in, the babysitter's profile with her free hours, and the parent's regular search so far. This page describes the planned product and is updated as the work moves forward.
 
 Sitterly is a personal project for the Vibe Coding course. Submission date: 18 January 2027.
 
@@ -88,7 +88,7 @@ Everything uses free plans. The reasons for each choice, the alternatives and th
 
 ## Testing
 
-Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests are written from them. So far there are tests for the welcome screen, sign-up, the babysitter's profile and free hours, phone privacy, answering requests and double booking; the rest of this list is the plan:
+Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests are written from them. So far there are tests for the welcome screen, sign-up, the babysitter's profile and free hours, search, phone privacy, answering requests and double booking; the rest of this list is the plan:
 
 - Unit tests for time rules, form checks and AI answers.
 - Tests against a real test database for access rules, phone privacy and double booking.
@@ -111,7 +111,7 @@ The work is iterative. The architecture, the components and the decisions can ch
 |---|---|
 | Documents and screen sketches | Ready |
 | Project setup and automated checks | Ready |
-| Sign-up, profile, search and requests | Started: sign-up and sign-in screens, the babysitter's profile and free hours, the database rules for sign-up, hidden phones and double booking, and an online database that GitHub keeps up to date |
+| Sign-up, profile, search and requests | Started: sign-up and sign-in screens, the babysitter's profile and free hours, the regular search, the database rules for sign-up, hidden phones and double booking, and an online database that GitHub keeps up to date |
 | AI search, full check and deployment | Not started |
 
 ## Documents

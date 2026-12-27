@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-26 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-27 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
 
 This is the current plan, not a final one. The architecture and its components can change as the work moves forward. The owner decides on each change, and the reason is recorded in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
 
@@ -40,8 +40,8 @@ sequenceDiagram
 | `profiles` | user id, role, first name | The user; for the other side, only through search and requests |
 | `contacts` | user id, phone, last name (babysitters only) | The user; the other side only when an accepted request connects them |
 | `birth_dates` | user id, date of birth (babysitters only) | The babysitter; parents get only the calculated age, never the date |
-| `sitter_profiles` | user id, experience, description, hourly rate, badge shape, badge color | Signed-in users, once complete |
-| `sitter_cities` | sitter id, city | Signed-in users, once the profile is complete |
+| `sitter_profiles` | user id, experience, description, hourly rate, badge shape, badge color | The babysitter; parents only through search |
+| `sitter_cities` | sitter id, city | The babysitter; parents only through search |
 | `sitter_neighborhoods` | sitter id, city, neighborhood | The babysitter; parents never, search uses it only for ordering |
 | `availability` | id, sitter id, start, end | The babysitter; parents only through search |
 | `requests` | id, parent id, sitter id, area, start, end, note, status, created at, cancelled by, cancellation notice closed at | The two sides of the request |
@@ -49,13 +49,15 @@ sequenceDiagram
 
 `status` is `pending`, `accepted`, `declined` or `cancelled`. *Expired* (from the start time) and *no longer available* (from an overlapping accepted booking or deleted free hours) are calculated, not stored, so a cancellation releases locked requests without extra steps.
 
-**Built so far:** `profiles`, `contacts`, `birth_dates`, `sitter_profiles`, `sitter_cities`, `sitter_neighborhoods`, `availability` and `requests`, without the area, note and closed notice, which come with the screens that need them. Until search exists, only the babysitter reads her own profile, cities, neighborhoods and free hours. At sign-up the app sends the details with the new user to Supabase Auth. A trigger in the database checks them and creates the profile, contact details and date of birth in the same step, so a wrong detail leaves no account. Email confirmation is off and the shortest password is 8; these two are settings of the online project, made by the owner, and of `supabase/config.jsonc` for the local copy. The tables and rules are SQL files in `supabase/migrations/`, applied in order. They are written once and then never edited; a change is a new file.
+**Built so far:** `profiles`, `contacts`, `birth_dates`, `sitter_profiles`, `sitter_cities`, `sitter_neighborhoods`, `availability` and `requests`, without the area, note and closed notice, which come with the screens that need them. Only the babysitter reads the tables of her own profile, cities, neighborhoods and free hours. At sign-up the app sends the details with the new user to Supabase Auth. A trigger in the database checks them and creates the profile, contact details and date of birth in the same step, so a wrong detail leaves no account. Email confirmation is off and the shortest password is 8; these two are settings of the online project, made by the owner, and of `supabase/config.jsonc` for the local copy. The tables and rules are SQL files in `supabase/migrations/`, applied in order. They are written once and then never edited; a change is a new file.
 
-**Signing in:** the screens run on the Next.js server and use `@supabase/ssr` (approved by the owner on 2026-12-24), which keeps the session in cookies, so the server knows who is signed in. A proxy (`src/proxy.ts`) refreshes the session before each page. The sign-up screen checks every detail first (`src/lib/sign-up.ts`) and names the field to fix, because the database says only that it refused. A signed-in user who opens the welcome, sign-up or sign-in screen is sent to their own first screen. Until search (S3) exists, a parent lands on a temporary screen with their first name and a sign-out button.
+**Signing in:** the screens run on the Next.js server and use `@supabase/ssr` (approved by the owner on 2026-12-24), which keeps the session in cookies, so the server knows who is signed in. A proxy (`src/proxy.ts`) refreshes the session before each page. The sign-up screen checks every detail first (`src/lib/sign-up.ts`) and names the field to fix, because the database says only that it refused. A signed-in user who opens the welcome, sign-up or sign-in screen is sent to their own first screen.
 
 **The babysitter's profile:** a database function, `save_sitter_profile`, saves the details, cities and neighborhoods together. If one detail is wrong, nothing is saved, so a row in `sitter_profiles` always means a complete profile. The app checks the form first (`src/lib/sitter-profile.ts`) to name the field to fix. The cities and neighborhoods are in `src/lib/cities.ts`, and a test compares them with [NEIGHBORHOODS.md](NEIGHBORHOODS.md).
 
 **Free hours:** `add_free_hours` gets a date and two hours in Israel time and stores the moments in UTC. A database constraint refuses hours that overlap or touch. `delete_free_hours` refuses hours with an accepted booking. An hour that is skipped when summer time starts is refused, and one that happens twice when it ends means the second one. The lists of months, days and hours (`src/app/pick-list.tsx`, `src/lib/times.ts`) are shared, so that search can use them too.
+
+**Search:** a database function, `search_sitters`, gets a city, a date, two hours in Israel time and an optional neighborhood. Only a parent can call it. It returns the babysitters who are free for all of the hours, already in the order of the results, with only the details a parent may see. This is the only way a parent reaches those details (decided by the owner on 2026-12-27; before that, the plan let every signed-in user read the profile tables). `chosen_hours` turns the date and hours into moments for free hours and for search, so both follow the same rules. The search is written in the address of the results and profile screens, so they can be reloaded, and each of them runs it again: a profile opens only while she is free for the hours. A parent who cannot see a neighborhood can still learn from a changed order that somebody marked it; that is part of AC3.9.
 
 **Database tests** run against the real Supabase software in Docker, on the developer's computer and on GitHub, never against the online project. They sign in as different users and call the database address directly, as an attacker could.
 
