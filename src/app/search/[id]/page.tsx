@@ -4,6 +4,7 @@ import { cityName } from "@/lib/cities";
 import { findSitters } from "@/lib/find-sitters";
 import { NameBadge } from "../../name-badge";
 import { NotSearched } from "../not-searched";
+import { SendRequest } from "./send-request";
 import screen from "../../screen.module.css";
 import styles from "../search.module.css";
 
@@ -51,10 +52,7 @@ export default async function SitterPage({ params, searchParams }: PageProps<"/s
               </div>
             </dl>
             <p className={styles.lines}>{sitter.description}</p>
-            <section className={styles.hours} aria-labelledby="hours-title">
-              <h2 id="hours-title">השעות שחיפשת</h2>
-              <p>{found.summary}</p>
-            </section>
+            <SendRequest sitter={{ id, name: sitter.first_name }} query={found.query} summary={found.summary} />
           </>
         ) : (
           <p>הפרופיל הזה כבר לא מופיע בתוצאות החיפוש.</p>
