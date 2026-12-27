@@ -431,4 +431,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Results: `npm run test:unit` 70 passed, `npm run test:db` 96 passed, `npm run test:e2e` 115 passed and 5 skipped (checks for phone width only); lint and type check passed. The screenshots were taken again. The `reviewer` agent found nothing that must be fixed and three suggestions, all done: this entry and `DESIGN.md` were made exact, and the label "ערים" on the profile has a test.
   - After the title of the cities: `npm run test:unit` 70 passed and `npm run test:e2e` 115 passed and 5 skipped; lint and type check passed. The database did not change, so its tests were not run again locally. This small change was not reviewed by the agent.
 - Failures, limitations and open risks: the tests run only in Chromium. The loading text between the search screens, and the error screen when the database fails there, have no automated test. The new texts on the screens were written by the agent, following the sketches where they have a text.
-- Owner review: pending
+- Owner review: accepted with the changes above; the owner approved merging pull request 11 into `main` (`3073962`), after the checks on GitHub passed.
+- Online database: the database job [applied](https://github.com/adibrecher/Sitterly-app/actions/runs/52095342498) `20261227090000_search.sql`.
