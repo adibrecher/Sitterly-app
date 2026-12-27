@@ -374,4 +374,28 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - The `reviewer` agent found one thing that must be fixed: only the browser knew about the confirmation, so a form sent before the page was ready created the account without asking. Now the server refuses it too and says that the account was not created. Tests were written first; two failed. Also done from its suggestions: going back has the focus, so pressing Enter twice does not confirm; the button says "יוצרים חשבון..." while it works; more is checked in the tests. Left for the owner to decide: the window does not say that the role cannot be changed either. These fixes were not reviewed again.
   - Results: `npm run test:unit` 49 passed, `npm run test:db` 62 passed, `npm run test:e2e` 73 passed and 3 skipped (checks for phone width only); lint and type check passed.
 - Failures, limitations and open risks: the error screen and the 10-second limit have no automated test. The new texts on the screen were written by the agent.
+- Owner review: accepted with the changes above; the owner approved merging pull request 9 into `main` (`aff8654`), after the checks on GitHub passed.
+- Online database: the database job [applied](https://github.com/adibrecher/Sitterly-app/actions/runs/52072757365) `20261226150000_sitter_profile.sql`.
+
+## 2026-12-26: the babysitter's free hours
+- Intent and why: the second part of the profile plan the owner approved.
+- Specification / acceptance criteria: AC2.2, AC2.3, AC2.4, the lists of AC3.10, and AC1.3 for free hours.
+- Commit before the run (SHA and message): `67f95aa` "Check that each badge option shows its shape and her name".
+- Plan, and who approved it: as in the previous entry.
+- Actions, changed files, branch: a new migration, `src/lib/times.ts`, `src/app/pick-list.tsx`, `src/app/profile/free-hours.tsx`, `src/app/profile/hours-actions.ts`, tests and documents.
+- Decisions, alternatives and reasons:
+  - The lists are built in the app and not with the browser's own list, because on a phone that one covers the screen, which AC3.10 forbids. No library was added.
+  - The month starts empty, and the day list asks to choose a month first. Choosing another month clears the day.
+  - The database calculates the times, so a wrong clock on a phone or a server cannot change them.
+  - Deleting is done at once, without a question, because the hours can be added again.
+- Verification (commands, real output, screenshots): the tests were written first and failed (unit: 1 file failed; database: 12 failed, 2 skipped), and passed after the code. By hand, with an accepted booking written into the local database, the screen refused to delete its hours and said why. The screenshots showed a message covered by the button below it; fixed.
+- Review: the `reviewer` agent found three things that must be fixed and five suggestions, and all were done. Tests were written first where the fault can be shown.
+  - The database rounded parts of a second, so 21:00:00.4 passed as a half hour, and touching hours could be added. Now it is refused.
+  - Two additions at the same moment could block each other and end in a general error. They now wait for each other. The fault did not show itself in the test, also with six additions at once, ten times.
+  - Adding free hours after a refused save of the profile dropped neighborhoods that were not saved yet. Now they stay.
+  - A day that passed while the screen was open is no longer called missing. The keyboard keeps its place after deleting. In Safari a list should now close when another is opened; the tests run only in Chromium, so this was not checked.
+  - The plan item in `PRD.md` was ticked too early. The tick was removed until the owner approves the merge.
+  - A second review found nothing that must be fixed, and six suggestions. Done: choosing with the space key does not open the list again (not checked in Firefox), a refused addition is told above the form and leads to the first field to fix, and an hour that happens twice when summer time ends means the second one, with a test. A "ביטול" button, which was not in the plan, closes the form without adding. `DESIGN.md` links the new screenshots. Left as a known limit: a month that ended while the screen was open is called missing until the page is loaded again. These changes were not reviewed again.
+  - Final results: `npm run test:unit` 60 passed, `npm run test:db` 77 passed, `npm run test:e2e` 86 passed and 4 skipped (checks for phone width only); lint and type check passed. After the changes to sign-up and the profile were added: 60, 77, and 94 passed with 4 skipped.
+- Failures, limitations and open risks: accepting a request does not check yet that the free hours still exist (AC4.13); that comes with requests. The words that the screen shows for a booked hour and for the summer-time hour have no automated test. The new texts were written by the agent.
 - Owner review: pending

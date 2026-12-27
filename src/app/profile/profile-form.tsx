@@ -1,23 +1,18 @@
 "use client";
 
-import { unstable_rethrow } from "next/navigation";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { cities, cityName, type CityId } from "@/lib/cities";
 import { badgeColors, badgeShapes, type ProfileField, type SitterProfile } from "@/lib/sitter-profile";
 import { NameBadge } from "../name-badge";
 import { saveProfile, type ProfileState } from "./actions";
+import { orTell } from "./or-tell";
 import form from "../form.module.css";
 import styles from "./profile.module.css";
 
-/** Without a connection the server never answers. She is told, and what she typed stays. */
-async function save(previous: ProfileState, details: FormData): Promise<ProfileState> {
-  try {
-    return await saveProfile(previous, details);
-  } catch (error) {
-    unstable_rethrow(error); // a move to another screen, such as sign-in
-    return { errors: {}, problem: "לא הצלחנו לשמור את הפרופיל.\nאפשר לנסות שוב." };
-  }
-}
+const save = orTell<ProfileState>(saveProfile, {
+  errors: {},
+  problem: "לא הצלחנו לשמור את הפרופיל.\nאפשר לנסות שוב.",
+});
 
 const Required = () => <span className={styles.required}> *</span>;
 
@@ -34,11 +29,12 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
   // Cities that were removed since the last save: its messages about their neighborhoods no longer apply.
   const [answered, setAnswered] = useState<CityId[]>([]);
   // A save brings a new profile. The neighborhood lists are then built again from what was saved,
-  // unless she already changed something else.
+  // unless she already changed something else, or the last save was refused.
   const [shown, setShown] = useState({ profile, version: 0 });
   if (shown.profile !== profile) {
-    setShown({ profile, version: changed ? shown.version : shown.version + 1 });
-    if (!changed) setRemoved([]);
+    const rebuild = state.saved && !changed;
+    setShown({ profile, version: rebuild ? shown.version + 1 : shown.version });
+    if (rebuild) setRemoved([]);
   }
   const formRef = useRef<HTMLFormElement>(null);
   const addRef = useRef<HTMLButtonElement>(null);
