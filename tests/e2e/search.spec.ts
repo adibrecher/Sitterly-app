@@ -34,7 +34,7 @@ test("AC3.1 AC3.2 AC2.9 a parent finds who is free, opens the profile, and gets 
   await pickTimes(page, "20:00", "23:00");
   await search(page);
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/פנויות$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^נמצאו \d+ התאמות$/);
   await expect(page.getByText(/^חולון, יום .+, 20:00 עד 23:00$/)).toBeVisible();
   const result = card(page, cheap);
   // The badge she chose: a cloud, in light blue.
@@ -42,8 +42,8 @@ test("AC3.1 AC3.2 AC2.9 a parent finds who is free, opens the profile, and gets 
   await expect(result.locator("svg path")).toHaveCSS("fill", "rgb(207, 228, 241)");
   await expect(result.locator("svg path")).toHaveAttribute("d", /^M28 75/);
   await expect(result).toContainText("45 ₪ לשעה");
-  await expect(result).toContainText(/בת 2\d, 3 שנות ניסיון/);
-  await expect(result).toContainText("מגיעה ל: חולון, בת ים");
+  await expect(result).toContainText(/גיל 2\d, 3 שנות ניסיון/);
+  await expect(result).toContainText("ערים: חולון, בת ים");
   const names = await page.getByRole("listitem").getByRole("heading").allTextContents();
   expect(names.filter((name) => [cheap, dear].includes(name))).toEqual([cheap, dear]);
 
@@ -67,7 +67,7 @@ test("AC3.3 with no results, the screen says so and suggests what to change", as
   await pick(page, "עיר", "באר שבע");
   await pickTimes(page, "03:00", "04:00");
   await search(page);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("לא מצאנו בייביסיטר פנויה");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("לא נמצאו התאמות");
   await expect(page.getByText("אפשר לנסות שעות אחרות או עיר אחרת.")).toBeVisible();
   await page.getByRole("link", { name: "לשינוי החיפוש" }).click();
   await expect(field(page, "עיר")).toHaveText("באר שבע");
@@ -150,8 +150,9 @@ test("AC3.1 a profile of someone who is no longer in the results does not open, 
   expect((await client.rpc("delete_free_hours", { hours_id: data!.id })).error).toBeNull();
   await page.getByRole("link", { name: `לפרופיל של ${name}` }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("הפרופיל לא זמין");
+  await expect(page.getByText("הפרופיל הזה כבר לא מופיע בתוצאות החיפוש.")).toBeVisible();
   await page.getByRole("link", { name: "חזרה לתוצאות" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/פנוי/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/התאמ/);
   await expect(card(page, name)).toHaveCount(0);
 });
 

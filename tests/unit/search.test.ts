@@ -73,6 +73,6 @@ describe("AC3.2 the results in words", () => {
   });
 
   test("AC3.3 how many were found", () => {
-    expect([0, 1, 3].map(resultsTitle)).toEqual(["לא מצאנו בייביסיטר פנויה", "בייביסיטר אחת פנויה", "3 בייביסיטרים פנויות"]);
+    expect([0, 1, 3].map(resultsTitle)).toEqual(["לא נמצאו התאמות", "נמצאה התאמה אחת", "נמצאו 3 התאמות"]);
   });
 });

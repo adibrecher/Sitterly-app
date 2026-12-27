@@ -29,7 +29,7 @@ const saved = (page: Page) => expect(page.getByRole("status").filter({ hasText: 
 test("AC2.6 the profile shows the name and age from sign-up, and they cannot be edited", async ({ page }, info) => {
   await newSitter(page, info);
   const year = Number(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }).slice(0, 4));
-  await expect(page.getByText(`Noa Invented, בת ${year - 2000}`)).toBeVisible();
+  await expect(page.getByText(`Noa Invented, גיל ${year - 2000}`)).toBeVisible();
   await expect(page.getByLabel("שם פרטי")).toHaveCount(0);
   await expect(page.getByLabel("שם משפחה")).toHaveCount(0);
 });
@@ -52,7 +52,7 @@ test("AC2.1 missing details are named next to their fields, and what was typed s
   await newSitter(page, info);
   await page.getByLabel("שנות ניסיון").fill("61");
   await save(page);
-  await expect(page.getByRole("group", { name: "ערים שאליהן אני מגיעה" })).toHaveAccessibleDescription("חסרה לפחות עיר אחת");
+  await expect(page.getByRole("group", { name: "ערים שמתאימות לי" })).toHaveAccessibleDescription("חסרה לפחות עיר אחת");
   await expect(page.getByLabel("שנות ניסיון")).toHaveAccessibleDescription("חסרות שנות ניסיון: מספר שלם בין 0 ל-60");
   await expect(page.getByLabel("₪ לשעה")).toHaveAccessibleDescription("חסר מחיר לשעה: מספר שלם בין 1 ל-300");
   await expect(page.getByLabel("תיאור קצר")).toHaveAccessibleDescription("חסר תיאור קצר");
@@ -89,7 +89,7 @@ test("AC2.7 neighborhoods are marked for each city, and removing the city remove
 
 test("AC2.8 required fields are marked, and until they are saved every screen leads to the profile", async ({ page }, info) => {
   const email = await newSitter(page, info);
-  for (const label of ["ערים שאליהן אני מגיעה", "שנות ניסיון", "₪ לשעה", "תיאור קצר"]) {
+  for (const label of ["ערים שמתאימות לי", "שנות ניסיון", "₪ לשעה", "תיאור קצר"]) {
     await expect(page.getByText(`${label} *`, { exact: true })).toBeVisible();
   }
   for (const path of ["/", "/search", "/search/results", "/sign-up", "/sign-in"]) {
