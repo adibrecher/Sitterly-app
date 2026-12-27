@@ -55,7 +55,7 @@ begin
   where id = request_id and parent_id = auth.uid() for update;
 
   if not found then raise exception 'request_not_found'; end if;
-  if found_request.status = 'cancelled' then raise exception 'request_already_cancelled'; end if;
+  if found_request.cancelled_before_answer then raise exception 'request_already_cancelled'; end if;
   if found_request.status <> 'pending' then raise exception 'request_already_answered'; end if;
   if found_request.starts_at <= now() then raise exception 'request_expired'; end if;
 
