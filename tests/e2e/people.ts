@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 
 /** An invented email that no earlier run used. */
 export function newEmail(name: string, info: TestInfo) {
-  return `${name}-${info.project.name}-${Date.now()}@example.com`;
+  return `${name}-${info.project.name}-${crypto.randomUUID()}@example.com`;
 }
 
 export async function fillParent(page: Page, email: string) {

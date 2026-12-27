@@ -41,7 +41,7 @@ export const messages = {
 } as const;
 
 /** Names are the same if they differ only in spaces and hyphens (AC3.9). */
-const sameName = (name: string) => name.replace(/[\s\-־]/g, "");
+export const sameName = (name: string) => name.replace(/[\s\-־]/g, "");
 
 /** A whole number in the range, or null. */
 function wholeNumber(text: string, lowest: number, highest: number): number | null {

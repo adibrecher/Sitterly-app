@@ -83,8 +83,7 @@ test("AC3.9 a neighborhood is chosen from the city's list or typed, and puts tho
   await pick(page, "עיר", "חולון");
   await pick(page, "שכונה", "אחרת");
   await page.getByLabel("שם השכונה").fill("נווה-מומצאת");
-  await pickTimes(page, "20:00", "00:00", 12);
-  await pick(page, "עד שעה", "23:00");
+  await pickTimes(page, "20:00", "23:00", 12);
   await search(page);
 
   await expect(card(page, dear)).toBeVisible();

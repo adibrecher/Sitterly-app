@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Option } from "@/lib/times";
 import form from "./form.module.css";
 import styles from "./pick-list.module.css";
+import screen from "./screen.module.css";
 
 /**
  * A field that opens a short list below it (AC3.10). The browser's own select is not used,
@@ -19,6 +20,9 @@ export function PickList(props: {
   /** Shown in place of a list that has no options yet. */
   empty?: string;
   autoFocus?: boolean;
+  required?: boolean;
+  /** Shown after the label. */
+  note?: string;
 }) {
   const { name, label, options, value, error } = props;
   const [open, setOpen] = useState(false);
@@ -77,6 +81,8 @@ export function PickList(props: {
     <div className={form.field}>
       <span id={`${name}-label`} className={styles.label}>
         {label}
+        {props.required && <span className={screen.required}> *</span>}
+        {props.note && <span className={screen.note}> {props.note}</span>}
       </span>
       <div className={styles.box}>
         <input type="hidden" name={name} value={value} />
@@ -90,6 +96,7 @@ export function PickList(props: {
           aria-expanded={open}
           aria-controls={`${name}-list`}
           aria-activedescendant={open && options.length > 0 ? `${name}-${active}` : undefined}
+          aria-required={props.required}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${name}-error` : undefined}
           onClick={(event) => {

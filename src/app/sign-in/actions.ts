@@ -12,7 +12,7 @@ export async function signIn(_previous: SignInState, formData: FormData): Promis
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error?.code === "invalid_credentials") return { problem: "המייל או הסיסמה לא נכונים.", email };
   if (error) return { problem: "לא הצלחנו להתחבר.\nאפשר לנסות שוב.", email };
-  redirect("/home");
+  redirect("/search");
 }
 
 export async function signOut() {

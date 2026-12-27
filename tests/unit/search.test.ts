@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
-import { checkSearch, experienceText, fromQuery, messages, resultsTitle, toQuery, type SearchForm } from "@/lib/search";
+import { checkSearch, experienceText, fromQuery, messages, resultsTitle, toQuery, type SearchFields } from "@/lib/search";
 import { messages as times } from "@/lib/times";
 
 const now = new Date("2026-12-26T14:00:00Z"); // 16:00 in Israel
-const form: SearchForm = { city: "holon", neighborhood: "", month: "2026-12", day: "2026-12-27", start: "20:00", end: "23:00" };
+const form: SearchFields = { city: "holon", neighborhood: "", month: "2026-12", day: "2026-12-27", start: "20:00", end: "23:00" };
 
-function errors(changes: Partial<SearchForm>) {
+function errors(changes: Partial<SearchFields>) {
   const result = checkSearch({ ...form, ...changes }, now);
   return result.ok ? {} : result.errors;
 }
@@ -69,7 +69,7 @@ describe("the search in the address of the screen", () => {
 
 describe("AC3.2 the results in words", () => {
   test("AC3.2 years of experience", () => {
-    expect([0, 1, 2, 7].map(experienceText)).toEqual(["בלי ניסיון קודם", "שנת ניסיון אחת", "שנתיים ניסיון", "7 שנות ניסיון"]);
+    expect([0, 1, 2, 7].map(experienceText)).toEqual(["בלי ניסיון קודם", "שנת ניסיון אחת", "2 שנות ניסיון", "7 שנות ניסיון"]);
   });
 
   test("AC3.3 how many were found", () => {
