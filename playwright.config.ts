@@ -6,6 +6,10 @@ const database = JSON.parse(
   execFileSync("npx", ["supabase", "status", "--output", "json"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }),
 );
 
+// Tests that prepare data call the database with the same public key as the app.
+process.env.NEXT_PUBLIC_SUPABASE_URL = database.API_URL;
+process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = database.PUBLISHABLE_KEY;
+
 const url = "http://localhost:3000";
 
 export default defineConfig({

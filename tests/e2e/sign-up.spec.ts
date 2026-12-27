@@ -5,15 +5,14 @@ import { create, fillBabysitter, fillParent, newEmail, send } from "./people";
 async function expectNoAccount(page: Page, email: string) {
   await fillParent(page, email);
   await create(page);
-  await expect(page).toHaveURL("/home");
+  await expect(page).toHaveURL("/search");
 }
 
 test("AC1.1 a parent signs up and is signed in", async ({ page }, info) => {
   await fillParent(page, newEmail("dana", info));
   await create(page);
-  await expect(page).toHaveURL("/home");
-  await expect(page.getByRole("heading", { name: "שלום Dana" })).toBeVisible();
-  await expect(page.getByText("נרשמת כהורה.")).toBeVisible();
+  await expect(page).toHaveURL("/search");
+  await expect(page.getByRole("heading", { name: "חיפוש בייביסיטר" })).toBeVisible();
 });
 
 test("AC1.4 only a babysitter is asked for her last name and date of birth", async ({ page }) => {
@@ -59,7 +58,7 @@ test("AC1.2 an email that already has an account is named", async ({ page }, inf
   const email = newEmail("twice", info);
   await fillParent(page, email);
   await create(page);
-  await expect(page).toHaveURL("/home");
+  await expect(page).toHaveURL("/search");
   await page.getByRole("button", { name: "יציאה" }).click();
   await expect(page).toHaveURL("/");
   await fillParent(page, email);
@@ -86,14 +85,14 @@ test("AC1.1 a signed-up parent signs out and signs in again", async ({ page }, i
   await create(page);
   await page.getByRole("button", { name: "יציאה" }).click();
   await expect(page).toHaveURL("/");
-  await page.goto("/home");
+  await page.goto("/search");
   await expect(page).toHaveURL("/sign-in");
 
   await page.getByLabel("מייל").fill(email);
   await page.getByLabel("סיסמה").fill("eight-ch");
   await page.getByRole("button", { name: "להתחברות" }).click();
-  await expect(page).toHaveURL("/home");
-  await expect(page.getByRole("heading", { name: "שלום Dana" })).toBeVisible();
+  await expect(page).toHaveURL("/search");
+  await expect(page.getByRole("heading", { name: "חיפוש בייביסיטר" })).toBeVisible();
 });
 
 test("AC5.1 sign-up with every message, sign-in and the screen after them fit a phone without scrolling sideways", async ({
@@ -110,7 +109,7 @@ test("AC5.1 sign-up with every message, sign-in and the screen after them fit a 
   await page.goto("/sign-up");
   await page.getByLabel("בייביסיטר", { exact: true }).check();
   await send(page);
-  await expect(page.getByText("חסר שם משפחה.")).toBeVisible();
+  await expect(page.getByText("חסר שם משפחה")).toBeVisible();
   await fits();
   await fillBabysitter(page, newEmail("window", info), { day: "17", month: "5", year: "2000" });
   await send(page);
@@ -120,7 +119,7 @@ test("AC5.1 sign-up with every message, sign-in and the screen after them fit a 
   await fits();
   await fillParent(page, newEmail("wide", info));
   await create(page);
-  await expect(page).toHaveURL("/home");
+  await expect(page).toHaveURL("/search");
   await fits();
 });
 
@@ -169,14 +168,14 @@ test("AC1.5 a parent is told only about the first name, and Escape goes back", a
   await expect(window.getByRole("button", { name: "חזרה לתיקון" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL("/home");
+  await expect(page).toHaveURL("/search");
 });
 
 test("AC1.5 wrong details are named without asking to confirm", async ({ page }, info) => {
   await fillParent(page, newEmail("unsure", info));
   await page.getByLabel("שם פרטי").fill("");
   await send(page);
-  await expect(page.getByLabel("שם פרטי")).toHaveAccessibleDescription("חסר שם פרטי.");
+  await expect(page.getByLabel("שם פרטי")).toHaveAccessibleDescription("חסר שם פרטי");
   await expect(page.getByRole("dialog")).toBeHidden();
 });
 

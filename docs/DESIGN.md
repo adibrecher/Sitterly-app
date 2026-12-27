@@ -8,6 +8,8 @@ One main action per screen, plain Hebrew, large buttons, phone first. After ever
 ## Hebrew text on the screens
 - The word for a babysitter is "בייביסיטר" on every screen, not "שמרטפית". Parents can write either word in the AI search.
 - Each sentence is on its own line: after a full stop, the next sentence starts on a new line.
+- Texts fit babysitters of any gender: "גיל 22" and not "בת 22", "נמצאו 3 התאמות" and not "3 בייביסיטרים פנויות" (after the owner's remark on 2026-12-27). The sketches still show the earlier wording.
+- A message that starts with "חסר" (missing) has no full stop at the end, for example "חסר שם פרטי" (changed by the owner on 2026-12-27).
 
 ## Flow
 Square boxes are screens, numbered as in the table below. Rounded boxes are results, not screens.
@@ -62,7 +64,9 @@ Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with 
 ### Sketches, version 3 (soft and round)
 **Status:** style and name badge accepted by the owner on 2026-12-22. All names, numbers and texts are invented.
 
-**Changed on 2026-12-26:** the badge shapes are star, cloud and heart. The sketches still show the earlier circle and rectangle; the real screen is in [S7-my-profile.png](screenshots/S7-my-profile.png), and its free hours are in [S7-free-hours.png](screenshots/S7-free-hours.png) and [S7-free-hours-list.png](screenshots/S7-free-hours-list.png).
+**Changed on 2026-12-26:** the badge shapes are star, cloud and heart. The sketches still show the earlier circle and rectangle; the real screen is in [S7-my-profile.png](screenshots/S7-my-profile.png), and its free hours are in [S7-free-hours.png](screenshots/S7-free-hours.png) and [S7-free-hours-list.png](screenshots/S7-free-hours-list.png). The search screens as built are in [S3-search.png](screenshots/S3-search.png), [S4-results.png](screenshots/S4-results.png), [S4-no-results.png](screenshots/S4-no-results.png) and [S5-profile.png](screenshots/S5-profile.png).
+
+**Not built yet (2026-12-27):** the sentence box in S3, sending a request in S5, and the bar with "My requests" at the bottom. Each appears together with what it leads to. Until then S3 has a sign-out button at the bottom.
 
 The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. Earlier color and style options are in the Git history, and the reasons are in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
 

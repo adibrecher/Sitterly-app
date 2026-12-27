@@ -1,10 +1,9 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
-import { dayOptions, hourOptions, monthOptions, type TimeField } from "@/lib/times";
-import { PickList } from "../pick-list";
 import { addHours, deleteHours, type HoursState } from "./hours-actions";
-import { orTell } from "./or-tell";
+import { orTell } from "../or-tell";
+import { noTimes, TimeFields } from "../time-fields";
 import form from "../form.module.css";
 import styles from "./profile.module.css";
 
@@ -13,7 +12,6 @@ const change = orTell<HoursState>(
   (previous, details) => (details.has("id") ? deleteHours(previous, details) : addHours(previous, details)),
   { errors: {}, problem },
 );
-const nothing = { month: "", day: "", start: "", end: "" };
 
 /** Her coming free hours, with adding and deleting (AC2.2 to AC2.4). `today` is the date in Israel. */
 export function FreeHours({ hours, today }: { hours: { id: string; text: string }[]; today: string }) {
@@ -22,7 +20,7 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
   // The form was closed without adding: the keyboard continues from the button that opens it,
   // and old messages do not come back with the form.
   const [closed, setClosed] = useState(false);
-  const [chosen, setChosen] = useState<Record<TimeField, string>>(nothing);
+  const [chosen, setChosen] = useState(noTimes);
   const formRef = useRef<HTMLFormElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
@@ -33,7 +31,7 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
     setSeen(state);
     if (state.added) {
       setAdding(false);
-      setChosen(nothing);
+      setChosen(noTimes);
     }
   }
   // The button that was pressed is gone, so the keyboard continues from here,
@@ -49,15 +47,6 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
     setClosed(false);
     startTransition(() => action(details));
   };
-  const pick = (field: TimeField, label: string) => ({
-    name: field,
-    label,
-    value: chosen[field],
-    error: closed ? undefined : state.errors[field],
-    onChange: (value: string) =>
-      // The days belong to a month, so another month clears the day.
-      setChosen({ ...chosen, ...(field === "month" && value !== chosen.month && { day: "" }), [field]: value }),
-  });
 
   return (
     <section className={styles.card} aria-labelledby="hours-title">
@@ -99,17 +88,7 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
             send(new FormData(event.currentTarget));
           }}
         >
-          <div className={styles.numbers}>
-            <PickList {...pick("month", "חודש")} options={monthOptions(today)} autoFocus />
-            <PickList
-              {...pick("day", "יום")}
-              options={chosen.month ? dayOptions(chosen.month, today) : []}
-              empty="יש לבחור חודש קודם."
-            />
-            <PickList {...pick("start", "משעה")} options={hourOptions} />
-            <PickList {...pick("end", "עד שעה")} options={hourOptions} />
-          </div>
-          <p className={styles.note}>שעת סיום מוקדמת משעת ההתחלה היא ביום למחרת.</p>
+          <TimeFields chosen={chosen} onChange={setChosen} errors={closed ? {} : state.errors} today={today} autoFocus />
           <button type="submit" className={form.primary} aria-disabled={pending}>
             הוספה
           </button>
@@ -117,7 +96,7 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
             type="button"
             className={form.secondary}
             onClick={() => {
-              setChosen(nothing);
+              setChosen(noTimes);
               setAdding(false);
               setClosed(true);
             }}

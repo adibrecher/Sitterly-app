@@ -5,8 +5,9 @@ import { cities, cityName, type CityId } from "@/lib/cities";
 import { badgeColors, badgeShapes, type ProfileField, type SitterProfile } from "@/lib/sitter-profile";
 import { NameBadge } from "../name-badge";
 import { saveProfile, type ProfileState } from "./actions";
-import { orTell } from "./or-tell";
+import { orTell } from "../or-tell";
 import form from "../form.module.css";
+import screen from "../screen.module.css";
 import styles from "./profile.module.css";
 
 const save = orTell<ProfileState>(saveProfile, {
@@ -14,7 +15,7 @@ const save = orTell<ProfileState>(saveProfile, {
   problem: "לא הצלחנו לשמור את הפרופיל.\nאפשר לנסות שוב.",
 });
 
-const Required = () => <span className={styles.required}> *</span>;
+const Required = () => <span className={screen.required}> *</span>;
 
 export function ProfileForm({ firstName, profile }: { firstName: string; profile: SitterProfile | null }) {
   const [state, action, pending] = useActionState(save, { errors: {} });
@@ -88,7 +89,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
       }}
       onChange={() => setChanged(true)}
     >
-      <p className={styles.explain}>השם הפרטי שלך יופיע להורים בתוך הסמל שתבחרי.</p>
+      <p className={styles.explain}>השם הפרטי שלך יופיע להורים בתוך הסמל שייבחר.</p>
       <fieldset className={styles.group}>
         <legend>הצורה שלי</legend>
         <div className={styles.shapes}>
@@ -134,12 +135,15 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
       <fieldset
         className={styles.group}
         aria-labelledby="cities-label"
-        aria-describedby={citiesMissing ? "cities-error" : undefined}
+        aria-describedby={citiesMissing ? "cities-note cities-error" : "cities-note"}
       >
         <legend id="cities-label">
-          ערים שאליהן אני מגיעה
+          עיר לעבודה
           <Required />
         </legend>
+        <p id="cities-note" className={`${screen.note} ${styles.citiesNote}`}>
+          ניתן לבחור יותר מאחת
+        </p>
         <div className={styles.cities}>
           {chosen.map((id) => (
             <span key={id} className={styles.city}>
@@ -180,7 +184,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
         {citiesMissing && error("cities")}
       </fieldset>
 
-      <div className={styles.numbers}>
+      <div className={screen.numbers}>
         <div className={form.field}>
           <label htmlFor="experience_years">
             שנות ניסיון
@@ -240,7 +244,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
           return (
             <details key={`${id} ${shown.version}`} className={styles.neighborhoods}>
               <summary>
-                שכונות ב{name} <span className={styles.note}>(לא חובה)</span>
+                שכונות ב{name} <span className={screen.note}>(לא חובה)</span>
               </summary>
               <div className={styles.names}>
                 {listed.map((one) => (
@@ -263,7 +267,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
                   defaultValue={marked.filter((one) => !listed.includes(one)).join(", ")}
                   {...(answered.includes(id) ? undefined : invalid(`other.${id}`))}
                 />
-                <p className={styles.note}>בין שתי שכונות שמים פסיק.</p>
+                <p className={screen.note}>בין שתי שכונות שמים פסיק.</p>
                 {!answered.includes(id) && error(`other.${id}`)}
               </div>
             </details>

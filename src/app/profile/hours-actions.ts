@@ -14,7 +14,7 @@ const refusals: Record<string, HoursState> = {
   hours_overlap: { errors: {}, problem: "השעות האלה חופפות או צמודות לשעות שכבר הוספת." },
   hours_already_started: { errors: { start: messages.started }, problem: fix },
   hours_identical: { errors: { end: messages.identical }, problem: fix },
-  hour_does_not_exist: { errors: {}, problem: "אחת השעות לא קיימת בתאריך הזה, בגלל המעבר לשעון קיץ." },
+  hour_does_not_exist: { errors: {}, problem: messages.skipped },
   hours_booked: { errors: {}, problem: "אי אפשר למחוק שעות שיש בהן הזמנה שאושרה." },
 };
 

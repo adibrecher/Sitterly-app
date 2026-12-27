@@ -1,16 +1,7 @@
 import { beforeAll, describe, expect, test } from "vitest";
-import { admin, must, newRequest, type Person, signIn, visitor } from "./people";
+import { addHours as add, admin, day, must, newRequest, type Person, signIn, visitor } from "./people";
 
 const newSitter = () => signIn("Noa", "babysitter", "0500000061", "Invented");
-
-/** A date in Israel, a number of days from today, as yyyy-mm-dd. */
-function day(days: number): string {
-  const [y, m, d] = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }).split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
-}
-
-const add = (person: Person, on: string, start: string, end: string) =>
-  person.client.rpc("add_free_hours", { on_day: on, start_time: start, end_time: end });
 
 type Hours = { id: string; starts_at: string; ends_at: string };
 
