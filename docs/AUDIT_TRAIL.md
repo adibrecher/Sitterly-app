@@ -418,5 +418,10 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - The first full browser run: 1 failed, 114 passed, 5 skipped. An older profile test stayed on the sign-up screen, and passed when run again. The likely reason: it started together with another test, and both made the same invented email from the time. The emails are now random.
   - The screenshots showed the hourly rate alone in a second row on the profile. Now the cities have their own row.
   - Results before the review: `npm run test:unit` 70 passed, `npm run test:db` 93 passed, `npm run test:e2e` 115 passed and 5 skipped (checks for phone width only); lint and type check passed. Screenshots at 360 pixels: `docs/screenshots/S3-search.png`, `S4-results.png`, `S4-no-results.png` and `S5-profile.png`.
-- Failures, limitations and open risks: the tests run only in Chromium. The new texts on the screens were written by the agent, following the sketches where they have a text.
+- Review: the `reviewer` agent found one thing that must be fixed and three suggestions. Tests were written first; two failed (17 passed), then the code was fixed.
+  - Must fix: a parent who called the database directly with the date "infinity" got every babysitter in a city who has any free hours. No phone number, last name or date of birth was in the answer. Such a date is now refused.
+  - A babysitter who saved a neighborhood named only "-", with a direct call, came first in every search without a neighborhood. Now such a name matches nothing.
+  - The browser test now checks the shape and color of the badge that parents see, and a database test covers a search at the hour that is skipped when summer time starts.
+  - Results after the fixes: `npm run test:unit` 70 passed, `npm run test:db` 96 passed, `npm run test:e2e` 115 passed and 5 skipped; lint and type check passed.
+- Failures, limitations and open risks: the tests run only in Chromium. The loading text between the search screens, and the error screen when the database fails there, have no automated test. The new texts on the screens were written by the agent, following the sketches where they have a text.
 - Owner review: pending

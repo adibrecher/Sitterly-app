@@ -37,6 +37,10 @@ test("AC3.1 AC3.2 AC2.9 a parent finds who is free, opens the profile, and gets 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/פנויות$/);
   await expect(page.getByText(/^חולון, יום .+, 20:00 עד 23:00$/)).toBeVisible();
   const result = card(page, cheap);
+  // The badge she chose: a cloud, in light blue.
+  const cloud = page.getByRole("main").locator("svg path");
+  await expect(result.locator("svg path")).toHaveCSS("fill", "rgb(207, 228, 241)");
+  await expect(result.locator("svg path")).toHaveAttribute("d", /^M28 75/);
   await expect(result).toContainText("45 ₪ לשעה");
   await expect(result).toContainText(/בת 2\d, 3 שנות ניסיון/);
   await expect(result).toContainText("מגיעה ל: חולון, בת ים");
@@ -46,6 +50,8 @@ test("AC3.1 AC3.2 AC2.9 a parent finds who is free, opens the profile, and gets 
   await page.getByRole("link", { name: `לפרופיל של ${dear}` }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(`הפרופיל של ${dear}`);
   const main = page.getByRole("main");
+  await expect(cloud).toHaveCSS("fill", "rgb(207, 228, 241)");
+  await expect(cloud).toHaveAttribute("d", /^M28 75/);
   for (const text of ["60 ₪", "3 שנים", "חולון, בת ים", "סטודנטית לחינוך."]) await expect(main).toContainText(text);
   await expect(main.getByText(/^חולון, יום .+, 20:00 עד 23:00$/)).toBeVisible();
   await page.reload();

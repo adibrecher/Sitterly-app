@@ -14,7 +14,8 @@ declare
   chosen_end timestamptz;
   chosen time;
 begin
-  if on_day is null then raise exception 'hours_invalid'; end if;
+  -- An infinite date would give empty hours, which are inside any hours.
+  if on_day is null or not isfinite(on_day) then raise exception 'hours_invalid'; end if;
   foreach chosen in array array[start_time, end_time] loop
     if chosen is null or chosen >= '24:00' or extract(epoch from chosen) % 1800 <> 0 then
       raise exception 'hours_invalid';
@@ -56,9 +57,10 @@ end;
 $$;
 
 -- Names are the same if they differ only in spaces and hyphens (AC3.9). The last one is the Hebrew hyphen.
+-- A name with nothing else is no name, and matches nothing.
 create function public.plain_name(name text) returns text
 language sql immutable set search_path = ''
-return regexp_replace(name, '[\s\-־]', '', 'g');
+return nullif(regexp_replace(name, '[\s\-־]', '', 'g'), '');
 
 revoke execute on function public.plain_name(text) from public, anon, authenticated;
 
