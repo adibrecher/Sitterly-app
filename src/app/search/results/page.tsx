@@ -44,9 +44,9 @@ export default async function ResultsPage({ searchParams }: PageProps<"/search/r
                 <div>
                   <p className={styles.rate}>{sitter.hourly_rate} ₪ לשעה</p>
                   <p>
-                    בת {sitter.age}, {experienceText(sitter.experience_years)}
+                    גיל {sitter.age}, {experienceText(sitter.experience_years)}
                   </p>
-                  <p>מגיעה ל: {sitter.cities.map(cityName).join(", ")}</p>
+                  <p>ערים: {sitter.cities.map(cityName).join(", ")}</p>
                 </div>
               </div>
               <Link href={`/search/${sitter.sitter_id}?${query}`} className={styles.button}>

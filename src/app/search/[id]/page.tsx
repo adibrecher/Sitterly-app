@@ -34,7 +34,7 @@ export default async function SitterPage({ params, searchParams }: PageProps<"/s
             </div>
             <dl className={styles.facts}>
               <div>
-                <dt>מגיעה ל</dt>
+                <dt>ערים</dt>
                 <dd>{sitter.cities.map(cityName).join(", ")}</dd>
               </div>
               <div>
@@ -57,7 +57,7 @@ export default async function SitterPage({ params, searchParams }: PageProps<"/s
             </section>
           </>
         ) : (
-          <p>הבייביסיטר כבר לא מופיעה בתוצאות של החיפוש הזה.</p>
+          <p>הפרופיל הזה כבר לא מופיע בתוצאות החיפוש.</p>
         )}
       </main>
     </>

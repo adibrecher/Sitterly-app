@@ -45,7 +45,7 @@ export default async function ProfilePage() {
       <main className={screen.main}>
         <section className={styles.card}>
           <p className={styles.name}>
-            {firstName} {contact.data!.last_name}, בת {ageOn(birth.data!.birth_date, israelToday())}
+            {firstName} {contact.data!.last_name}, גיל {ageOn(birth.data!.birth_date, israelToday())}
           </p>
         </section>
         <ProfileForm firstName={firstName} profile={saved as SitterProfile | null} />

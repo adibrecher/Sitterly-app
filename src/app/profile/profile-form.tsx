@@ -89,7 +89,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
       }}
       onChange={() => setChanged(true)}
     >
-      <p className={styles.explain}>השם הפרטי שלך יופיע להורים בתוך הסמל שתבחרי.</p>
+      <p className={styles.explain}>השם הפרטי שלך יופיע להורים בתוך הסמל שייבחר.</p>
       <fieldset className={styles.group}>
         <legend>הצורה שלי</legend>
         <div className={styles.shapes}>
@@ -138,7 +138,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
         aria-describedby={citiesMissing ? "cities-error" : undefined}
       >
         <legend id="cities-label">
-          ערים שאליהן אני מגיעה
+          ערים שמתאימות לי
           <Required />
         </legend>
         <div className={styles.cities}>

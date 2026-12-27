@@ -60,6 +60,6 @@ export function experienceText(years: number): string {
 }
 
 export function resultsTitle(found: number): string {
-  if (found === 0) return "לא מצאנו בייביסיטר פנויה";
-  return found === 1 ? "בייביסיטר אחת פנויה" : `${found} בייביסיטרים פנויות`;
+  if (found === 0) return "לא נמצאו התאמות";
+  return found === 1 ? "נמצאה התאמה אחת" : `נמצאו ${found} התאמות`;
 }
