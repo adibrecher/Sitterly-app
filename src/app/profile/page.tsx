@@ -43,11 +43,6 @@ export default async function ProfilePage() {
           <p className={styles.name}>
             {firstName} {contact.data!.last_name}, בת {ageOn(birth.data!.birth_date, israelToday())}
           </p>
-          <p className={styles.note}>
-            הפרטים מההרשמה.
-            <br />
-            אי אפשר לשנות אותם.
-          </p>
         </section>
         <ProfileForm firstName={firstName} profile={saved as SitterProfile | null} />
         <form action={signOut} className={styles.signOut}>
