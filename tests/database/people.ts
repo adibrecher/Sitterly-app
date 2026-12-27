@@ -63,3 +63,13 @@ export async function statusOf(id: string): Promise<string> {
   const row = await must(admin.from("requests").select("status").eq("id", id).single());
   return row!.status;
 }
+
+/** A date in Israel, a number of days from today, as yyyy-mm-dd. */
+export function day(days: number): string {
+  const [y, m, d] = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }).split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+/** Adds free hours the way the app does. */
+export const addHours = (person: Person, on: string, start: string, end: string) =>
+  person.client.rpc("add_free_hours", { on_day: on, start_time: start, end_time: end });
