@@ -92,7 +92,7 @@ test("AC2.8 required fields are marked, and until they are saved every screen le
   for (const label of ["ערים שאליהן אני מגיעה", "שנות ניסיון", "₪ לשעה", "תיאור קצר"]) {
     await expect(page.getByText(`${label} *`, { exact: true })).toBeVisible();
   }
-  for (const path of ["/", "/home", "/sign-up", "/sign-in"]) {
+  for (const path of ["/", "/search", "/search/results", "/sign-up", "/sign-in"]) {
     await page.goto(path);
     await expect(page, path).toHaveURL("/profile");
   }
@@ -110,9 +110,9 @@ test("AC1.3 a parent and a visitor cannot open the babysitter's profile screen",
   await expect(page).toHaveURL("/sign-in");
   await fillParent(page, newEmail("dana", info));
   await create(page);
-  await expect(page).toHaveURL("/home");
+  await expect(page).toHaveURL("/search");
   await page.goto("/profile");
-  await expect(page).toHaveURL("/home");
+  await expect(page).toHaveURL("/search");
 });
 
 test("AC2.9 the badge starts as a pink star, and her choice is saved", async ({ page }, info) => {

@@ -1,32 +1,13 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
-import { create, fillBabysitter, newEmail } from "./people";
+import { create, field, fillBabysitter, monthName, newEmail, nextMonth, pick, pickTimes } from "./people";
 
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
-const monthName = (month: number) =>
-  ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"][month % 12];
-/** The month after this one, so that all its days are still ahead. */
-const nextMonth = () => Number(today().slice(5, 7)) % 12;
 
 async function newSitter(page: Page, info: TestInfo) {
   await fillBabysitter(page, newEmail("noa", info), { day: "1", month: "1", year: "2000" });
   await create(page);
   await expect(page).toHaveURL("/profile");
   await page.getByRole("button", { name: "הוספת שעות" }).click();
-}
-
-const field = (page: Page, name: string) => page.getByRole("combobox", { name });
-
-async function pick(page: Page, name: string, option: string | RegExp) {
-  await field(page, name).click();
-  await page.getByRole("listbox", { name }).getByRole("option", { name: option }).click();
-}
-
-/** Chooses the tenth of next month. */
-async function pickTimes(page: Page, start: string, end: string) {
-  await pick(page, "חודש", monthName(nextMonth()));
-  await pick(page, "יום", new RegExp(` 10\\.${nextMonth() + 1}$`));
-  await pick(page, "משעה", start);
-  await pick(page, "עד שעה", end);
 }
 
 const add = (page: Page) => page.getByRole("button", { name: "הוספה", exact: true }).click();
