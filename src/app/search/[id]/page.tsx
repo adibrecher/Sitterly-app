@@ -24,7 +24,7 @@ export default async function SitterPage({ params, searchParams }: PageProps<"/s
         <Link href={`/search/results?${found.query}`} className={styles.back}>
           חזרה לתוצאות
         </Link>
-        <h1>{sitter ? `הפרופיל של ${sitter.first_name}` : "הבייביסיטר כבר לא פנויה"}</h1>
+        <h1>{sitter ? `הפרופיל של ${sitter.first_name}` : "הפרופיל לא זמין"}</h1>
       </header>
       <main className={screen.main}>
         {sitter ? (
@@ -57,7 +57,7 @@ export default async function SitterPage({ params, searchParams }: PageProps<"/s
             </section>
           </>
         ) : (
-          <p>היא כבר לא פנויה בכל השעות שחיפשת.</p>
+          <p>הבייביסיטר כבר לא מופיעה בתוצאות של החיפוש הזה.</p>
         )}
       </main>
     </>

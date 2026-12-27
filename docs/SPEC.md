@@ -109,7 +109,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.12 | database, browser | `tests/database/phone-privacy.test.ts` (database part only) |
 | AC4.13 | database, browser | |
 | AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts` (welcome, sign-up, sign-in, profile and search so far) |
-| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts` (the profile, free hours and search so far) |
+| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts` (the profile, free hours and search so far; the loading and error states of the search screens have no test) |
 
 ### AI evaluation set
 **Why the sentences are in Hebrew:** parents will write to the app in Hebrew, so the AI has to be tested on real Hebrew. Only the Hebrew sentence is sent to the AI. The English translation is there for the reader.

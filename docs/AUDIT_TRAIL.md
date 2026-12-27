@@ -412,7 +412,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - Owner change to `ARCHITECTURE.md`: the plan let every signed-in user read the profile tables. Now a parent gets the details only from the search function, so a direct call to the database cannot list all the babysitters or read free hours.
   - The database sorts the results, and not the screen as the test table in `SPEC.md` planned, because only it may know the neighborhoods. The table was updated.
   - The checks of the hours moved from `add_free_hours` to a function that search uses too.
-  - The profile runs the search again. If she was booked meanwhile, it says that she is no longer free.
+  - The profile runs the search again. If she is no longer in the results, for example because she was booked meanwhile, it does not open and says so.
 - Verification (commands, real output, screenshots): the tests were written first and failed (database: 12 failed, 3 skipped; unit: 2 files failed; the browser tests were not run before the code). Two mistakes were in the tests themselves: Hebrew names were used inside email addresses, and one text for two years of experience was changed to the wording of the sketches.
   - Broken on purpose for AC3.1, one at a time, and restored. With hours that only overlap the request accepted as free: 2 failed, 14 passed ("17:30 to 20:00: expected [ 'Noa' ] to deeply equal []"). With accepted bookings ignored: 1 failed, 15 passed (the test of booked hours, AC3.1 and AC4.5).
   - The first full browser run: 1 failed, 114 passed, 5 skipped. An older profile test stayed on the sign-up screen, and passed when run again. The likely reason: it started together with another test, and both made the same invented email from the time. The emails are now random.
@@ -423,5 +423,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - A babysitter who saved a neighborhood named only "-", with a direct call, came first in every search without a neighborhood. Now such a name matches nothing.
   - The browser test now checks the shape and color of the badge that parents see, and a database test covers a search at the hour that is skipped when summer time starts.
   - Results after the fixes: `npm run test:unit` 70 passed, `npm run test:db` 96 passed, `npm run test:e2e` 115 passed and 5 skipped; lint and type check passed.
+  - A second review found nothing that must be fixed, and three suggestions. Done: the browser test of a wrong address checks the message itself, and the screen of a profile that left the results no longer says that she is not free, because the reason can also be a city she removed. The third, tests for the loading and error states, is left as a known limit. These last changes were not reviewed again.
+  - Final results: `npm run test:unit` 70 passed, `npm run test:db` 96 passed, `npm run test:e2e` 115 passed and 5 skipped (checks for phone width only); lint and type check passed.
 - Failures, limitations and open risks: the tests run only in Chromium. The loading text between the search screens, and the error screen when the database fails there, have no automated test. The new texts on the screens were written by the agent, following the sketches where they have a text.
 - Owner review: pending

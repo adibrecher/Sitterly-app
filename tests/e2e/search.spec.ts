@@ -123,14 +123,21 @@ test("AC3.4 going back to the search keeps the form filled, by the link and by t
 test("AC3.4 AC3.10 an address with details that cannot be searched explains it", async ({ page }, info) => {
   await newParent(page, info);
   const good = { city: "holon", day: nextMonthDay(10), start: "20:00", end: "23:00" };
-  for (const wrong of [{ start: "20:15" }, { day: "2020-01-01" }, { city: "eilat" }, { end: "" }]) {
+  const cases = [
+    { wrong: { start: "20:15" }, problem: "חסרה שעת התחלה." },
+    { wrong: { day: "2020-01-01" }, problem: "היום הזה כבר עבר." },
+    { wrong: { city: "eilat" }, problem: "חסרה עיר." },
+    { wrong: { end: "" }, problem: "חסרה שעת סיום." },
+  ];
+  for (const { wrong, problem } of cases) {
     await page.goto(`/search/results?${new URLSearchParams({ ...good, ...wrong })}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("החיפוש לא הושלם");
+    await expect(page.getByText(problem, { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "לשינוי החיפוש" })).toBeVisible();
   }
 });
 
-test("AC3.1 a profile of someone who is no longer free says so", async ({ page }, info) => {
+test("AC3.1 a profile of someone who is no longer in the results does not open, and says so", async ({ page }, info) => {
   const name = unique("תמר");
   const client = await freeSitter(info, { name, rate: 50, day: 14 });
   await newParent(page, info);
@@ -142,7 +149,7 @@ test("AC3.1 a profile of someone who is no longer free says so", async ({ page }
   const { data } = await client.from("availability").select("id").single();
   expect((await client.rpc("delete_free_hours", { hours_id: data!.id })).error).toBeNull();
   await page.getByRole("link", { name: `לפרופיל של ${name}` }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("הבייביסיטר כבר לא פנויה");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("הפרופיל לא זמין");
   await page.getByRole("link", { name: "חזרה לתוצאות" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/פנוי/);
   await expect(card(page, name)).toHaveCount(0);
