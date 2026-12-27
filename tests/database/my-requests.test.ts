@@ -72,15 +72,15 @@ describe("AC4.1 sending a request", () => {
 
 describe("AC4.2 availability is checked again, and no request is sent twice", () => {
   test("AC4.2 hours, a city or a babysitter that the search would not find are refused", async () => {
-    const wrong: Details[] = [
-      { start: "17:30", end: "20:00" },
-      { on: day(4) },
-      { city: "haifa" },
-      { to: gil },
-      { to: { ...sitter, id: crypto.randomUUID() } },
-    ];
-    for (const details of wrong) {
-      expect((await send(dana, details)).error?.message, JSON.stringify(details)).toBe("hours_not_available");
+    const wrong: Record<string, Details> = {
+      "partly free": { start: "17:30", end: "20:00" },
+      "another day": { on: day(4) },
+      "another city": { city: "haifa" },
+      "not a babysitter": { to: gil },
+      "nobody": { to: { ...sitter, id: crypto.randomUUID() } },
+    };
+    for (const [name, details] of Object.entries(wrong)) {
+      expect((await send(dana, details)).error?.message, name).toBe("hours_not_available");
     }
     expect((await send(dana, { on: day(-1) })).error?.message).toBe("hours_already_started");
     expect((await send(dana, { start: "20:15" })).error?.message).toBe("hours_invalid");
