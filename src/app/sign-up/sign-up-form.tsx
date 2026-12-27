@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
+import { checkSignUp, israelToday } from "@/lib/sign-up";
 import { signUp, type SignUpState } from "./actions";
 import styles from "../form.module.css";
 
@@ -35,11 +36,29 @@ export function SignUpForm({ thisYear }: { thisYear: number }) {
   const [state, action, pending] = useActionState(signUp, { errors: {}, values: {} });
   const [role, setRole] = useState(state.values.role ?? "");
   const years = Array.from({ length: 70 }, (_, i) => thisYear - 14 - i);
+  const formRef = useRef<HTMLFormElement>(null);
+  const windowRef = useRef<HTMLDialogElement>(null);
+  const confirmed = useRef(false);
   const birthError = state.errors.birth_date;
 
   return (
     // The key resets the fields to the values the server sent back after each attempt.
-    <form key={JSON.stringify(state)} action={action} className={styles.form} noValidate>
+    <form
+      ref={formRef}
+      key={JSON.stringify(state)}
+      action={action}
+      className={styles.form}
+      noValidate
+      onSubmit={(event) => {
+        // Asks only when the details are valid. Otherwise the server names what to fix.
+        const details = Object.fromEntries([...new FormData(event.currentTarget)].map(([key, value]) => [key, String(value)]));
+        if (!confirmed.current && checkSignUp(details, israelToday()).ok) {
+          event.preventDefault();
+          windowRef.current?.showModal();
+        }
+        confirmed.current = false;
+      }}
+    >
       <fieldset
         className={styles.choice}
         aria-describedby={state.errors.role ? "role-error" : undefined}
@@ -152,6 +171,29 @@ export function SignUpForm({ thisYear }: { thisYear: number }) {
       <p className={styles.other}>
         כבר יש לך חשבון? <Link href="/sign-in">להתחברות</Link>
       </p>
+
+      <dialog ref={windowRef} className={styles.window} aria-labelledby="confirm-title" aria-describedby="confirm-text">
+        <h2 id="confirm-title">הפרטים נכונים?</h2>
+        <p id="confirm-text">
+          {role === "babysitter"
+            ? "אחרי יצירת החשבון אי אפשר לשנות את השם, שם המשפחה ותאריך הלידה."
+            : "אחרי יצירת החשבון אי אפשר לשנות את השם."}
+        </p>
+        <button
+          type="button"
+          className={styles.primary}
+          onClick={() => {
+            confirmed.current = true;
+            windowRef.current?.close();
+            formRef.current?.requestSubmit();
+          }}
+        >
+          כן, ליצור חשבון
+        </button>
+        <button type="button" className={styles.secondary} onClick={() => windowRef.current?.close()}>
+          חזרה לתיקון
+        </button>
+      </dialog>
     </form>
   );
 }
