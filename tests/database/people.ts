@@ -19,7 +19,7 @@ export async function signIn(
   phone: string,
   lastName: string | null = null,
 ): Promise<Person> {
-  const email = `${name}-${crypto.randomUUID()}@example.com`;
+  const email = `${role}-${crypto.randomUUID()}@example.com`;
   const password = crypto.randomUUID();
   const user_metadata = { role, first_name: name, phone, adult: true, last_name: lastName, birth_date: null as string | null };
   if (role === "babysitter") user_metadata.birth_date = "2000-01-01";
