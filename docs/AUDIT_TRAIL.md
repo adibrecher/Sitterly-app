@@ -433,3 +433,20 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Failures, limitations and open risks: the tests run only in Chromium. The loading text between the search screens, and the error screen when the database fails there, have no automated test. The new texts on the screens were written by the agent, following the sketches where they have a text.
 - Owner review: accepted with the changes above; the owner approved merging pull request 11 into `main` (`3073962`), after the checks on GitHub passed.
 - Online database: the database job [applied](https://github.com/adibrecher/Sitterly-app/actions/runs/52095342498) `20261227090000_search.sql`.
+
+## 2026-12-27: sending a request, and My requests
+- Intent and why: the owner asked for a sketch of the requests screen, with three states for each request, and then to build it. It is the step after search in the core scenario.
+- Specification / acceptance criteria: AC4.1, AC4.2, the new AC4.14, what the parent sees in AC4.7, AC4.8, AC4.10 and AC4.13, and AC1.3, AC5.1 and AC5.2 for these screens.
+- Commit before the run (SHA and message): `c329448` "Log the merge of pull request 11 and tick the search stage".
+- Plan, and who approved it: three pull requests: (1) sending a request, My requests, the bar at the bottom and cancelling a waiting request; (2) the babysitter's screen, with accepting, declining and phones; (3) cancelling an accepted booking, and its notice. The owner approved the sketches and the plan ("מאשרת").
+- Owner changes to the sketch and the plan:
+  - The parent can also cancel a request that is still waiting, so that the babysitter does not answer one that is no longer needed. Before that, only an accepted booking could be cancelled. This became AC4.14, and D6 in `PRD.md` was updated. The agent proposed the details: a window asks first, the babysitter sees the request as cancelled without a notice, and an answer that came first wins.
+  - The button of that cancellation was made as small as "Cancel booking", and then moved to the place of the call button.
+- Actions, changed files, branch: a new migration, `src/app/requests/`, `src/app/search/[id]/`, `src/app/parent-screens.tsx`, `src/lib/requests.ts`, tests, sketches and documents, on `claude/project-thread-87xqz9`.
+- Decisions, alternatives and reasons:
+  - Sending uses the search function for its check, so the two can never disagree about who is available.
+  - Cancelling a waiting request is a separate database function from cancelling a booking. With one function, a parent who meant to withdraw a request could cancel a booking that was accepted a moment earlier.
+  - The sketch showed three states. The specification has three more (expired, no longer available, cancelled), so they were sketched and built too.
+  - An accepted request shows only its state for now. The phone and the call button come with the second pull request.
+- Verification (commands, real output, screenshots): the tests were written first and failed (database: 17 failed of 17; unit: 1 test and 1 more file failed; the browser tests were not run before the code). The first run after the migration: 3 failed, 110 passed. One fault was in the migration (a missing argument, which made the note "g"), and one in a test.
+  - Results before the review: `npm run test:unit` 73 passed; the new database tests 17 passed; `npm run test:e2e` 134 passed and 6 skipped (checks for phone width only); lint and type check passed. Screenshots at 360 pixels: `docs/screenshots/S5-profile.png`, `S6-my-requests.png` and `S6-cancel.png`.
