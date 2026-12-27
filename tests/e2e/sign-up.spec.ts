@@ -112,6 +112,10 @@ test("AC5.1 sign-up with every message, sign-in and the screen after them fit a 
   await send(page);
   await expect(page.getByText("חסר שם משפחה.")).toBeVisible();
   await fits();
+  await fillBabysitter(page, newEmail("window", info), { day: "17", month: "5", year: "2000" });
+  await send(page);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await fits();
   await page.goto("/sign-in");
   await fits();
   await fillParent(page, newEmail("wide", info));
@@ -145,9 +149,10 @@ test("AC1.5 before the account is created, a babysitter confirms the details tha
   await window.getByRole("button", { name: "חזרה לתיקון" }).click();
   await expect(window).toBeHidden();
   await expect(page).toHaveURL("/sign-up");
-  await expect(page.getByLabel("שם פרטי")).toHaveValue("Noa");
-  await expect(page.getByLabel("שנה")).toHaveValue("2000");
-  await expect(page.getByLabel("סיסמה")).toHaveValue("eight-ch");
+  await expect(page.getByLabel("בייביסיטר", { exact: true })).toBeChecked();
+  await expect(page.getByLabel("מלאו לי 18")).toBeChecked();
+  const filled = { "שם פרטי": "Noa", "שם משפחה": "Invented", "יום": "17", "חודש": "5", "שנה": "2000", "טלפון נייד": "0500000002", "מייל": email, "סיסמה": "eight-ch" };
+  for (const [label, value] of Object.entries(filled)) await expect(page.getByLabel(label), label).toHaveValue(value);
   await expectNoAccount(page, email);
 });
 
@@ -158,7 +163,12 @@ test("AC1.5 a parent is told only about the first name, and Escape goes back", a
   await expect(window).toHaveAccessibleDescription("אחרי יצירת החשבון אי אפשר לשנות את השם.");
   await page.keyboard.press("Escape");
   await expect(window).toBeHidden();
-  await create(page);
+
+  // With the keyboard: Enter alone does not confirm, because going back has the focus.
+  await page.getByLabel("סיסמה").press("Enter");
+  await expect(window.getByRole("button", { name: "חזרה לתיקון" })).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/home");
 });
 
@@ -168,4 +178,16 @@ test("AC1.5 wrong details are named without asking to confirm", async ({ page },
   await send(page);
   await expect(page.getByLabel("שם פרטי")).toHaveAccessibleDescription("חסר שם פרטי.");
   await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("AC1.5 without the window, for example before the page is ready, no account is created", async ({ browser, page }, info) => {
+  const email = newEmail("early", info);
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const early = await context.newPage();
+  await fillParent(early, email);
+  await send(early);
+  await expect(early.getByText("החשבון עוד לא נוצר.")).toBeVisible();
+  await expect(early).toHaveURL("/sign-up");
+  await context.close();
+  await expectNoAccount(page, email);
 });
