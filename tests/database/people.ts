@@ -52,7 +52,7 @@ export async function newRequest(parent: Person, sitter: Person, starts_at: stri
   const row = await must(
     admin
       .from("requests")
-      .insert({ parent_id: parent.id, sitter_id: sitter.id, starts_at, ends_at })
+      .insert({ parent_id: parent.id, sitter_id: sitter.id, area: "holon", starts_at, ends_at })
       .select("id")
       .single(),
   );
@@ -73,3 +73,22 @@ export function day(days: number): string {
 /** Adds free hours the way the app does. */
 export const addHours = (person: Person, on: string, start: string, end: string) =>
   person.client.rpc("add_free_hours", { on_day: on, start_time: start, end_time: end });
+
+type Profile = { cities?: string[]; rate?: number; neighborhoods?: { city: string; name: string }[] };
+
+/** A babysitter with a complete profile, in Holon unless the test says otherwise. */
+export async function newSitter(name: string, { cities = ["holon"], rate = 50, neighborhoods = [] }: Profile = {}) {
+  const sitter = await signIn(name, "babysitter", "0500000071", "Invented");
+  await must(
+    sitter.client.rpc("save_sitter_profile", {
+      new_experience_years: 3,
+      new_description: "Patient.",
+      new_hourly_rate: rate,
+      new_cities: cities,
+      new_neighborhoods: neighborhoods,
+      new_badge_shape: "heart",
+      new_badge_color: "green",
+    }),
+  );
+  return sitter;
+}

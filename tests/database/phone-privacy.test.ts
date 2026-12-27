@@ -80,6 +80,7 @@ describe("AC4.4 phones stay hidden until the request is accepted", () => {
     const added = await parent.client.from("requests").insert({
       parent_id: parent.id,
       sitter_id: sitter.id,
+      area: "holon",
       starts_at: at(4, 18),
       ends_at: at(4, 21),
       status: "accepted",
