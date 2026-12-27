@@ -52,11 +52,11 @@ export type TimeField = "month" | "day" | "start" | "end";
 export type TimeErrors = Partial<Record<TimeField, string>>;
 
 export const messages = {
-  month: "חסר חודש.",
-  day: "חסר יום.",
+  month: "חסר חודש",
+  day: "חסר יום",
   day_passed: "היום הזה כבר עבר.",
-  start: "חסרה שעת התחלה.",
-  end: "חסרה שעת סיום.",
+  start: "חסרה שעת התחלה",
+  end: "חסרה שעת סיום",
   identical: "שעת הסיום זהה לשעת ההתחלה.",
   started: "השעה הזאת כבר עברה.",
   skipped: "אחת השעות לא קיימת בתאריך הזה, בגלל המעבר לשעון קיץ.",

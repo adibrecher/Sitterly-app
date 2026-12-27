@@ -10,7 +10,7 @@ export type SearchErrors = TimeErrors & { city?: string; neighborhood?: string }
 export type Search = { city: CityId; neighborhood: string; day: string; start: string; end: string };
 
 export const messages = {
-  city: "חסרה עיר.",
+  city: "חסרה עיר",
   neighborhood_long: profileMessages.neighborhood_long,
 } as const;
 
