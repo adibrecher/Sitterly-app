@@ -29,10 +29,10 @@ test("AC2.2 a babysitter adds free hours, sees them after reloading, and deletes
 test("AC2.2 missing details are named next to their fields", async ({ page }, info) => {
   await newSitter(page, info);
   await add(page);
-  await expect(field(page, "חודש")).toHaveAccessibleDescription("חסר חודש.");
-  await expect(field(page, "יום")).toHaveAccessibleDescription("חסר יום.");
-  await expect(field(page, "משעה")).toHaveAccessibleDescription("חסרה שעת התחלה.");
-  await expect(field(page, "עד שעה")).toHaveAccessibleDescription("חסרה שעת סיום.");
+  await expect(field(page, "חודש")).toHaveAccessibleDescription("חסר חודש");
+  await expect(field(page, "יום")).toHaveAccessibleDescription("חסר יום");
+  await expect(field(page, "משעה")).toHaveAccessibleDescription("חסרה שעת התחלה");
+  await expect(field(page, "עד שעה")).toHaveAccessibleDescription("חסרה שעת סיום");
   await expect(page.getByRole("main").getByRole("alert")).toHaveText("השעות לא נוספו. יש לתקן את השדות המסומנים.");
   await expect(field(page, "חודש")).toBeFocused();
 });
@@ -41,14 +41,14 @@ test("AC2.2 the form can be closed without adding hours", async ({ page }, info)
   await newSitter(page, info);
   await pick(page, "משעה", "20:00");
   await add(page);
-  await expect(page.getByText("חסר חודש.")).toBeVisible();
+  await expect(page.getByText("חסר חודש")).toBeVisible();
   await page.getByRole("button", { name: "ביטול" }).click();
   await expect(field(page, "חודש")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "הוספת שעות" })).toBeFocused();
   await expect(page.getByText("עוד לא הוספת שעות פנויות.")).toBeVisible();
   await page.getByRole("button", { name: "הוספת שעות" }).click();
   await expect(field(page, "משעה")).toHaveText("בחירה");
-  await expect(page.getByText("חסר חודש.")).toHaveCount(0);
+  await expect(page.getByText("חסר חודש")).toHaveCount(0);
 });
 
 test("AC2.3 hours that touch existing ones are refused with an explanation, and the choice stays", async ({ page }, info) => {
@@ -123,7 +123,7 @@ test("AC5.1 the free hours fit a phone without scrolling sideways", async ({ pag
   test.skip(info.project.name !== "phone", "Only the phone width can show sideways scrolling.");
   await newSitter(page, info);
   await add(page);
-  await expect(page.getByText("חסרה שעת סיום.")).toBeVisible();
+  await expect(page.getByText("חסרה שעת סיום")).toBeVisible();
   for (const name of ["חודש", "יום", "משעה", "עד שעה"]) {
     await field(page, name).click();
     const { content, screen } = await page.evaluate(() => ({
@@ -150,7 +150,7 @@ test("AC2.7 adding free hours after a refused save keeps the neighborhoods she m
   await page.getByLabel("קריית שרת").check();
   await page.getByLabel("תיאור קצר").fill("");
   await page.getByRole("button", { name: "שמירה" }).click();
-  await expect(page.getByText("חסר תיאור קצר.")).toBeVisible();
+  await expect(page.getByText("חסר תיאור קצר")).toBeVisible();
 
   await page.getByRole("button", { name: "הוספת שעות" }).click();
   await pickTimes(page, "18:00", "21:00");

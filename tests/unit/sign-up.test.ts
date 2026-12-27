@@ -111,13 +111,13 @@ describe("AC1.4 a babysitter gives her last name and an adult date of birth", ()
 
 test("AC1.2 the messages use the owner's words", () => {
   expect(messages).toMatchObject({
-    email: "חסרה כתובת מייל תקינה.",
+    email: "חסרה כתובת מייל תקינה",
     password: "הסיסמה צריכה להכיל לפחות 8 תווים.",
     role: "יש לבחור הורה או בייביסיטר.",
-    first_name: "חסר שם פרטי.",
-    phone: "חסר מספר נייד ישראלי: 10 ספרות שמתחילות ב-05.",
+    first_name: "חסר שם פרטי",
+    phone: "חסר מספר נייד ישראלי: 10 ספרות שמתחילות ב-05",
     adult: "יש לאשר שמלאו לך 18.",
-    last_name: "חסר שם משפחה.",
-    birth_date_missing: "חסר תאריך לידה מלא.",
+    last_name: "חסר שם משפחה",
+    birth_date_missing: "חסר תאריך לידה מלא",
   });
 });

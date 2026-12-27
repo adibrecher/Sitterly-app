@@ -109,7 +109,7 @@ test("AC5.1 sign-up with every message, sign-in and the screen after them fit a 
   await page.goto("/sign-up");
   await page.getByLabel("בייביסיטר", { exact: true }).check();
   await send(page);
-  await expect(page.getByText("חסר שם משפחה.")).toBeVisible();
+  await expect(page.getByText("חסר שם משפחה")).toBeVisible();
   await fits();
   await fillBabysitter(page, newEmail("window", info), { day: "17", month: "5", year: "2000" });
   await send(page);
@@ -175,7 +175,7 @@ test("AC1.5 wrong details are named without asking to confirm", async ({ page },
   await fillParent(page, newEmail("unsure", info));
   await page.getByLabel("שם פרטי").fill("");
   await send(page);
-  await expect(page.getByLabel("שם פרטי")).toHaveAccessibleDescription("חסר שם פרטי.");
+  await expect(page.getByLabel("שם פרטי")).toHaveAccessibleDescription("חסר שם פרטי");
   await expect(page.getByRole("dialog")).toBeHidden();
 });
 

@@ -9,7 +9,7 @@ const unique = (name: string) => name + Array.from({ length: 5 }, () => "אבג�
 test("AC3.4 missing details are named next to their fields, and the search does not run", async ({ page }, info) => {
   await newParent(page, info);
   await search(page);
-  const missing = { עיר: "חסרה עיר.", חודש: "חסר חודש.", יום: "חסר יום.", משעה: "חסרה שעת התחלה.", "עד שעה": "חסרה שעת סיום." };
+  const missing = { עיר: "חסרה עיר", חודש: "חסר חודש", יום: "חסר יום", משעה: "חסרה שעת התחלה", "עד שעה": "חסרה שעת סיום" };
   for (const [name, message] of Object.entries(missing)) {
     await expect(field(page, name), name).toHaveAccessibleDescription(message);
     await expect(page.getByText(`${name} *`, { exact: true })).toBeVisible();
@@ -124,10 +124,10 @@ test("AC3.4 AC3.10 an address with details that cannot be searched explains it",
   await newParent(page, info);
   const good = { city: "holon", day: nextMonthDay(10), start: "20:00", end: "23:00" };
   const cases = [
-    { wrong: { start: "20:15" }, problem: "חסרה שעת התחלה." },
+    { wrong: { start: "20:15" }, problem: "חסרה שעת התחלה" },
     { wrong: { day: "2020-01-01" }, problem: "היום הזה כבר עבר." },
-    { wrong: { city: "eilat" }, problem: "חסרה עיר." },
-    { wrong: { end: "" }, problem: "חסרה שעת סיום." },
+    { wrong: { city: "eilat" }, problem: "חסרה עיר" },
+    { wrong: { end: "" }, problem: "חסרה שעת סיום" },
   ];
   for (const { wrong, problem } of cases) {
     await page.goto(`/search/results?${new URLSearchParams({ ...good, ...wrong })}`);
@@ -212,7 +212,7 @@ test("AC5.1 the search screens fit a phone without scrolling sideways", async ({
   await freeSitter(info, { name, rate: 300, day: 18 });
   await newParent(page, info);
   await search(page);
-  await expect(page.getByText("חסרה עיר.")).toBeVisible();
+  await expect(page.getByText("חסרה עיר")).toBeVisible();
   await fits("messages");
   await pick(page, "עיר", "חולון");
   await pick(page, "שכונה", "אחרת");

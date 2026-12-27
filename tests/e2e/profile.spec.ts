@@ -52,10 +52,10 @@ test("AC2.1 missing details are named next to their fields, and what was typed s
   await newSitter(page, info);
   await page.getByLabel("שנות ניסיון").fill("61");
   await save(page);
-  await expect(page.getByRole("group", { name: "ערים שאליהן אני מגיעה" })).toHaveAccessibleDescription("חסרה לפחות עיר אחת.");
-  await expect(page.getByLabel("שנות ניסיון")).toHaveAccessibleDescription("חסרות שנות ניסיון: מספר שלם בין 0 ל-60.");
-  await expect(page.getByLabel("₪ לשעה")).toHaveAccessibleDescription("חסר מחיר לשעה: מספר שלם בין 1 ל-300.");
-  await expect(page.getByLabel("תיאור קצר")).toHaveAccessibleDescription("חסר תיאור קצר.");
+  await expect(page.getByRole("group", { name: "ערים שאליהן אני מגיעה" })).toHaveAccessibleDescription("חסרה לפחות עיר אחת");
+  await expect(page.getByLabel("שנות ניסיון")).toHaveAccessibleDescription("חסרות שנות ניסיון: מספר שלם בין 0 ל-60");
+  await expect(page.getByLabel("₪ לשעה")).toHaveAccessibleDescription("חסר מחיר לשעה: מספר שלם בין 1 ל-300");
+  await expect(page.getByLabel("תיאור קצר")).toHaveAccessibleDescription("חסר תיאור קצר");
   await expect(page.getByLabel("שנות ניסיון")).toHaveValue("61");
   await page.reload();
   await expect(page.getByLabel("שנות ניסיון")).toHaveValue("");
@@ -148,7 +148,7 @@ test("AC5.1 the profile fits a phone without scrolling sideways", async ({ page 
   };
   await newSitter(page, info);
   await save(page);
-  await expect(page.getByText("חסר תיאור קצר.")).toBeVisible();
+  await expect(page.getByText("חסר תיאור קצר")).toBeVisible();
   await fits();
   await fillProfile(page);
   await addCity(page, "ראשון לציון");
