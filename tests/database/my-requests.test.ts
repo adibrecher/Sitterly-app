@@ -40,6 +40,11 @@ async function sent(details: Details = {}): Promise<string> {
   return (await mine(dana))[0].id;
 }
 
+async function hoursOf(id: string): Promise<[string, string]> {
+  const row = (await must(admin.from("requests").select("starts_at, ends_at").eq("id", id).single()))!;
+  return [row.starts_at, row.ends_at];
+}
+
 const savedFor = async (person: Person) => (await must(admin.from("requests").select("*").eq("sitter_id", person.id)))!;
 
 describe("AC4.1 sending a request", () => {
@@ -147,6 +152,16 @@ describe("AC4.14 a parent cancels a request that is still pending", () => {
     expect([await statusOf(accepted), await statusOf(declined), await statusOf(late)]).toEqual(["accepted", "declined", "pending"]);
   });
 
+  test("AC4.14 a request that is no longer available can be cancelled, so that it cannot come back", async () => {
+    const locked = await sent();
+    const booking = await newRequest(gil, sitter, ...(await hoursOf(locked)));
+    await must(accept(sitter, booking));
+    expect((await mine(dana))[0].state).toBe("unavailable");
+    await must(cancel(dana, locked));
+    await must(sitter.client.rpc("cancel_booking", { request_id: booking }));
+    expect((await accept(sitter, locked)).error?.message).toBe("request_already_answered");
+  });
+
   test("AC4.14 accepting and cancelling at the same moment: exactly one of them happens", async () => {
     // Repeated, because the two actions must meet at the right moment.
     for (let i = 1; i <= 20; i++) {
@@ -180,7 +195,13 @@ describe("what a parent sees in My requests", () => {
     ]);
     expect(request).toMatchObject({ first_name: "Noa", badge_shape: "heart", badge_color: "green", area: "holon", state: "pending" });
     await must(decline(sitter, id));
-    expect(JSON.stringify(await mine(dana))).not.toMatch(/Invented|0500000071|2000-01-01/);
+    await must(cancel(dana, await sent()));
+    await newRequest(dana, sitter, at(-1, 17), at(-1, 20));
+    await newRequest(dana, sitter, at(9, 17), at(9, 20));
+    await must(accept(sitter, await sent()));
+    const all = await mine(dana);
+    expect(all.map(({ state }) => state).sort()).toEqual(["accepted", "cancelled", "declined", "expired", "unavailable"]);
+    expect(JSON.stringify(all)).not.toMatch(/Invented|0500000071|2000-01-01/);
   });
 
   test("AC4.7 a pending request whose start time has passed is expired", async () => {

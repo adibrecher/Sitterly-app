@@ -45,7 +45,7 @@ test("AC4.1 AC4.4 a parent sends a request with a note, and sees it waiting, wit
   const { name } = await sitterAndParent(page, info, 20);
   const sent: Promise<string>[] = [];
   page.on("response", (response) => {
-    if (response.url().startsWith("http://localhost:3000/")) sent.push(response.text().catch(() => ""));
+    if (/^http:\/\/localhost:3000\/(search|requests)/.test(response.url())) sent.push(response.text().catch(() => ""));
   });
   await openProfile(page, name, 20);
   const main = page.getByRole("main");
@@ -67,8 +67,11 @@ test("AC4.1 AC4.4 a parent sends a request with a note, and sees it waiting, wit
   // The badge, as in the results.
   await expect(request.locator("svg path")).toHaveCSS("fill", "rgb(207, 228, 241)");
 
+  // The whole screen again, because the body of an answer that moves to another screen cannot always be read.
+  sent.push((await page.reload())!.text());
   const everything = (await Promise.all(sent)).join("\n");
-  expect(everything).toContain(name);
+  // Only the answer with the requests has the note, so that answer was read too.
+  for (const shown of [name, "שני ילדים."]) expect(everything).toContain(shown);
   for (const hidden of ["0500000003", "Hidden-name", "2001-02-03"]) expect(everything).not.toContain(hidden);
 });
 
@@ -117,6 +120,10 @@ test("AC4.14 cancelling asks first, and then the request is cancelled for both s
   await expect(cancelButton(page, name)).toHaveCount(0);
   const { data } = await sitter.from("requests").select("status").single();
   expect(data).toEqual({ status: "cancelled" });
+  // The message that it was sent does not come back.
+  await page.reload();
+  await expect(card(page, name)).toContainText("בוטלה");
+  await expect(page.getByText("הבקשה נשלחה.")).toHaveCount(0);
 });
 
 test("AC4.14 if there was an answer a moment earlier, nothing is cancelled and the parent is told", async ({ page }, info) => {
@@ -149,10 +156,15 @@ test("AC4.3 AC4.13 a decline, a cancelled booking and deleted hours are shown in
   await expect(card(page, cancelled)).toContainText(`ההזמנה בוטלה על ידי ${cancelled}.`);
   await expect(card(page, gone)).toContainText("כבר לא זמינה");
   await expect(card(page, gone)).toContainText("השעות האלה כבר לא פנויות.");
-  await expect(page.getByRole("button", { name: "ביטול הבקשה" })).toHaveCount(0);
+  for (const name of [declined, cancelled]) await expect(cancelButton(page, name)).toHaveCount(0);
   // Newest first.
   const names = await page.getByRole("main").getByRole("listitem").getByRole("heading").allTextContents();
   expect(names).toEqual([gone, cancelled, declined]);
+
+  // AC4.14: this one is still pending, and could come back if the hours do.
+  await cancelButton(page, gone).click();
+  await confirm(page).click();
+  await expect(card(page, gone)).toContainText("הבקשה בוטלה על ידך לפני שהתקבלה תשובה.");
 });
 
 test("AC5.2 a parent without requests is told so, and the bar moves between the screens", async ({ page }, info) => {
