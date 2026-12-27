@@ -8,7 +8,7 @@ One main action per screen, plain Hebrew, large buttons, phone first. After ever
 ## Hebrew text on the screens
 - The word for a babysitter is "בייביסיטר" on every screen, not "שמרטפית". Parents can write either word in the AI search.
 - Each sentence is on its own line: after a full stop, the next sentence starts on a new line.
-- A message next to a field that says what is missing has no full stop at the end, for example "חסר שם פרטי" (changed by the owner on 2026-12-27).
+- A message that starts with "חסר" (missing) has no full stop at the end, for example "חסר שם פרטי" (changed by the owner on 2026-12-27).
 
 ## Flow
 Square boxes are screens, numbered as in the table below. Rounded boxes are results, not screens.
