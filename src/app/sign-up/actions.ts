@@ -17,6 +17,14 @@ export async function signUp(_previous: SignUpState, formData: FormData): Promis
   delete values.password;
   const check = checkSignUp(form, israelToday());
   if (!check.ok) return { errors: check.errors, values };
+  // The window asks before the form is sent. This is for a form that was sent without it.
+  if (form.confirmed !== "yes") {
+    return {
+      errors: {},
+      problem: "החשבון עוד לא נוצר.\nיש להקליד שוב את הסיסמה וללחוץ על יצירת חשבון.",
+      values,
+    };
+  }
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signUp({

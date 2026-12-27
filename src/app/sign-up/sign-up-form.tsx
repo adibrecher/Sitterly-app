@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
-import { checkSignUp, israelToday } from "@/lib/sign-up";
+import { checkSignUp } from "@/lib/sign-up";
 import { signUp, type SignUpState } from "./actions";
 import styles from "../form.module.css";
 
@@ -32,31 +32,34 @@ function Field(props: { name: string; label: string; type?: string; state: SignU
   );
 }
 
-export function SignUpForm({ thisYear }: { thisYear: number }) {
+export function SignUpForm({ today }: { today: string }) {
   const [state, action, pending] = useActionState(signUp, { errors: {}, values: {} });
   const [role, setRole] = useState(state.values.role ?? "");
-  const years = Array.from({ length: 70 }, (_, i) => thisYear - 14 - i);
-  const formRef = useRef<HTMLFormElement>(null);
+  const years = Array.from({ length: 70 }, (_, i) => Number(today.slice(0, 4)) - 14 - i);
   const windowRef = useRef<HTMLDialogElement>(null);
-  const confirmed = useRef(false);
+  const backRef = useRef<HTMLButtonElement>(null);
   const birthError = state.errors.birth_date;
 
   return (
     // The key resets the fields to the values the server sent back after each attempt.
     <form
-      ref={formRef}
       key={JSON.stringify(state)}
       action={action}
       className={styles.form}
       noValidate
       onSubmit={(event) => {
+        const { submitter } = event.nativeEvent as SubmitEvent;
+        if ((submitter as HTMLButtonElement | null)?.name === "confirmed") {
+          windowRef.current?.close();
+          return;
+        }
         // Asks only when the details are valid. Otherwise the server names what to fix.
         const details = Object.fromEntries([...new FormData(event.currentTarget)].map(([key, value]) => [key, String(value)]));
-        if (!confirmed.current && checkSignUp(details, israelToday()).ok) {
+        if (checkSignUp(details, today).ok) {
           event.preventDefault();
           windowRef.current?.showModal();
+          backRef.current?.focus(); // so that pressing Enter twice does not confirm
         }
-        confirmed.current = false;
       }}
     >
       <fieldset
@@ -166,7 +169,7 @@ export function SignUpForm({ thisYear }: { thisYear: number }) {
       )}
 
       <button type="submit" className={styles.primary} disabled={pending}>
-        יצירת חשבון
+        {pending ? "יוצרים חשבון..." : "יצירת חשבון"}
       </button>
       <p className={styles.other}>
         כבר יש לך חשבון? <Link href="/sign-in">להתחברות</Link>
@@ -179,18 +182,10 @@ export function SignUpForm({ thisYear }: { thisYear: number }) {
             ? "אחרי יצירת החשבון אי אפשר לשנות את השם, שם המשפחה ותאריך הלידה."
             : "אחרי יצירת החשבון אי אפשר לשנות את השם."}
         </p>
-        <button
-          type="button"
-          className={styles.primary}
-          onClick={() => {
-            confirmed.current = true;
-            windowRef.current?.close();
-            formRef.current?.requestSubmit();
-          }}
-        >
+        <button type="submit" name="confirmed" value="yes" className={styles.primary}>
           כן, ליצור חשבון
         </button>
-        <button type="button" className={styles.secondary} onClick={() => windowRef.current?.close()}>
+        <button ref={backRef} type="button" className={styles.secondary} onClick={() => windowRef.current?.close()}>
           חזרה לתיקון
         </button>
       </dialog>
