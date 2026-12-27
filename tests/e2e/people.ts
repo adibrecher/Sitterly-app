@@ -103,3 +103,6 @@ export async function freeSitter(info: TestInfo, details: { name: string; rate: 
   );
   return client;
 }
+
+/** A first name that no other test uses, because all of them use the same database. */
+export const unique = (name: string) => name + Array.from({ length: 5 }, () => "אבגדהוזחטיכלמנס"[Math.floor(Math.random() * 15)]).join("");
