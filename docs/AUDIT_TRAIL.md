@@ -374,7 +374,8 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - The `reviewer` agent found one thing that must be fixed: only the browser knew about the confirmation, so a form sent before the page was ready created the account without asking. Now the server refuses it too and says that the account was not created. Tests were written first; two failed. Also done from its suggestions: going back has the focus, so pressing Enter twice does not confirm; the button says "יוצרים חשבון..." while it works; more is checked in the tests. Left for the owner to decide: the window does not say that the role cannot be changed either. These fixes were not reviewed again.
   - Results: `npm run test:unit` 49 passed, `npm run test:db` 62 passed, `npm run test:e2e` 73 passed and 3 skipped (checks for phone width only); lint and type check passed.
 - Failures, limitations and open risks: the error screen and the 10-second limit have no automated test. The new texts on the screen were written by the agent.
-- Owner review: pending
+- Owner review: accepted with the changes above; the owner approved merging pull request 9 into `main` (`aff8654`), after the checks on GitHub passed.
+- Online database: the database job [applied](https://github.com/adibrecher/Sitterly-app/actions/runs/52072757365) `20261226150000_sitter_profile.sql`.
 
 ## 2026-12-26: the babysitter's free hours
 - Intent and why: the second part of the profile plan the owner approved.
@@ -395,6 +396,6 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - A day that passed while the screen was open is no longer called missing. The keyboard keeps its place after deleting. In Safari a list should now close when another is opened; the tests run only in Chromium, so this was not checked.
   - The plan item in `PRD.md` was ticked too early. The tick was removed until the owner approves the merge.
   - A second review found nothing that must be fixed, and six suggestions. Done: choosing with the space key does not open the list again (not checked in Firefox), a refused addition is told above the form and leads to the first field to fix, and an hour that happens twice when summer time ends means the second one, with a test. A "ביטול" button, which was not in the plan, closes the form without adding. `DESIGN.md` links the new screenshots. Left as a known limit: a month that ended while the screen was open is called missing until the page is loaded again. These changes were not reviewed again.
-  - Final results: `npm run test:unit` 60 passed, `npm run test:db` 77 passed, `npm run test:e2e` 86 passed and 4 skipped (checks for phone width only); lint and type check passed.
+  - Final results: `npm run test:unit` 60 passed, `npm run test:db` 77 passed, `npm run test:e2e` 86 passed and 4 skipped (checks for phone width only); lint and type check passed. After the changes to sign-up and the profile were added: 60, 77, and 94 passed with 4 skipped.
 - Failures, limitations and open risks: accepting a request does not check yet that the free hours still exist (AC4.13); that comes with requests. The words that the screen shows for a booked hour and for the summer-time hour have no automated test. The new texts were written by the agent.
 - Owner review: pending
