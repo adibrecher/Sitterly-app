@@ -147,9 +147,12 @@ describe("AC4.14 a parent cancels a request that is still pending", () => {
     const declined = await sent({ start: "18:00", end: "19:00" });
     await must(decline(sitter, declined));
     for (const id of [accepted, declined]) expect((await cancel(dana, id)).error?.message).toBe("request_already_answered");
+    // Also when the booking was cancelled since: it was the booking, not this request, that was cancelled.
+    await must(sitter.client.rpc("cancel_booking", { request_id: accepted }));
+    expect((await cancel(dana, accepted)).error?.message).toBe("request_already_answered");
     const late = await newRequest(dana, sitter, at(-1, 17), at(-1, 20));
     expect((await cancel(dana, late)).error?.message).toBe("request_expired");
-    expect([await statusOf(accepted), await statusOf(declined), await statusOf(late)]).toEqual(["accepted", "declined", "pending"]);
+    expect([await statusOf(accepted), await statusOf(declined), await statusOf(late)]).toEqual(["cancelled", "declined", "pending"]);
   });
 
   test("AC4.14 a request that is no longer available can be cancelled, so that it cannot come back", async () => {

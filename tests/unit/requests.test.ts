@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { checkNote, explain, type MyRequest, stateNames } from "@/lib/requests";
+import { canCancel, checkNote, explain, type MyRequest, type RequestState, stateNames } from "@/lib/requests";
 
 const request: MyRequest = {
   id: "1", state: "pending", first_name: "ליאור", badge_shape: "star", badge_color: "pink", area: "holon",
@@ -22,6 +22,13 @@ describe("every state is written in words", () => {
       pending: "ממתינה לתשובה", accepted: "מאושרת", declined: "נדחתה",
       expired: "פג תוקף", unavailable: "כבר לא זמינה", cancelled: "בוטלה",
     });
+  });
+
+  test("AC4.7 AC4.14 what each state explains, and which requests can be cancelled", () => {
+    const states = Object.keys(stateNames) as RequestState[];
+    expect(states.filter((state) => canCancel({ ...request, state }))).toEqual(["pending", "unavailable"]);
+    expect(explain({ ...request, state: "expired" })).toBe("לא ניתנה תשובה עד שעת ההתחלה.");
+    expect(explain({ ...request, state: "declined" })).toBe("אפשר לשלוח בקשה אחרת דרך החיפוש.");
   });
 
   test("AC4.14 a cancelled request says who cancelled it, and whether it was a booking", () => {
