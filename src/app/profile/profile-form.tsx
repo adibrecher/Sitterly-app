@@ -135,12 +135,15 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
       <fieldset
         className={styles.group}
         aria-labelledby="cities-label"
-        aria-describedby={citiesMissing ? "cities-error" : undefined}
+        aria-describedby={citiesMissing ? "cities-note cities-error" : "cities-note"}
       >
         <legend id="cities-label">
-          ערים שמתאימות לי
+          עיר לעבודה
           <Required />
         </legend>
+        <p id="cities-note" className={`${screen.note} ${styles.citiesNote}`}>
+          ניתן לבחור יותר מאחת
+        </p>
         <div className={styles.cities}>
           {chosen.map((id) => (
             <span key={id} className={styles.city}>
