@@ -27,6 +27,9 @@ export const stateNames: Record<RequestState, string> = {
   cancelled: "בוטלה",
 };
 
+/** The states of a request that is still pending. One that is no longer available can come back (AC4.10). */
+export const canCancel = ({ state }: MyRequest) => state === "pending" || state === "unavailable";
+
 const another = "אפשר לשלוח בקשה אחרת דרך החיפוש.";
 
 /** What the state means for the parent, with each sentence on its own line. */

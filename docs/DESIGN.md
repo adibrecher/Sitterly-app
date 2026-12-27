@@ -69,7 +69,7 @@ Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with 
 
 **Not built yet (2026-12-27):** the sentence box in S3, and the phone number, call button and cancel button of an accepted booking in S6. S3 has a sign-out button at the bottom. The bar at the bottom stays in sight on all the parent's screens.
 
-The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. The two sketches of S6 were added on 2026-12-27. After seeing them, the owner added the button that cancels a waiting request, and chose its size and place: the size of "Cancel booking", at the start of the row, where the call button is on an accepted booking.
+The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. The two sketches of S6 were added on 2026-12-27. After seeing them, the owner added the button that cancels a waiting request, and chose its size and place: the size of "Cancel booking", at the start of the row, where the call button is on an accepted booking. As built, a request that is no longer available has this button too, which the sketch does not show: such a request can come back (AC4.10).
 
 Earlier color and style options are in the Git history, and the reasons are in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
 

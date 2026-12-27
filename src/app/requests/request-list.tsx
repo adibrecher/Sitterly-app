@@ -2,7 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { cityName } from "@/lib/cities";
-import { explain, type MyRequest, stateNames } from "@/lib/requests";
+import { canCancel, explain, type MyRequest, stateNames } from "@/lib/requests";
 import { rangeParts } from "@/lib/times";
 import { NameBadge } from "../name-badge";
 import { orTell } from "../or-tell";
@@ -21,6 +21,11 @@ export function RequestList({ requests, justSent }: { requests: MyRequest[]; jus
   const windowRef = useRef<HTMLDialogElement>(null);
   const backRef = useRef<HTMLButtonElement>(null);
   const messageRef = useRef<HTMLDivElement>(null);
+
+  // So that reloading the screen does not say again that the request was sent.
+  useEffect(() => {
+    if (justSent) window.history.replaceState(null, "", "/requests");
+  }, [justSent]);
 
   // The button that was pressed may be gone, so the keyboard continues from the message.
   const first = useRef(state);
@@ -61,7 +66,7 @@ export function RequestList({ requests, justSent }: { requests: MyRequest[]; jus
               {explanation && (
                 <p className={`${styles.lines} ${request.state === "pending" ? styles.soft : ""}`}>{explanation}</p>
               )}
-              {request.state === "pending" && (
+              {canCancel(request) && (
                 <div className={styles.buttons}>
                   <button
                     type="button"
