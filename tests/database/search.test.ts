@@ -188,6 +188,12 @@ describe("AC3.9 the neighborhood changes only the order", () => {
     for (const nobody of [null, "", " ", "-", "אגרובנק"]) expect(await found(sitters, { near: nobody })).toEqual(byRate);
   });
 
+  test("AC3.9 a saved name that is only a hyphen does not put her first when no neighborhood is given", async () => {
+    const sly = await newSitter("Sly", { rate: 300, neighborhoods: near("-") });
+    await must(addHours(sly, day(3), "18:00", "23:00"));
+    for (const nobody of [null, "", "-"]) expect(await found([...sitters, sly], { near: nobody })).toEqual([...byRate, "Sly"]);
+  });
+
   test("AC3.9 names match apart from spaces and hyphens, and a spelling difference does not match", async () => {
     for (const same of ["קרייתשרת", " קריית  שרת ", "קריית-שרת", "קריית־שרת"]) {
       expect(await found(sitters, { near: same }), same).toEqual(marked);
@@ -210,6 +216,19 @@ describe("AC3.4 AC3.10 a search that cannot run", () => {
     }
     expect((await parent.client.rpc("search_sitters", { ...whole, in_city: null })).error?.message).toBe("city_missing");
     expect((await search(parent, { city: "eilat" })).error).not.toBeNull();
+  });
+
+  test("AC3.1 AC3.4 a date without an end, which would match everyone, is refused", async () => {
+    const sitter = await newSitter("Noa");
+    await must(addHours(sitter, day(3), "18:00", "23:00"));
+    for (const on of ["infinity", "-infinity"]) {
+      expect((await search(parent, { on })).error?.message, on).toBe("hours_invalid");
+    }
+  });
+
+  test("AC3.4 an hour that is skipped when summer time starts is refused", async () => {
+    // On Friday 24 March 2034, 02:00 in Israel becomes 03:00.
+    expect((await search(parent, { on: "2034-03-24", start: "02:30", end: "05:00" })).error?.message).toBe("hour_does_not_exist");
   });
 
   test("AC3.10 hours that are not on a half hour, or are identical, are refused", async () => {
