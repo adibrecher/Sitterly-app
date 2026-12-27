@@ -1,6 +1,6 @@
 # Specification: Sitterly
 
-**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-24. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-27. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
 
 ## 1. Goal and reason
 Let a parent find a babysitter who is free for specific hours, ask them, and get an answer. The result is only useful if "free" is true, and only safe if phone numbers stay private until both sides agree. When two choices conflict, prefer correct availability and privacy over convenience.
@@ -12,6 +12,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC1.2** If a field is missing or invalid, or the box is not ticked, no account is created and the message names the field to fix.
 - **AC1.3** The role cannot be changed after sign-up. A parent cannot open babysitter screens or perform babysitter actions, and the reverse, even by calling the server directly.
 - **AC1.4** A babysitter also gives her last name and date of birth at sign-up. If the date makes her younger than 18, no account is created and the message says why. The app does not verify that the date is true. Neither detail can be changed after the account is created.
+- **AC1.5** When all the details are valid, and before the account is created, a window says which details cannot be changed later, and asks to confirm them: the first name, and for a babysitter also her last name and date of birth. Only confirming creates the account. Going back closes the window, creates nothing and keeps what was filled in.
 
 ### C2 Babysitter profile
 - **AC2.1** A babysitter can save one or more cities she can travel to (from the list, D3; at least one is required), years of experience (whole number, 0 to 60), description (up to 300 characters) and hourly rate (whole shekels, 1 to 300).
@@ -20,9 +21,9 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC2.4** Free hours containing an accepted booking cannot be deleted.
 - **AC2.5** A babysitter appears in search only after the profile is complete.
 - **AC2.6** The babysitter's own profile screen (S7) shows the first name, last name and age from sign-up. They cannot be edited there.
-- **AC2.7** A babysitter can also mark any number of neighborhoods in each of her cities, from the fixed list ([NEIGHBORHOODS.md](NEIGHBORHOODS.md)) or by choosing "other" and typing a name. This is optional: a profile without neighborhoods is still complete and appears in search. Neighborhoods affect only the order of results (AC3.9) and are never shown to parents.
+- **AC2.7** A babysitter can also mark any number of neighborhoods in each of her cities, from the fixed list ([NEIGHBORHOODS.md](NEIGHBORHOODS.md)) or by choosing "other" and typing a name. She marks them under each city, and removing a city removes its neighborhoods too. This is optional: a profile without neighborhoods is still complete and appears in search. Neighborhoods affect only the order of results (AC3.9) and are never shown to parents.
 - **AC2.8** Required profile fields are marked with an asterisk: cities, years of experience, description and hourly rate. Until all of them are saved, a babysitter can use only her profile screen; opening any other screen brings her back to it, also when she signs in again. Afterwards, signing in opens *Requests received* (S8).
-- **AC2.9** On her profile screen a babysitter chooses a badge: one of three shapes (circle, rectangle, cloud) and one of three colors (pink, light blue, green). It is not a required field: without a choice, the badge is a pink circle. She can change it at any time. Parents see her first name inside the badge in the results (S4) and on her profile (S5).
+- **AC2.9** On her profile screen a babysitter chooses a badge: one of three shapes (star, cloud, heart) and one of three colors (pink, light blue, green). It is not a required field: without a choice, the badge is a pink star. She can change it at any time. Parents see her first name inside the badge in the results (S4) and on her profile (S5).
 
 ### C3 Search
 - **AC3.1** Given an area, date and hours, results are exactly the babysitters who chose that city and have one block of free hours covering the whole request (D4) and no accepted booking that overlaps it.
@@ -74,15 +75,17 @@ Every test has the criterion number in its name. The test column is filled in wh
 
 | Criterion | Kind of test | Test |
 |---|---|---|
-| AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` (until S3 and S7 exist, both roles land on a temporary screen) |
-| AC1.3 | database, browser | `tests/database/sign-up.test.ts` (the browser part comes with the screens of each role) |
+| AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` (until S3 exists, a parent lands on a temporary screen) |
+| AC1.3 | database, browser | `tests/database/sign-up.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` (the profile screen so far; the rest comes with the other screens) |
 | AC1.4 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
-| AC2.1 | unit, database | |
+| AC1.5 | browser | `tests/e2e/sign-up.spec.ts` |
+| AC2.1 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` |
 | AC2.2, AC2.3 | unit, database | |
 | AC2.4, AC2.5 | database | |
-| AC2.6, AC2.8 | database, browser | |
-| AC2.7 | unit, database | |
-| AC2.9 | database, browser | |
+| AC2.6 | unit (age), browser | `tests/unit/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` (AC1.4 in `tests/database/sign-up.test.ts` checks that the details cannot be changed) |
+| AC2.8 | database, browser | `tests/e2e/profile.spec.ts` (browser part only; the database part comes with requests. Until S8 exists, she stays on her profile also after saving) |
+| AC2.7 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/unit/cities.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` |
+| AC2.9 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` (what parents see comes with S4 and S5) |
 | AC3.1 | database, broken on purpose | |
 | AC3.2 | unit (order and age), database (privacy), browser (fields shown, and nothing private in the server's answer) | |
 | AC3.3 | browser | |
@@ -104,8 +107,8 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.11 | database, browser | |
 | AC4.12 | database, browser | `tests/database/phone-privacy.test.ts` (database part only) |
 | AC4.13 | database, browser | |
-| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts` (welcome, sign-up and sign-in so far) |
-| AC5.2 | browser, owner's walk-through | |
+| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts` (welcome, sign-up, sign-in and profile so far) |
+| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts` (the profile so far) |
 
 ### AI evaluation set
 **Why the sentences are in Hebrew:** parents will write to the app in Hebrew, so the AI has to be tested on real Hebrew. Only the Hebrew sentence is sent to the AI. The English translation is there for the reader.

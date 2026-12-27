@@ -1,0 +1,288 @@
+.header {
+  padding: 1.5rem;
+  border-radius: 0 0 2.25rem 2.25rem;
+  background: var(--pink);
+}
+
+.header h1,
+.header p {
+  max-width: 25rem;
+  margin: 0 auto;
+}
+
+.header h1 {
+  font-size: 1.875rem;
+  font-weight: 600;
+}
+
+.main {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 2.5rem;
+}
+
+.card {
+  margin-bottom: 1.125rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid #e6d6c6;
+  border-radius: 1.75rem;
+  background: #fff;
+}
+
+.card p,
+.explain,
+.saved,
+.neighborhoods p {
+  margin: 0;
+}
+
+.name {
+  overflow-wrap: anywhere;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.note {
+  color: #6e5a50;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.required {
+  color: #a2333a;
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.shapes {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.shapes label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  padding: 0.5rem 0.25rem 0.625rem;
+  border: 2px solid #e6d6c6;
+  border-radius: 1.375rem;
+  background: #fff;
+}
+
+.shapes label > span:first-child {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.shapes label:has(input:checked) {
+  border-color: #8c3f50;
+  font-weight: 600;
+}
+
+.shapeName {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.shapeName input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: #8c3f50;
+}
+
+.colors {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.colors label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+}
+
+.colors input {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0.3125rem;
+  border-radius: 50%;
+  appearance: none;
+}
+
+.colors input:checked {
+  outline: 2px solid #8c3f50;
+  outline-offset: 3px;
+}
+
+.colors input:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.pink {
+  background: #efb3c0;
+}
+
+.blue {
+  background: #a5cee6;
+}
+
+.green {
+  background: #a8cfac;
+}
+
+.cities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.city {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline-start: 1rem;
+  border-radius: 1.375rem;
+  background: var(--pink);
+}
+
+.city button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.375rem;
+  cursor: pointer;
+}
+
+.add,
+.cityList button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px solid var(--pink-strong);
+  border-radius: 1.625rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cityList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid #e6d6c6;
+  border-radius: 1.375rem;
+  background: #fff;
+}
+
+.cityList button {
+  border: 1px solid #a58e80;
+  font-weight: 400;
+}
+
+.group > p {
+  margin-top: 0.5rem;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 0.625rem;
+}
+
+.description {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--pink);
+  border-radius: 1rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.description[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.neighborhoods {
+  padding: 0 1rem;
+  border: 2px solid var(--pink);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.neighborhoods summary {
+  padding: 0.75rem 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.neighborhoods > div:last-child {
+  padding-bottom: 1rem;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.names label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+}
+
+.names input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: #8c3f50;
+}
+
+.saved {
+  color: #2e6b34;
+  font-weight: 500;
+}
+
+.saved:empty {
+  margin-top: -1.125rem;
+}
+
+.signOut {
+  margin-top: 1.125rem;
+}
+
+.signOut button {
+  width: 100%;
+}
