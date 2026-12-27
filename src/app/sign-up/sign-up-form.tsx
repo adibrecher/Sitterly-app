@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
+import { checkSignUp } from "@/lib/sign-up";
 import { signUp, type SignUpState } from "./actions";
 import styles from "../form.module.css";
 
@@ -31,15 +32,36 @@ function Field(props: { name: string; label: string; type?: string; state: SignU
   );
 }
 
-export function SignUpForm({ thisYear }: { thisYear: number }) {
+export function SignUpForm({ today }: { today: string }) {
   const [state, action, pending] = useActionState(signUp, { errors: {}, values: {} });
   const [role, setRole] = useState(state.values.role ?? "");
-  const years = Array.from({ length: 70 }, (_, i) => thisYear - 14 - i);
+  const years = Array.from({ length: 70 }, (_, i) => Number(today.slice(0, 4)) - 14 - i);
+  const windowRef = useRef<HTMLDialogElement>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
   const birthError = state.errors.birth_date;
 
   return (
     // The key resets the fields to the values the server sent back after each attempt.
-    <form key={JSON.stringify(state)} action={action} className={styles.form} noValidate>
+    <form
+      key={JSON.stringify(state)}
+      action={action}
+      className={styles.form}
+      noValidate
+      onSubmit={(event) => {
+        const { submitter } = event.nativeEvent as SubmitEvent;
+        if ((submitter as HTMLButtonElement | null)?.name === "confirmed") {
+          windowRef.current?.close();
+          return;
+        }
+        // Asks only when the details are valid. Otherwise the server names what to fix.
+        const details = Object.fromEntries([...new FormData(event.currentTarget)].map(([key, value]) => [key, String(value)]));
+        if (checkSignUp(details, today).ok) {
+          event.preventDefault();
+          windowRef.current?.showModal();
+          backRef.current?.focus(); // so that pressing Enter twice does not confirm
+        }
+      }}
+    >
       <fieldset
         className={styles.choice}
         aria-describedby={state.errors.role ? "role-error" : undefined}
@@ -147,11 +169,26 @@ export function SignUpForm({ thisYear }: { thisYear: number }) {
       )}
 
       <button type="submit" className={styles.primary} disabled={pending}>
-        יצירת חשבון
+        {pending ? "יוצרים חשבון..." : "יצירת חשבון"}
       </button>
       <p className={styles.other}>
         כבר יש לך חשבון? <Link href="/sign-in">להתחברות</Link>
       </p>
+
+      <dialog ref={windowRef} className={styles.window} aria-labelledby="confirm-title" aria-describedby="confirm-text">
+        <h2 id="confirm-title">הפרטים נכונים?</h2>
+        <p id="confirm-text">
+          {role === "babysitter"
+            ? "אחרי יצירת החשבון אי אפשר לשנות את השם, שם המשפחה ותאריך הלידה."
+            : "אחרי יצירת החשבון אי אפשר לשנות את השם."}
+        </p>
+        <button type="submit" name="confirmed" value="yes" className={styles.primary}>
+          כן, ליצור חשבון
+        </button>
+        <button ref={backRef} type="button" className={styles.secondary} onClick={() => windowRef.current?.close()}>
+          חזרה לתיקון
+        </button>
+      </dialog>
     </form>
   );
 }

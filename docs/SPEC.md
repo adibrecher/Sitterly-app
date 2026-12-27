@@ -1,6 +1,6 @@
 # Specification: Sitterly
 
-**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-26. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-27. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
 
 ## 1. Goal and reason
 Let a parent find a babysitter who is free for specific hours, ask them, and get an answer. The result is only useful if "free" is true, and only safe if phone numbers stay private until both sides agree. When two choices conflict, prefer correct availability and privacy over convenience.
@@ -12,6 +12,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC1.2** If a field is missing or invalid, or the box is not ticked, no account is created and the message names the field to fix.
 - **AC1.3** The role cannot be changed after sign-up. A parent cannot open babysitter screens or perform babysitter actions, and the reverse, even by calling the server directly.
 - **AC1.4** A babysitter also gives her last name and date of birth at sign-up. If the date makes her younger than 18, no account is created and the message says why. The app does not verify that the date is true. Neither detail can be changed after the account is created.
+- **AC1.5** When all the details are valid, and before the account is created, a window says which details cannot be changed later, and asks to confirm them: the first name, and for a babysitter also her last name and date of birth. Only confirming creates the account. Going back closes the window, creates nothing and keeps what was filled in.
 
 ### C2 Babysitter profile
 - **AC2.1** A babysitter can save one or more cities she can travel to (from the list, D3; at least one is required), years of experience (whole number, 0 to 60), description (up to 300 characters) and hourly rate (whole shekels, 1 to 300).
@@ -77,6 +78,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` (until S3 exists, a parent lands on a temporary screen) |
 | AC1.3 | database, browser | `tests/database/sign-up.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/database/free-hours.test.ts`, `tests/e2e/profile.spec.ts` (the profile screen so far; the rest comes with the other screens) |
 | AC1.4 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
+| AC1.5 | browser | `tests/e2e/sign-up.spec.ts` |
 | AC2.1 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` |
 | AC2.2, AC2.3 | unit, database, browser | `tests/unit/times.test.ts`, `tests/database/free-hours.test.ts`, `tests/e2e/free-hours.spec.ts` |
 | AC2.4 | database | `tests/database/free-hours.test.ts` |
