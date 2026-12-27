@@ -52,7 +52,7 @@ test("AC2.1 missing details are named next to their fields, and what was typed s
   await newSitter(page, info);
   await page.getByLabel("שנות ניסיון").fill("61");
   await save(page);
-  await expect(page.getByRole("group", { name: "ערים שמתאימות לי" })).toHaveAccessibleDescription("חסרה לפחות עיר אחת");
+  await expect(page.getByRole("group", { name: "עיר לעבודה * (ניתן לבחור יותר מאחת)" })).toHaveAccessibleDescription("חסרה לפחות עיר אחת");
   await expect(page.getByLabel("שנות ניסיון")).toHaveAccessibleDescription("חסרות שנות ניסיון: מספר שלם בין 0 ל-60");
   await expect(page.getByLabel("₪ לשעה")).toHaveAccessibleDescription("חסר מחיר לשעה: מספר שלם בין 1 ל-300");
   await expect(page.getByLabel("תיאור קצר")).toHaveAccessibleDescription("חסר תיאור קצר");
@@ -89,7 +89,8 @@ test("AC2.7 neighborhoods are marked for each city, and removing the city remove
 
 test("AC2.8 required fields are marked, and until they are saved every screen leads to the profile", async ({ page }, info) => {
   const email = await newSitter(page, info);
-  for (const label of ["ערים שמתאימות לי", "שנות ניסיון", "₪ לשעה", "תיאור קצר"]) {
+  await expect(page.getByText("עיר לעבודה * (ניתן לבחור יותר מאחת)", { exact: true })).toBeVisible();
+  for (const label of ["שנות ניסיון", "₪ לשעה", "תיאור קצר"]) {
     await expect(page.getByText(`${label} *`, { exact: true })).toBeVisible();
   }
   for (const path of ["/", "/search", "/search/results", "/sign-up", "/sign-in"]) {
