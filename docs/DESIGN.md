@@ -8,7 +8,7 @@ One main action per screen, plain Hebrew, large buttons, phone first. After ever
 ## Hebrew text on the screens
 - The word for a babysitter is "בייביסיטר" on every screen, not "שמרטפית". Parents can write either word in the AI search.
 - Each sentence is on its own line: after a full stop, the next sentence starts on a new line.
-- Texts fit babysitters of any gender: "גיל 22" and not "בת 22", "נמצאו 3 התאמות" and not "3 בייביסיטרים פנויות" (after the owner's remark on 2026-12-27). The Hebrew sketches still use the feminine form.
+- Texts fit babysitters of any gender: "גיל 22" and not "בת 22", "נמצאו 3 התאמות" and not "3 בייביסיטרים פנויות" (after the owner's remark on 2026-12-27). The sketches still show the earlier wording.
 - A message that starts with "חסר" (missing) has no full stop at the end, for example "חסר שם פרטי" (changed by the owner on 2026-12-27).
 
 ## Flow

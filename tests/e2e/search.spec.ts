@@ -50,6 +50,7 @@ test("AC3.1 AC3.2 AC2.9 a parent finds who is free, opens the profile, and gets 
   await page.getByRole("link", { name: `לפרופיל של ${dear}` }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(`הפרופיל של ${dear}`);
   const main = page.getByRole("main");
+  await expect(main.getByRole("term")).toHaveText(["ערים", "גיל", "ניסיון", "לשעה"]);
   await expect(cloud).toHaveCSS("fill", "rgb(207, 228, 241)");
   await expect(cloud).toHaveAttribute("d", /^M28 75/);
   for (const text of ["60 ₪", "3 שנים", "חולון, בת ים", "סטודנטית לחינוך."]) await expect(main).toContainText(text);
