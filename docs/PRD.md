@@ -1,6 +1,6 @@
 # Product requirements: Sitterly
 
-**Status:** APPROVED by the owner on 2026-12-22. Framing is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md); exact behavior is in [SPEC.md](SPEC.md).
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-27. Framing is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md); exact behavior is in [SPEC.md](SPEC.md).
 
 ## Core scenario (the demo)
 A parent needs someone tomorrow evening from 20:00 to 23:00. They search, see who is free, open a profile and send a request. The babysitter accepts. Both now see each other's phone number and continue by phone.
@@ -13,7 +13,7 @@ Only these four are built. Anything else needs the owner's approval.
 | C1 | Sign-up | Email and password, choosing parent or babysitter, first name, phone, 18+ declaration; a babysitter also gives her last name and date of birth |
 | C2 | Babysitter profile | One or more cities, optional neighborhoods, years of experience, short description, hourly rate, name badge, free hours |
 | C3 | Search | By area, date and hours, with an optional neighborhood that affects only the order of results; last, also by a free Hebrew sentence using AI |
-| C4 | Booking request | One date and hours; accept or decline; phones shown to both after acceptance; either side can cancel an accepted booking, and the other side sees a notice inside the app (added in D6) |
+| C4 | Booking request | One date and hours; accept or decline; phones shown to both after acceptance; either side can cancel an accepted booking, and the other side sees a notice inside the app; the parent can cancel a request that is still waiting (both added in D6) |
 
 Quality requirements: Hebrew and right to left, works on a phone and a computer, clear loading, empty and error messages, labels on all fields, no paid services.
 
@@ -27,7 +27,7 @@ The last column is filled in only where the owner changed the draft. Decisions c
 | D3 | What is an "area"? | One city from the fixed list of ten in [ARCHITECTURE.md](ARCHITECTURE.md) | Easy to search and for AI to match; no addresses stored | A babysitter chooses one or more cities, and optional neighborhoods were added (2026-12-22) |
 | D4 | Is the free time required to cover the whole request? | Yes, full cover only | Clear results, no partial matches to explain | |
 | D5 | What happens to other requests for the same hours after one is accepted? | They stay visible but can no longer be accepted; the parent sees "no longer available" | Prevents double booking without silent changes | |
-| D6 | Can an accepted booking be cancelled in the app? | Not in this version; the sides call each other | Keeps scope small. Known limitation: the hours stay closed | Changed (2026-12-22). Either side can cancel at once, without the other's approval; the other side sees a notice inside the app |
+| D6 | Can an accepted booking be cancelled in the app? | Not in this version; the sides call each other | Keeps scope small. Known limitation: the hours stay closed | Changed (2026-12-22). Either side can cancel at once, without the other's approval; the other side sees a notice inside the app. Added (2026-12-27): the parent can also cancel a request that was not answered yet, so that the babysitter does not answer one that is no longer needed |
 | D7 | Is the stack in ARCHITECTURE.md accepted? | Yes | Free, and few parts to maintain | |
 | D8 | Should the app be deployed online? | Yes, after everything else is finished; the demo can also run locally | Course material does not state it is required | |
 

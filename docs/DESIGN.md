@@ -37,6 +37,7 @@ flowchart TD
     S8 --> S7
   end
   S5 -.->|New request appears| S8
+  S6 -->|Parent cancels while waiting| R4(["Cancelled: the babysitter<br/>cannot answer it"])
   S8 -->|Accept| R1(["Booked: phone numbers<br/>shown in S6 and S8"])
   S8 -->|Decline| R2(["Declined: shown in S6"])
   R1 -->|Either side cancels| R3(["Cancelled: hours free again<br/>Other side sees a notice"])
@@ -49,12 +50,12 @@ flowchart TD
 | S2 | Sign up / sign in | Parent or babysitter choice; a babysitter is also asked for last name and date of birth | Create account | Error next to the field; email already used; a window that asks to confirm the details that cannot be changed later |
 | S3 | Search (parent) | Sentence box, with the regular form below | Search | AI working; AI unavailable; details missing |
 | S4 | Results (parent) | The search in words, then babysitter cards | Open profile | Loading; no results; connection error |
-| S5 | Babysitter profile (parent) | Name, cities, experience, rate, requested hours | Send request | Hours just taken; request already sent |
-| S6 | My requests (parent) | Newest first, status in words | Call or cancel, once accepted | No requests; declined; expired; no longer available; cancelled |
+| S5 | Babysitter profile (parent) | Name, cities, experience, rate, requested hours, an optional note | Send request | Hours just taken; request already sent |
+| S6 | My requests (parent) | Newest first, status in words | Cancel, while waiting; call or cancel, once accepted | No requests; declined; expired; no longer available; cancelled |
 | S7 | My profile and free hours (babysitter) | First name, last name and age from sign-up, badge shape and color, profile details with required fields marked by an asterisk, then upcoming free hours | Save | Required details missing, other screens locked; overlapping hours; hours with a booking |
 | S8 | Requests received (babysitter) | Waiting requests first | Accept; cancel, once accepted | No requests; hours already booked; expired; cancelled |
 
-A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept asks for confirmation, because it shares the phone numbers and the babysitter's last name. Cancel also asks for confirmation, because it takes effect immediately and cannot be undone.
+A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept asks for confirmation, because it shares the phone numbers and the babysitter's last name. Cancel also asks for confirmation, for a waiting request and for an accepted booking, because it takes effect immediately and cannot be undone.
 
 **Cancellation notice:** the next time the other side opens the app, a message appears over any screen, for example "ההזמנה ל-24.12, 20:00-23:00, בוטלה" ("The booking for 24.12, 20:00-23:00, was cancelled"), with one button to close it.
 
@@ -68,7 +69,9 @@ Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with 
 
 **Not built yet (2026-12-27):** the sentence box in S3, sending a request in S5, and the bar with "My requests" at the bottom. Each appears together with what it leads to. Until then S3 has a sign-out button at the bottom.
 
-The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. Earlier color and style options are in the Git history, and the reasons are in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
+The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. The two sketches of S6 were added on 2026-12-27. After seeing them, the owner added the button that cancels a waiting request, and chose its size and place: the size of "Cancel booking", at the start of the row, where the call button is on an accepted booking.
+
+Earlier color and style options are in the Git history, and the reasons are in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
 
 Style: background `#FAF5EF`, leading pink `#F6D5DC` and `#EFB3C0`, dark brown text `#43302A`, Fredoka font, round corners.
 
@@ -79,3 +82,7 @@ Style: background `#FAF5EF`, leading pink `#F6D5DC` and `#EFB3C0`, dark brown te
 | S3 Choosing a month | S3 Choosing a day | S3 Choosing a time |
 |---|---|---|
 | ![S3 month](sketches/S3-choose-month.png) | ![S3 day](sketches/S3-choose-day.png) | ![S3 time](sketches/S3-choose-time.png) |
+
+| S6 My requests | S6 The other states |
+|---|---|
+| ![S6](sketches/S6-my-requests.png) | ![S6 other states](sketches/S6-more-states.png) |
