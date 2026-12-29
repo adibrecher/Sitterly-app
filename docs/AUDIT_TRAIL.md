@@ -464,3 +464,14 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Owner review: accepted with the changes above; the owner approved merging pull request 12 into `main` (`4c73d2f`), on the condition that all the checks on GitHub passed, and they did.
 - Online database: the database job [applied](https://github.com/adibrecher/Sitterly-app/actions/runs/52494150465) `20261227160000_send_requests.sql`.
 - After the merge: the owner agreed to update the current stage in `CLAUDE.md` to booking requests.
+
+## 2026-12-29: a parent's last name
+- Intent and why: while looking at the sketches of the babysitter's requests screen, the owner asked whether the babysitter sees the parent's last name. Parents did not give one. The agent suggested adding it, because a babysitter goes to the home of someone she does not know, and the owner asked to add it now. The agent first planned it as a required field; the owner decided that it is optional for a parent.
+- Specification / acceptance criteria: AC1.1, AC1.4, AC1.5, AC4.4 and AC4.12 were changed.
+- Commit before the run (SHA and message): `c05887f` "Log the merge of pull request 12, and name booking requests as the current stage".
+- Plan, and who approved it: the owner asked for the field and decided that it is optional.
+- Actions, changed files, branch: a new migration, `src/lib/sign-up.ts`, the sign-up form, tests and documents, on `claude/project-thread-87xqz9`.
+- Decisions, alternatives and reasons:
+  - The last name is kept with the phone number, so the rule that opens a phone after acceptance opens it too. No new access rule was needed.
+  - The field says "לא חובה" on a line below it, like the note field. The confirm window names the last name only when one was filled in.
+  - The database refuses an empty or non-text last name from a parent, as it does for a babysitter; the screen sends none when the field is empty.
