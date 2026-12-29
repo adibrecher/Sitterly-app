@@ -68,6 +68,7 @@ export function ProfileScreen(props: {
             profile={profile}
             answer={answer}
             pending={pending}
+            action={action}
             onChange={() => setChanged(true)}
             onSave={(details) => {
               setChanged(false);

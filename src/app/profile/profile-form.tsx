@@ -17,6 +17,8 @@ export function ProfileForm(props: {
   profile: SitterProfile | null;
   answer: ProfileState;
   pending: boolean;
+  /** Used only when save is pressed before the page is ready. After that, `onSave` is. */
+  action: (details: FormData) => void;
   onChange: () => void;
   onSave: (details: FormData) => void;
   onCancel: () => void;
@@ -80,6 +82,9 @@ export function ProfileForm(props: {
       ref={formRef}
       className={form.form}
       noValidate
+      action={props.action}
+      // React empties a form after its action. What was typed stays.
+      onReset={(event) => event.preventDefault()}
       // Sent by hand, because React empties a form after its action and she would lose what she typed.
       onSubmit={(event) => {
         event.preventDefault();
