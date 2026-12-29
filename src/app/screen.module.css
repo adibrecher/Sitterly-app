@@ -3,6 +3,7 @@
   padding: 1.5rem;
   border-radius: 0 0 2.25rem 2.25rem;
   background: var(--pink);
+  overflow-wrap: anywhere; /* a long name without spaces (AC5.1) */
 }
 
 .header h1,
@@ -20,6 +21,7 @@
   max-width: 28rem;
   margin: 0 auto;
   padding: 1.25rem 1.5rem 2.5rem;
+  overflow-wrap: anywhere;
 }
 
 .note {

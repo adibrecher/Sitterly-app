@@ -166,6 +166,7 @@
   border-radius: 1.75rem;
   background: #fff;
   color: inherit;
+  overflow-wrap: anywhere;
 }
 
 .window::backdrop {

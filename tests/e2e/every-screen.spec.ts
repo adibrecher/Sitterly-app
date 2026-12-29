@@ -53,7 +53,7 @@ test("AC5.1 a very long name without spaces does not make any screen scroll side
     to_sitter: sitterId, in_city: "holon", on_day: nextMonthDay(day), start_time: "20:00", end_time: "23:00", new_note: null,
   }));
 
-  const query = new URLSearchParams({ city: "holon", month: String(Number(nextMonthDay(day).slice(5, 7))), day: nextMonthDay(day), start: "20:00", end: "23:00" });
+  const query = new URLSearchParams({ city: "holon", day: nextMonthDay(day), start: "20:00", end: "23:00" });
   await signIn(page, sitterEmail);
   await expect(page.getByRole("button", { name: "אישור" })).toBeVisible();
   await expectFits(page, "S8, waiting");
