@@ -1,3 +1,5 @@
+"use server";
+
 import { createClient } from "@/lib/supabase/server";
 
 /** Whether the other side cancelled a booking that the user's list has not shown yet (AC4.11). */

@@ -9,7 +9,7 @@ export async function SitterScreens(props: { current: keyof typeof screens; chil
   // The list itself shows what is new, so it needs no dot (AC4.11).
   const dot = !props.hidden && props.current !== "/received" && (await hasUnseenCancellations());
   return (
-    <ScreensBar screens={screens} current={props.current} hidden={props.hidden} dot={dot ? "/received" : undefined}>
+    <ScreensBar screens={screens} current={props.current} hidden={props.hidden} list="/received" dot={dot}>
       {props.children}
     </ScreensBar>
   );

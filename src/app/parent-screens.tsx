@@ -12,7 +12,7 @@ export async function ParentScreens(props: {
   // The list itself shows what is new, so it needs no dot (AC4.11).
   const dot = props.current !== "/requests" && (await hasUnseenCancellations());
   return (
-    <ScreensBar screens={screens} current={props.current} dot={dot ? "/requests" : undefined}>
+    <ScreensBar screens={screens} current={props.current} list="/requests" dot={dot}>
       {props.children}
     </ScreensBar>
   );

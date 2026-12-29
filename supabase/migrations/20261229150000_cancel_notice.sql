@@ -113,7 +113,9 @@ create function public.unseen_cancellations() returns integer
 language sql stable security definer set search_path = ''
 as $$
   select count(*)::integer from public.requests r
-  where public.cancelled_new(r)
+  where auth.uid() in (r.parent_id, r.sitter_id) -- so that only the caller's requests are read
+    and r.status = 'cancelled'
+    and public.cancelled_new(r)
     and not (r.parent_id = auth.uid() and r.hidden_by_parent)
     and not (r.sitter_id = auth.uid() and r.hidden_by_sitter);
 $$;

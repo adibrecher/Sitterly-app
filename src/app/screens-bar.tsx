@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BarDot } from "./bar-dot";
 import styles from "./parent-screens.module.css";
 
 /** Screens of one side, with a bar at the bottom that moves between them. */
@@ -8,8 +9,10 @@ export function ScreensBar(props: {
   current: string;
   children: ReactNode;
   hidden?: boolean;
-  /** The screen that has something new for the user, marked with a dot (AC4.11). */
-  dot?: string;
+  /** The list of requests, which gets a dot when the other side cancelled a booking (AC4.11). */
+  list: string;
+  /** Whether that dot shows when the bar is drawn. */
+  dot: boolean;
 }) {
   return (
     <div className={styles.screens}>
@@ -24,11 +27,7 @@ export function ScreensBar(props: {
                   aria-current={path === props.current ? "page" : undefined}
                 >
                   {name}
-                  {path === props.dot && (
-                    <span className={styles.dot}>
-                      <span className={styles.unseen}>, יש ביטול חדש</span>
-                    </span>
-                  )}
+                  {path === props.list && path !== props.current && <BarDot initial={props.dot} />}
                 </Link>
               </li>
             ))}
