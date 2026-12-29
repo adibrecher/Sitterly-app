@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { createClient } from "@supabase/supabase-js";
 import { inject } from "vitest";
-import { admin, at, must, newRequest, signIn } from "./people";
+import { admin, at, makeFree, must, newRequest, signIn } from "./people";
 
 const { url, publicKey } = inject("database");
 const options = { auth: { persistSession: false, autoRefreshToken: false } };
@@ -184,6 +184,7 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
     const asker = await signIn("Dana", "parent", "0500000031");
     const sitter = await signIn("Noa", "babysitter", "0500000032", "Invented");
     const id = await newRequest(asker, sitter, at(3, 17), at(3, 20));
+    await makeFree(sitter, at(3, 17), at(3, 20));
     await must(sitter.client.rpc("accept_request", { request_id: id }));
     expect(await must(asker.client.from("birth_dates").select("*"))).toEqual([]);
   });

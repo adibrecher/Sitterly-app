@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, test } from "vitest";
-import { admin, at, must, newRequest, type Person, signIn, visitor } from "./people";
+import { admin, at, makeFree, must, newRequest, type Person, signIn, visitor } from "./people";
 
 let parent: Person;
 let sitter: Person;
@@ -9,6 +9,8 @@ beforeAll(async () => {
   parent = await signIn("Dana", "parent", "0500000001", "Of-the-parent");
   sitter = await signIn("Noa", "babysitter", "0500000002", "Of-the-sitter");
   stranger = await signIn("Gil", "parent", "0500000003", "Of-the-stranger");
+  // Free hours that cover every request of these tests, since accepting checks them (AC4.13).
+  for (const person of [sitter]) await makeFree(person, at(-3, 0), at(40, 0));
 });
 
 beforeEach(async () => {

@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, test } from "vitest";
-import { addHours, admin, at, day, must, newRequest, newSitter, type Person, signIn, statusOf, visitor } from "./people";
+import { addHours, admin, at, day, makeFree, must, newRequest, newSitter, type Person, signIn, statusOf, visitor } from "./people";
 
 let dana: Person;
 let gil: Person;
@@ -169,6 +169,7 @@ describe("AC4.14 a parent cancels a request that is still pending", () => {
     // Repeated, because the two actions must meet at the right moment.
     for (let i = 1; i <= 20; i++) {
       const id = await newRequest(dana, sitter, at(i, 17), at(i, 20));
+      await makeFree(sitter, at(i, 17), at(i, 20));
       const [cancelled, accepted] = await Promise.all([cancel(dana, id), accept(sitter, id)]);
       const errors = [cancelled.error?.message, accepted.error?.message];
       expect(errors.filter((error) => error === undefined)).toHaveLength(1);
@@ -194,7 +195,7 @@ describe("what a parent sees in My requests", () => {
     const [request] = await mine(dana);
     expect(Object.keys(request).sort()).toEqual([
       "area", "badge_color", "badge_shape", "cancelled_before_answer", "cancelled_by_me",
-      "ends_at", "first_name", "id", "note", "starts_at", "state",
+      "ends_at", "first_name", "id", "note", "sitter_id", "starts_at", "state",
     ]);
     expect(request).toMatchObject({ first_name: "Noa", badge_shape: "heart", badge_color: "green", area: "holon", state: "pending" });
     await must(decline(sitter, id));
