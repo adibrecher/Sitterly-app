@@ -32,6 +32,8 @@ The browser tests need the local database. If it is off, say so and stop; do not
 
 After two failed attempts at the same fix, stop and report what you learned.
 
+When a test that is not part of your change fails, run it alone up to five times, on your commit and on the commit before you started. Report how often it failed on each, and do not look for the cause.
+
 ## Not allowed
 If the task needs one of these, stop and explain it in the summary.
 - Inventing a text, a design or an ability, or choosing between two wordings.
