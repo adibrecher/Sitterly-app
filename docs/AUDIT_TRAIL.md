@@ -531,3 +531,10 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Review: the `reviewer` agent found nothing that must be fixed. From its suggestions, the limits above were added. Left for the owner: PRD.md still says to drop the deployment first if time is short.
 - Owner review: pending
 - Merge: the owner said yes on 2026-12-29, after the GitHub checks passed on `2356c4e`. Pull request 16 was merged as `02a811b`, and Vercel deployed it by itself in under a minute. Checked on the live site after it: the server answers from Frankfurt (`x-vercel-id: iad1::fra1::...`), the welcome, sign-up and sign-in pages open at 360 pixels with no error in the browser, a visitor who opens the search is sent to sign in, and a wrong password gets the message of a wrong password, so the site reaches the database. Signing up and searching online are still to be tried.
+
+## 2026-12-29: an agent that tries to break the app
+- Intent and why: the owner asked for a second review agent, after a slide in a course lesson. The `reviewer` agent reads the code of a change; this one uses the running app and tries to break its rules.
+- Specification / acceptance criteria: none changed. It attacks the criteria in SPEC.md.
+- Commit before the run (SHA and message): `02a811b` "Merge pull request #16 from adibrecher/claude/project-thread-kn90zc".
+- Plan, and who approved it: the agent proposed where it lives, that it reads SPEC.md and not a separate rules file, that it attacks a local copy and not the live site, and that it runs at the end of each stage and before submission. The owner asked which rules it covers, how it knows them and what a local copy means, and then said to build it.
+- Actions, changed files, branch: `.claude/agents/breaker.md`, a new step in the `merge-pack` skill, and a line in CLAUDE.md and in README.md, on `claude/project-thread-cr7rew`.
