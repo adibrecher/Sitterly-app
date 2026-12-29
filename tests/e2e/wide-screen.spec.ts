@@ -26,8 +26,13 @@ async function expectMenuOnTop(page: Page) {
   await expectBeside(menu(page), signOut(page)); // the only one in sight
 }
 
+/** Checks that nothing is cut at the narrowest computer width either. */
 async function expectNoSideways(page: Page) {
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  const { width, height } = page.viewportSize()!;
+  for (const one of [1024, width]) {
+    await page.setViewportSize({ width: one, height });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  }
 }
 
 test.beforeEach(({}, info) => {
@@ -111,8 +116,19 @@ test("AC5.3 the babysitter's screens use the width of a computer", async ({ page
   await page.setViewportSize({ width: 1280, height: 500 });
   await page.getByLabel("תיאור קצר").scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 600);
-  const [bar, save] = [await box(menu(page)), await box(page.getByRole("button", { name: "שמירה" }))];
-  expect(save.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  const save = page.getByRole("button", { name: "שמירה" });
+  const bar = await box(menu(page).locator("../..")); // the whole bar, not only the menu in it
+  expect((await box(save)).y).toBeGreaterThanOrEqual(bar.y + bar.height);
+
+  // A field that is behind that row moves out of it when the keyboard reaches it.
+  const field = page.getByLabel("שנות ניסיון");
+  const row = save.locator("..");
+  await field.evaluate((input) => window.scrollBy({ top: input.getBoundingClientRect().top - 95, behavior: "instant" }));
+  expect((await box(field)).y).toBeLessThan((await box(row)).y + (await box(row)).height);
+  await page.getByLabel("₪ לשעה").evaluate((input: HTMLElement) => input.focus({ preventScroll: true }));
+  await page.keyboard.press("Shift+Tab");
+  await expect(field).toBeFocused();
+  expect((await box(field)).y).toBeGreaterThanOrEqual((await box(row)).y + (await box(row)).height);
 });
 
 test("AC5.3 the first profile has no menu yet, and still has one sign-out button", async ({ page }, info) => {
