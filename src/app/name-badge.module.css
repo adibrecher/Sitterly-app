@@ -86,7 +86,7 @@
   font-size: 1.125rem;
 }
 
-/* Both names, each on its own line. A name that is still too long is cut with dots. */
+/* Both names, each starting a line. She sees them only here, so a long name continues on the next line and is never cut. */
 .both {
   position: relative;
   max-width: 72%;
@@ -97,9 +97,7 @@
 
 .both span {
   display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .smaller {
