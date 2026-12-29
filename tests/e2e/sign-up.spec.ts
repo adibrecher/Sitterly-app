@@ -25,6 +25,14 @@ test("AC1.4 a parent may give a last name, and only a babysitter is asked for a 
   await expect(page.getByLabel("יום")).toBeVisible();
 });
 
+test("AC4.4 the note under the phone says who sees it, and only after acceptance", async ({ page }) => {
+  await page.goto("/sign-up");
+  await page.getByLabel("הורה", { exact: true }).check();
+  await expect(page.getByLabel("טלפון נייד")).toHaveAccessibleDescription("מספר הטלפון יוצג לבייביסיטר רק אחרי אישור הבקשה");
+  await page.getByLabel("בייביסיטר", { exact: true }).check();
+  await expect(page.getByLabel("טלפון נייד")).toHaveAccessibleDescription("מספר הטלפון יוצג להורה רק אחרי אישור הבקשה");
+});
+
 test("AC1.4 AC1.5 a parent with a last name confirms it too", async ({ page }, info) => {
   await fillParent(page, newEmail("dana-last", info));
   await page.getByLabel("שם משפחה").fill("Invented");
