@@ -156,15 +156,17 @@ test("AC4.3 AC4.13 a decline, a cancelled booking and deleted hours are shown in
   await expect(card(page, cancelled)).toContainText(`ההזמנה בוטלה על ידי ${cancelled}.`);
   await expect(card(page, gone)).toContainText("כבר לא זמינה");
   await expect(card(page, gone)).toContainText("השעות האלה כבר לא פנויות.");
-  for (const name of [declined, cancelled]) await expect(cancelButton(page, name)).toHaveCount(0);
+  for (const name of [declined, cancelled, gone]) await expect(cancelButton(page, name)).toHaveCount(0);
   // Newest first.
   const names = await page.getByRole("main").getByRole("listitem").getByRole("heading").allTextContents();
   expect(names).toEqual([gone, cancelled, declined]);
 
-  // AC4.14: this one is still pending, and could come back if the hours do.
-  await cancelButton(page, gone).click();
-  await confirm(page).click();
-  await expect(card(page, gone)).toContainText("הבקשה בוטלה על ידך לפני שהתקבלה תשובה.");
+  // AC4.14: if the hours are free again, it waits again, and can be cancelled.
+  const hours = { on_day: nextMonthDay(24), start_time: "18:00", end_time: "23:30" };
+  expect((await third.rpc("add_free_hours", hours)).error).toBeNull();
+  await page.reload();
+  await expect(card(page, gone)).toContainText("ממתינה לתשובה");
+  await expect(cancelButton(page, gone)).toBeVisible();
 });
 
 test("AC5.2 a parent without requests is told so, and the bar moves between the screens", async ({ page }, info) => {

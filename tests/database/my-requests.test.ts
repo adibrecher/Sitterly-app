@@ -155,7 +155,7 @@ describe("AC4.14 a parent cancels a request that is still pending", () => {
     expect([await statusOf(accepted), await statusOf(declined), await statusOf(late)]).toEqual(["cancelled", "declined", "pending"]);
   });
 
-  test("AC4.14 a request that is no longer available can be cancelled, so that it cannot come back", async () => {
+  test("AC4.14 a request that was locked while the parent was cancelling it is cancelled, and does not come back", async () => {
     const locked = await sent();
     const booking = await newRequest(gil, sitter, ...(await hoursOf(locked)));
     await must(accept(sitter, booking));

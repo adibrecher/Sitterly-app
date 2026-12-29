@@ -26,7 +26,7 @@ describe("every state is written in words", () => {
 
   test("AC4.7 AC4.14 what each state explains, and which requests can be cancelled", () => {
     const states = Object.keys(stateNames) as RequestState[];
-    expect(states.filter((state) => canCancel({ ...request, state }))).toEqual(["pending", "unavailable"]);
+    expect(states.filter((state) => canCancel({ ...request, state }))).toEqual(["pending"]);
     expect(explain({ ...request, state: "expired" })).toBe("לא ניתנה תשובה עד שעת ההתחלה.");
     expect(explain({ ...request, state: "declined" })).toBe("אפשר לשלוח בקשה אחרת דרך החיפוש.");
   });
