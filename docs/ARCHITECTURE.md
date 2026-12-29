@@ -9,7 +9,7 @@ This is the current plan, not a final one. The architecture and its components c
 |---|---|---|---|
 | Screens and server | Next.js with TypeScript | One project for both; types catch mistakes early | Open source |
 | Database and sign-in | Supabase (PostgreSQL) | Relational data, built-in sign-in, access rules inside the database | 500 MB, 2 active projects; [pauses after a week without activity](https://supabase.com/pricing.md) and is resumed by hand |
-| Hosting | Vercel Hobby | Simple with Next.js | [Free with monthly limits](https://vercel.com/docs/plans/hobby); meant for personal projects |
+| Hosting | Vercel Hobby, server in Frankfurt (`vercel.json`), next to the database | Simple with Next.js | [Free with monthly limits](https://vercel.com/docs/plans/hobby); meant for personal projects |
 | AI | Gemini API, a Flash-Lite model | Small task that needs low cost and a quick answer | [Free tier available](https://aistudio.google.com/docs/pricing); the quota is shown in the account |
 | Checks | ESLint, TypeScript, Vitest, Playwright, GitHub Actions | Cover rules, database and full flow | Free for public repositories |
 
@@ -98,4 +98,4 @@ Supabase pauses a free project that does not have [enough database activity in a
 Tel Aviv, Ramat Gan, Givatayim, Holon, Bat Yam, Rishon LeZion, Petah Tikva, Jerusalem, Haifa, Be'er Sheva.
 
 ## Accounts the owner will need
-GitHub, Supabase, Vercel (for the deployment at the end) and Google AI Studio. Choose free plans and do not add a payment method.
+GitHub, Supabase, Vercel (it deploys `main` after every merge, with the two public values in `.env.example`) and Google AI Studio. Choose free plans and do not add a payment method.
