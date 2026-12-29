@@ -10,7 +10,7 @@ export function orTell<State, Details = FormData>(
       return await action(previous, details);
     } catch (error) {
       unstable_rethrow(error); // a move to another screen, such as sign-in
-      return failed;
+      return { ...failed }; // a new answer each time, so that a screen can tell a second failure from the first
     }
   };
 }
