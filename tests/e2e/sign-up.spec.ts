@@ -25,6 +25,20 @@ test("AC1.4 a parent may give a last name, and only a babysitter is asked for a 
   await expect(page.getByLabel("יום")).toBeVisible();
 });
 
+test("AC1.2 every required field is marked, and the last name only for a babysitter", async ({ page }) => {
+  await page.goto("/sign-up");
+  await expect(page.getByText("שדות עם * הם חובה.")).toBeVisible();
+  const mark = (name: string) => page.locator("label, legend").filter({ hasText: name }).getByText("*", { exact: true });
+  const always = ["נרשמים בתור", "שם פרטי", "טלפון נייד", "מייל", "סיסמה", "מלאו לי 18"];
+  for (const name of always) await expect(mark(name), name).toHaveCSS("color", "rgb(162, 51, 58)");
+  await expect(mark("שם משפחה")).toHaveCount(0);
+  await page.getByLabel("בייביסיטר", { exact: true }).check();
+  for (const name of [...always, "שם משפחה", "תאריך לידה"]) await expect(mark(name), name).toBeVisible();
+  await page.getByLabel("הורה", { exact: true }).check();
+  await expect(mark("שם משפחה")).toHaveCount(0);
+  for (const name of always) await expect(mark(name), name).toBeVisible();
+});
+
 test("AC4.4 the note under the phone says who sees it, and only after acceptance", async ({ page }) => {
   await page.goto("/sign-up");
   await expect(page.getByLabel("טלפון נייד")).toHaveAccessibleDescription("");
