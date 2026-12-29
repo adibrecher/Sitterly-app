@@ -553,3 +553,4 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Specification / acceptance criteria: AC2.10 changed. The agent chose five seconds.
 - Commit before the run (SHA and message): `f2ebd0a` "Keep what was typed when save is pressed before the page is ready, and log the second review".
 - Verification: the browser test was written first and failed on both sizes. After the code, `npx playwright test profile.spec -g AC2.10` gave 14 passed; lint and type check passed.
+- Then the owner said yes to the same for "השעות נוספו." and "השעות נמחקו." (AC2.2 changed). The browser test was written first and failed on both sizes; after the code, `npx playwright test free-hours.spec` gave 25 passed, 1 skipped.
