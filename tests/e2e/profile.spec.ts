@@ -516,8 +516,12 @@ test("AC2.6 a saved profile shows both names inside the badge, in the center, an
     expect(text.x + text.width).toBeLessThanOrEqual(badge.x + badge.width);
     expect(text.y).toBeGreaterThanOrEqual(badge.y);
     expect(text.y + text.height).toBeLessThanOrEqual(badge.y + badge.height);
-    const screen = await page.evaluate(() => document.documentElement.clientWidth);
-    expect(Math.abs(badge.x + badge.width / 2 - screen / 2)).toBeLessThanOrEqual(1);
+    // On a computer her details are a card beside the free hours, and the badge is in its center (AC5.3).
+    const around =
+      info.project.name === "phone"
+        ? { x: 0, width: await page.evaluate(() => document.documentElement.clientWidth) }
+        : (await page.getByRole("region", { name: "הפרטים שלי" }).boundingBox())!;
+    expect(Math.abs(badge.x + badge.width / 2 - (around.x + around.width / 2))).toBeLessThanOrEqual(1);
   }
   const year = Number(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }).slice(0, 4));
   await expect(page.getByRole("main").locator("dl")).toHaveText(new RegExp(`גיל\\s*${year - 2000}`));
