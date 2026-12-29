@@ -1,10 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import { field, freeSitter, newParent, nextMonthDay, pick, pickTimes } from "./people";
+import { field, freeSitter, newParent, nextMonthDay, pick, pickTimes, unique } from "./people";
 
 const search = (page: Page) => page.getByRole("button", { name: "חיפוש", exact: true }).click();
 const card = (page: Page, name: string) => page.getByRole("listitem").filter({ hasText: name });
-/** A first name that no other test uses, because all of them search the same database. */
-const unique = (name: string) => name + Array.from({ length: 5 }, () => "אבגדהוזחטיכלמנס"[Math.floor(Math.random() * 15)]).join("");
 
 test("AC3.4 missing details are named next to their fields, and the search does not run", async ({ page }, info) => {
   await newParent(page, info);

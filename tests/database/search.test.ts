@@ -1,24 +1,5 @@
 import { beforeAll, describe, expect, test } from "vitest";
-import { addHours, admin, day, must, newRequest, type Person, signIn, visitor } from "./people";
-
-type Profile = { cities?: string[]; rate?: number; neighborhoods?: { city: string; name: string }[] };
-
-/** A babysitter with a complete profile, in Holon unless the test says otherwise. */
-async function newSitter(name: string, { cities = ["holon"], rate = 50, neighborhoods = [] }: Profile = {}) {
-  const sitter = await signIn(name, "babysitter", "0500000071", "Invented");
-  await must(
-    sitter.client.rpc("save_sitter_profile", {
-      new_experience_years: 3,
-      new_description: "Patient.",
-      new_hourly_rate: rate,
-      new_cities: cities,
-      new_neighborhoods: neighborhoods,
-      new_badge_shape: "heart",
-      new_badge_color: "green",
-    }),
-  );
-  return sitter;
-}
+import { addHours, admin, day, must, newRequest, newSitter, type Person, signIn, visitor } from "./people";
 
 let parent: Person;
 beforeAll(async () => {

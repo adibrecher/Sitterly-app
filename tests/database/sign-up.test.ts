@@ -186,7 +186,7 @@ describe("AC1.3 only a parent asks, and only a babysitter is asked", () => {
     for (const [asker, asked] of [[dana, gil], [noa, tal], [noa, dana]]) {
       const { error } = await admin
         .from("requests")
-        .insert({ parent_id: asker.id, sitter_id: asked.id, starts_at: at(3, 17), ends_at: at(3, 20) });
+        .insert({ parent_id: asker.id, sitter_id: asked.id, area: "holon", starts_at: at(3, 17), ends_at: at(3, 20) });
       expect(error?.message).toBe("request_roles_invalid");
     }
   });

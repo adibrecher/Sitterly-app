@@ -89,14 +89,22 @@ export function checkTimes(
   return { ok: true, day, start, end };
 }
 
+const dayText = (day: string) => `יום ${dayLabel(day)}`;
+const spanText = (start: string, end: string) => `${start} עד ${end}${end > start ? "" : " למחרת"}`;
+
 /** Hours that were chosen, for example "יום רביעי 23.12, 18:00 עד 23:30". */
 export function hoursText(day: string, start: string, end: string): string {
-  return `יום ${dayLabel(day)}, ${start} עד ${end}${end > start ? "" : " למחרת"}`;
+  return `${dayText(day)}, ${spanText(start, end)}`;
 }
 
-/** The same, for hours that are stored as moments. */
-export function rangeText(startsAt: string, endsAt: string): string {
+/** The day and the hours apart, for hours that are stored as moments. */
+export function rangeParts(startsAt: string, endsAt: string): { day: string; hours: string } {
   const start = inIsrael(new Date(startsAt));
-  const end = inIsrael(new Date(endsAt));
-  return hoursText(start.date, start.hour, end.hour);
+  return { day: dayText(start.date), hours: spanText(start.hour, inIsrael(new Date(endsAt)).hour) };
+}
+
+/** The same in one line. */
+export function rangeText(startsAt: string, endsAt: string): string {
+  const { day, hours } = rangeParts(startsAt, endsAt);
+  return `${day}, ${hours}`;
 }

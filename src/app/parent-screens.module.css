@@ -1,0 +1,55 @@
+.screens {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.screens > main {
+  width: 100%;
+  min-height: 0;
+}
+
+/* It stays in sight while the screen scrolls. */
+.bar {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid #e6d6c6;
+  background: #fff;
+}
+
+/* A field that gets the focus, or an open list, is not hidden behind the bar. */
+html:has(.bar) {
+  scroll-padding-bottom: 5rem;
+}
+
+.bar ul {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.bar li {
+  flex: 1;
+}
+
+.bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  border-radius: 1.5rem;
+  color: #6e5a50;
+  text-decoration: none;
+}
+
+.bar a[aria-current] {
+  background: var(--pink);
+  color: var(--text);
+  font-weight: 600;
+}
