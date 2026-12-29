@@ -24,8 +24,10 @@ export type Card = {
   when?: string;
   /** What accepting shares, for its window. */
   shares?: string;
-  /** What cancelling means, for its window, when it is not the parent's request. */
-  afterCancel?: string;
+  /** The parent can send a new request after cancelling, so the cancel windows say so. */
+  resend?: boolean;
+  /** The other side cancelled this booking, and the list shows it for the first time (AC4.11). */
+  isNew?: boolean;
 };
 
 type Act = (
@@ -37,10 +39,13 @@ const buttons: Record<RequestAction, { label: string; style: string }> = {
   accept: { label: "אישור", style: "accept" },
   decline: { label: "דחייה", style: "quiet" },
   cancel: { label: "ביטול הבקשה", style: "cancel" },
+  cancelBooking: { label: "ביטול ההזמנה", style: "cancel" },
   delete: { label: "מחיקה מהרשימה", style: "quiet" },
 };
 
-/** Every button asks first, because none of them can be undone (AC4.3, AC4.14, AC4.15). */
+const resend = (card: Card) => (card.resend ? "\nאפשר לשלוח בקשה חדשה." : "");
+
+/** Every button asks first, because none of them can be undone (AC4.3, AC4.9, AC4.14, AC4.15). */
 const windows: Record<
   RequestAction,
   { title: string; text: (card: Card) => string; yes: string; working: string }
@@ -62,7 +67,13 @@ const windows: Record<
   },
   cancel: {
     title: "לבטל את הבקשה?",
-    text: (card) => [card.when, card.afterCancel ?? "אי אפשר לשחזר בקשה שבוטלה.\nאפשר לשלוח בקשה חדשה."].filter(Boolean).join("\n"),
+    text: (card) => [card.when, "אי אפשר לשחזר בקשה שבוטלה." + resend(card)].filter(Boolean).join("\n"),
+    yes: "כן, לבטל",
+    working: "מבטלים...",
+  },
+  cancelBooking: {
+    title: "לבטל את ההזמנה?",
+    text: (card) => [card.when, "אי אפשר לשחזר הזמנה שבוטלה." + resend(card)].filter(Boolean).join("\n"),
     yes: "כן, לבטל",
     working: "מבטלים...",
   },
@@ -141,7 +152,8 @@ export function RequestCards(props: {
       ) : (
         <ul className={styles.requests}>
           {props.cards.map((card) => (
-            <li key={card.id}>
+            <li key={card.id} className={card.isNew ? styles.new : undefined}>
+              {card.isNew && <p className={styles.newTag}>חדש</p>}
               {card.body}
               {(card.call || card.actions.length > 0) && (
                 <div className={styles.buttons}>

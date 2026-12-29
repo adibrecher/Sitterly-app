@@ -8,6 +8,8 @@ export function ScreensBar(props: {
   current: string;
   children: ReactNode;
   hidden?: boolean;
+  /** The screen that has something new for the user, marked with a dot (AC4.11). */
+  dot?: string;
 }) {
   return (
     <div className={styles.screens}>
@@ -22,6 +24,11 @@ export function ScreensBar(props: {
                   aria-current={path === props.current ? "page" : undefined}
                 >
                   {name}
+                  {path === props.dot && (
+                    <span className={styles.dot}>
+                      <span className={styles.unseen}>, יש ביטול חדש</span>
+                    </span>
+                  )}
                 </Link>
               </li>
             ))}

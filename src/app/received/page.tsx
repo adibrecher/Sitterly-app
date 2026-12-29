@@ -4,6 +4,7 @@ import { cityName } from "@/lib/cities";
 import { requireUser } from "@/lib/current-user";
 import {
   canAnswer,
+  canCancelBooking,
   canCancelReceived,
   canDelete,
   type Contact,
@@ -18,6 +19,7 @@ import type { RequestAction } from "../request-answer";
 import { type Card, RequestCards } from "../request-cards";
 import { SitterScreens } from "../sitter-screens";
 import { actOnReceived } from "./actions";
+import { seeCancellations } from "../see-cancellations";
 import screen from "../screen.module.css";
 import styles from "../requests/requests.module.css";
 
@@ -45,6 +47,8 @@ export default async function ReceivedPage() {
       contacts.set(user_id, contact);
   }
 
+  await seeCancellations(supabase, requests);
+
   const cards: Card[] = requests.map((request) => {
     const when = rangeText(request.starts_at, request.ends_at);
     const explanation = explainReceived(request);
@@ -55,13 +59,14 @@ export default async function ReceivedPage() {
     const actions: RequestAction[] = [];
     if (canAnswer(request)) actions.push("accept", "decline");
     if (canCancelReceived(request)) actions.push("cancel");
+    if (canCancelBooking(request)) actions.push("cancelBooking");
     if (canDelete(request)) actions.push("delete");
     return {
       id: request.id,
       actions,
       call: contact && { phone: contact.phone, name: request.first_name },
       when,
-      afterCancel: "אי אפשר לשחזר בקשה שבוטלה.",
+      isNew: request.cancelled_new,
       shares: `שם המשפחה שלך יוצג ל${request.first_name}, ומספרי הטלפון יוצגו לשניכם.`,
       body: (
         <>

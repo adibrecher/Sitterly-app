@@ -4,6 +4,7 @@ import { cityName } from "@/lib/cities";
 import { requireUser } from "@/lib/current-user";
 import {
   canCancel,
+  canCancelBooking,
   canDelete,
   type Contact,
   explain,
@@ -12,11 +13,12 @@ import {
   phoneText,
   stateNames,
 } from "@/lib/requests";
-import { rangeParts } from "@/lib/times";
+import { rangeParts, rangeText } from "@/lib/times";
 import { NameBadge } from "../name-badge";
 import type { RequestAction } from "../request-answer";
 import { type Card, RequestCards } from "../request-cards";
 import { actOnRequest } from "./actions";
+import { seeCancellations } from "../see-cancellations";
 import screen from "../screen.module.css";
 import search from "../search/search.module.css";
 import styles from "./requests.module.css";
@@ -46,6 +48,7 @@ export default async function RequestsPage({
       contacts.set(user_id, contact);
   }
   const { sent } = await searchParams;
+  await seeCancellations(supabase, requests);
 
   const cards: Card[] = requests.map((request) => {
     const { day, hours } = rangeParts(request.starts_at, request.ends_at);
@@ -56,11 +59,15 @@ export default async function RequestsPage({
         : undefined;
     const actions: RequestAction[] = [];
     if (canCancel(request)) actions.push("cancel");
+    if (canCancelBooking(request)) actions.push("cancelBooking");
     if (canDelete(request)) actions.push("delete");
     return {
       id: request.id,
       actions,
       call: contact && { phone: contact.phone, name: request.first_name },
+      when: rangeText(request.starts_at, request.ends_at),
+      resend: true,
+      isNew: request.cancelled_new,
       body: (
         <>
           <div className={styles.top}>

@@ -143,3 +143,19 @@
   min-width: 100%;
   white-space: nowrap;
 }
+
+/* A booking that the other side cancelled, shown for the first time (AC4.11). */
+.requests li.new {
+  border: 3px solid #d9667f;
+  box-shadow: 0 0 0 4px var(--pink);
+}
+
+.requests .newTag {
+  width: fit-content;
+  padding: 0.125rem 0.75rem;
+  border-radius: 0.875rem;
+  background: #a8354f;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
