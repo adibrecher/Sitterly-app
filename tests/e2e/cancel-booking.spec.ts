@@ -159,3 +159,63 @@ test("AC4.11 AC4.14 a request cancelled while waiting gives the babysitter no do
   await expect(card(page, parentName)).toContainText("בוטלה");
   await expect(card(page, parentName).getByText("חדש", { exact: true })).toHaveCount(0);
 });
+
+/** The parts of a list that must be gone once the other side cancelled (AC4.12). */
+async function expectCancelled(page: Page, name: string) {
+  await expect(card(page, name)).toContainText("בוטלה");
+  await expect(card(page, name)).not.toContainText("טלפון");
+  await expect(card(page, name).getByRole("link")).toHaveCount(0);
+  await expect(card(page, name).getByText("חדש", { exact: true })).toBeVisible();
+}
+
+for (const side of ["parent", "babysitter"] as const) {
+  test(`AC4.11 AC4.12 after Back, the list of the ${side} shows a cancellation and not the phone, and marks it once`, async ({ page }, info) => {
+    const { parentName, sitterName, sitterEmail, parent, sitter } = await booking(info, side === "parent" ? 23 : 24);
+    const [email, lands, list, other, name, canceller] =
+      side === "parent"
+        ? ([parent.email, "/search", "הבקשות שלי", "חיפוש", sitterName, sitter] as const)
+        : ([sitterEmail, "/received", "בקשות שקיבלתי", "הפרופיל והשעות שלי", parentName, parent.client] as const);
+    const path = side === "parent" ? "/requests" : "/received";
+    await signIn(page, email, lands);
+    await bar(page).getByRole("link", { name: list }).click();
+    await expect(page).toHaveURL(path);
+    await expect(card(page, name)).toContainText("טלפון");
+    await bar(page).getByRole("link", { name: other }).click();
+    await expect(card(page, name)).toHaveCount(0);
+    const table = canceller.from("requests").select("id");
+    const [{ id }] = (await must(table)) as { id: string }[];
+    await must(canceller.rpc("cancel_booking", { request_id: id }));
+
+    // From the moment the list is back, the old copy with the phone is never on the screen.
+    await page.evaluate(() => {
+      const seen = window as unknown as { phoneSeen: boolean };
+      seen.phoneSeen = false;
+      new MutationObserver(() => {
+        if (document.querySelector('a[href^="tel:"]')) seen.phoneSeen = true;
+      }).observe(document.body, { childList: true, subtree: true });
+    });
+    await page.goBack();
+    await expect(page).toHaveURL(path);
+    await expectCancelled(page, name);
+    expect(await page.evaluate(() => (window as unknown as { phoneSeen: boolean }).phoneSeen)).toBe(false);
+
+    // The mark was shown once, so another Back shows the booking without it.
+    await bar(page).getByRole("link", { name: other }).click();
+    await expect(card(page, name)).toHaveCount(0);
+    await page.goBack();
+    await expect(card(page, name)).toContainText("בוטלה");
+    await expect(card(page, name).getByText("חדש", { exact: true })).toHaveCount(0);
+  });
+}
+
+test("AC4.11 AC4.12 a page that the browser kept whole asks again when it is shown", async ({ page }, info) => {
+  const { sitterName, parent, sitter } = await booking(info, 25);
+  await signIn(page, parent.email, "/search");
+  await page.goto("/requests");
+  await expect(card(page, sitterName)).toContainText("טלפון");
+  const [{ id }] = (await must(sitter.from("requests").select("id"))) as { id: string }[];
+  await must(sitter.rpc("cancel_booking", { request_id: id }));
+  // What the browser sends when Back shows a page from its memory. Playwright's browser does not keep pages.
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+  await expectCancelled(page, sitterName);
+});

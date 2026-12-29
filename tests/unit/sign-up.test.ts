@@ -29,6 +29,14 @@ describe("AC1.1 valid details become the details sent to sign-up", () => {
     });
   });
 
+  test.each(["dana@example.com", "dana.levi+sitter_1@mail.example.co.il", "d'ana@ex-ample.com", "1@a1.com"])("AC1.1 the email %s", (email) => {
+    expect(checkSignUp({ ...parent, email }, today)).toMatchObject({ ok: true, email });
+  });
+
+  test.each(["x".repeat(72), "א".repeat(36)])("AC1.1 the longest password", (password) => {
+    expect(checkSignUp({ ...parent, password }, today)).toMatchObject({ ok: true, password });
+  });
+
   test("AC1.1 a babysitter, with spaces trimmed", () => {
     const result = checkSignUp({ ...babysitter, first_name: " Noa ", last_name: " Invented " }, today);
     expect(result).toEqual({
@@ -53,6 +61,14 @@ describe("AC1.2 a missing or wrong detail names the field to fix", () => {
     ["password", { ...parent, password: "seven-c" }],
     ["password", { ...parent, password: "😀😀😀😀" }],
     ["password", { ...parent, password: "x".repeat(73) }],
+    ["password", { ...parent, password: "א".repeat(37) }],
+    ["email", { ...parent, email: "דוד@example.com" }],
+    ["email", { ...parent, email: "da,na@example.com" }],
+    ["email", { ...parent, email: "dana@exam_ple.com" }],
+    ["email", { ...parent, email: "dana@-example.com" }],
+    ["first_name", { ...parent, first_name: "\t\n" }],
+    ["first_name", { ...parent, first_name: "\u200B\u200F" }],
+    ["last_name", { ...babysitter, last_name: "\u00A0\u200B" }],
     ["role", { ...parent, role: "" }],
     ["first_name", { ...parent, first_name: "  " }],
     ["phone", { ...parent, phone: "0300000001" }],

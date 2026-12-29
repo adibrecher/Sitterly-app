@@ -61,6 +61,14 @@ describe("AC1.1 a valid sign-up creates the account", () => {
     expect(await must(admin.from("birth_dates").select("*").eq("user_id", id))).toEqual([]);
   });
 
+  test("AC1.1 a name keeps the spaces and hyphens inside it, and loses blanks around it", async () => {
+    const { client, data, error } = await signUp({ ...parent, first_name: "\tבת אל\n", last_name: "\u00A0בר-לב\u200F" });
+    expect(error).toBeNull();
+    const id = data.user!.id;
+    expect(await must(client.from("profiles").select("first_name").eq("user_id", id).single())).toEqual({ first_name: "בת אל" });
+    expect(await must(client.from("contacts").select("last_name").eq("user_id", id).single())).toEqual({ last_name: "בר-לב" });
+  });
+
   test("AC1.4 a parent may give a last name", async () => {
     const { client, data, error } = await signUp({ ...parent, last_name: " Invented " });
     expect(error).toBeNull();
@@ -90,6 +98,9 @@ describe("AC1.2 a missing or invalid detail creates no account", () => {
     ["no role", { ...parent, role: undefined }],
     ["unknown role", { ...parent, role: "admin" }],
     ["empty first name", { ...parent, first_name: "  " }],
+    ["first name of a tab and a new line", { ...parent, first_name: "\t\n" }],
+    ["first name of a non-breaking space", { ...parent, first_name: "\u00A0" }],
+    ["first name of invisible characters", { ...parent, first_name: "\u200B\u200F\uFEFF" }],
     ["first name that is not text", { ...parent, first_name: { a: 1 } }],
     ["no phone", { ...parent, phone: undefined }],
     ["phone that is not an Israeli mobile", { ...parent, phone: "0312345678" }],
@@ -138,6 +149,9 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
   const missing: [string, Details][] = [
     ["no last name", { ...babysitter, last_name: undefined }],
     ["empty last name", { ...babysitter, last_name: " " }],
+    ["last name of a new line", { ...babysitter, last_name: "\n" }],
+    ["last name of an invisible character", { ...babysitter, last_name: "\u200B" }],
+    ["a parent with a last name of a tab", { ...parent, last_name: "\t" }],
     ["no date of birth", { ...babysitter, birth_date: undefined }],
     ["a date that does not exist", { ...babysitter, birth_date: "2000-02-30" }],
     ["a parent with an empty last name", { ...parent, last_name: " " }],

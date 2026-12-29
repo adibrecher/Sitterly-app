@@ -180,3 +180,21 @@ test("AC5.1 Requests received fits a phone without scrolling sideways", async ({
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test("AC4.13 a list opened before the hours were deleted does not decline the request, and says why", async ({ page }, info) => {
+  const { sitter, id } = await signedInSitter(page, info, 18);
+  const name = unique("יואב");
+  const asker = await parent(info, name, "0500000098");
+  await send(asker, id, 18);
+  await page.goto("/received");
+  await expect(button(page, name, "דחייה")).toBeVisible();
+  const hours = (await must(sitter.from("availability").select("id"))) as { id: string }[];
+  await must(sitter.rpc("delete_free_hours", { hours_id: hours[0].id }));
+  await button(page, name, "דחייה").click();
+  await page.getByRole("dialog").getByRole("button", { name: "כן, לדחות" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText(
+    "השעות האלה כבר לא ברשימת השעות הפנויות שלך, ולכן הבקשה לא נדחתה.\nאפשר לבטל אותה.",
+  );
+  await expect(button(page, name, "ביטול הבקשה")).toBeVisible();
+  expect((await onlyRequest(asker)).state).toBe("unavailable");
+});

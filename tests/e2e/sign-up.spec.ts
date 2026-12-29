@@ -218,3 +218,10 @@ test("AC1.5 without the window, for example before the page is ready, no account
   await context.close();
   await expectNoAccount(page, email);
 });
+
+test("AC1.2 an email in Hebrew letters is named before the account is created", async ({ page }) => {
+  await fillParent(page, "דוד@example.com");
+  await send(page);
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.getByLabel("מייל")).toHaveAccessibleDescription("חסרה כתובת מייל תקינה");
+});
