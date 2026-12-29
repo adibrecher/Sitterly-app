@@ -13,7 +13,7 @@ Only these four are built. Anything else needs the owner's approval.
 | C1 | Sign-up | Email and password, choosing parent or babysitter, first name, phone, 18+ declaration, an optional last name for a parent; a babysitter also gives her last name and date of birth |
 | C2 | Babysitter profile | One or more cities, optional neighborhoods, years of experience, short description, hourly rate, name badge, free hours |
 | C3 | Search | By area, date and hours, with an optional neighborhood that affects only the order of results; last, also by a free Hebrew sentence using AI |
-| C4 | Booking request | One date and hours; accept or decline; phones shown to both after acceptance; either side can cancel an accepted booking, and the other side sees a notice inside the app; the parent can cancel a request that is still waiting (both added in D6) |
+| C4 | Booking request | One date and hours; accept or decline; phones shown to both after acceptance; either side can cancel an accepted booking, and the other side sees a notice inside the app; the parent can cancel a request that is still waiting (both added in D6); each side can delete a request that can no longer happen from its own list (added by the owner on 2026-12-29) |
 
 Quality requirements: Hebrew and right to left, works on a phone and a computer, clear loading, empty and error messages, labels on all fields, no paid services.
 
