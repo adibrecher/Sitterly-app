@@ -17,6 +17,7 @@ import {
 import { rangeText } from "@/lib/times";
 import type { RequestAction } from "../request-answer";
 import { type Card, RequestCards } from "../request-cards";
+import { newCopy } from "../new-copy";
 import { SitterScreens } from "../sitter-screens";
 import { actOnReceived } from "./actions";
 import { seeCancellations } from "../see-cancellations";
@@ -105,6 +106,7 @@ export default async function ReceivedPage() {
       </header>
       <main className={screen.main}>
         <RequestCards
+          copy={newCopy()}
           cards={cards}
           act={actOnReceived}
           path="/received"

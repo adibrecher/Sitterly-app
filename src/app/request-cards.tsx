@@ -1,6 +1,6 @@
 "use client";
 
-import { unstable_rethrow } from "next/navigation";
+import { unstable_rethrow, useRouter } from "next/navigation";
 import {
   type ReactNode,
   startTransition,
@@ -30,6 +30,9 @@ export type Card = {
   isNew?: boolean;
 };
 
+/** The copies of the lists that were already on the screen since the page was loaded. */
+const shownCopies = new Set<string>();
+
 type Act = (
   previous: ActionState,
   details: { action: RequestAction; id: string },
@@ -44,6 +47,14 @@ const buttons: Record<RequestAction, { label: string; style: string }> = {
 };
 
 const resend = (card: Card) => (card.resend ? "\nאפשר לשלוח בקשה חדשה." : "");
+
+type ListProps = {
+  cards: Card[];
+  act: Act;
+  message?: string;
+  path: string;
+  empty: ReactNode;
+};
 
 /** Every button asks first, because none of them can be undone (AC4.3, AC4.9, AC4.14, AC4.15). */
 const windows: Record<
@@ -85,14 +96,39 @@ const windows: Record<
   },
 };
 
+/**
+ * The list, only while it is what the server just sent. Back shows the copy that the browser kept, which
+ * can still have a phone after the booking was cancelled (AC4.11, AC4.12). That copy is not shown: the
+ * screen asks the server again.
+ */
+export function RequestCards(props: ListProps & { copy: string }) {
+  const { copy, ...list } = props;
+  const router = useRouter();
+  const [old, setOld] = useState(() => (shownCopies.has(copy) ? copy : null));
+
+  useEffect(() => {
+    shownCopies.add(copy);
+  }, [copy]);
+
+  useEffect(() => {
+    if (old === copy) router.refresh();
+  }, [old, copy, router]);
+
+  // The browser can also keep the whole page, as it was, and show it again.
+  useEffect(() => {
+    const shown = (event: PageTransitionEvent) => {
+      if (event.persisted) setOld(copy);
+    };
+    window.addEventListener("pageshow", shown);
+    return () => window.removeEventListener("pageshow", shown);
+  }, [copy]);
+
+  if (old === copy) return <p role="status">טוענים...</p>;
+  return <CardList {...list} />;
+}
+
 /** A list of requests whose buttons ask in a window, and then tell what happened. */
-export function RequestCards(props: {
-  cards: Card[];
-  act: Act;
-  message?: string;
-  path: string;
-  empty: ReactNode;
-}) {
+function CardList(props: ListProps) {
   const [state, action, pending] = useActionState(
     async (
       previous: ActionState,
