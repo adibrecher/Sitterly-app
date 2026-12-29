@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { type Browser, expect, type Page, test, type TestInfo } from "@playwright/test";
-import { freeSitter, newEmail, nextMonthDay, unique } from "./people";
+import { freeSitter, newEmail, nextMonthDay, pick, pickTimes, unique } from "./people";
 
 const card = (page: Page, name: string) => page.getByRole("main").getByRole("listitem").filter({ hasText: name });
 const bar = (page: Page) => page.getByRole("navigation", { name: "ניווט ראשי" });
@@ -102,6 +102,11 @@ test("AC4.9 AC4.11 the parent cancels a booking after confirming, and the babysi
 
 test("AC4.9 AC4.11 the babysitter cancels a booking after confirming, and the parent sees a dot and a mark", async ({ page, browser }, info) => {
   const { parentName, sitterName, sitterEmail, parent } = await booking(info, 21);
+  // The parent is already signed in on another phone, on the search screen.
+  const him = await otherPage(browser, info);
+  await signIn(him, parent.email, "/search");
+  await expect(dot(him)).toHaveCount(0);
+
   await signIn(page, sitterEmail, "/received");
   const booked = card(page, parentName);
   await expect(booked.getByRole("link", { name: `חיוג ל${parentName}` })).toBeVisible();
@@ -115,8 +120,11 @@ test("AC4.9 AC4.11 the babysitter cancels a booking after confirming, and the pa
   await expect(booked).toContainText("ההזמנה בוטלה על ידך.");
   await expect(dot(page)).toHaveCount(0);
 
-  const him = await otherPage(browser, info);
-  await signIn(him, parent.email, "/search");
+  // The next screen he opens has the dot, also inside search, where the bar is not drawn again.
+  await pick(him, "עיר", "חולון");
+  await pickTimes(him, "20:00", "23:00");
+  await him.getByRole("button", { name: "חיפוש" }).click();
+  await expect(him).toHaveURL(/\/search\/results/);
   await expect(dot(him)).toBeVisible();
   await bar(him).getByRole("link", { name: "הבקשות שלי" }).click();
   await expect(him).toHaveURL("/requests");
@@ -124,7 +132,11 @@ test("AC4.9 AC4.11 the babysitter cancels a booking after confirming, and the pa
   await expect(cancelled.getByText("חדש", { exact: true })).toBeVisible();
   await expect(cancelled).toContainText(`ההזמנה בוטלה על ידי ${sitterName}.`);
   await expect(dot(him)).toHaveCount(0);
-  await him.reload();
+  // Back to the results, which the browser keeps: the dot is gone there too.
+  await him.goBack();
+  await expect(him).toHaveURL(/\/search\/results/);
+  await expect(dot(him)).toHaveCount(0);
+  await him.goto("/requests");
   await expect(card(him, sitterName).getByText("חדש", { exact: true })).toHaveCount(0);
 });
 

@@ -150,6 +150,8 @@ describe("AC4.11 the other side sees a mark and a dot until the list shows the c
     expect((await received()).every(({ cancelled_new }) => !cancelled_new)).toBe(true);
     expect((await mine()).every(({ cancelled_new }) => !cancelled_new)).toBe(true);
     expect(await unseen(sitter)).toBe(0);
+    expect(await unseen(dana)).toBe(0);
+    expect(await unseen(gil)).toBe(0);
   });
 
   test("AC4.11 nothing about the mark can be written directly", async () => {
