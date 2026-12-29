@@ -114,17 +114,30 @@ export function RequestCards(props: ListProps & { copy: string }) {
     if (old === copy) router.refresh();
   }, [old, copy, router]);
 
-  // The browser can also keep the whole page, as it was, and show it again.
+  // The browser can also keep the whole page, as it was, and show it again. So the list is hidden when the
+  // page is left, and asked for again if the page returns.
+  const listRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    const left = () => {
+      if (listRef.current) listRef.current.hidden = true;
+    };
     const shown = (event: PageTransitionEvent) => {
       if (event.persisted) setOld(copy);
     };
+    window.addEventListener("pagehide", left);
     window.addEventListener("pageshow", shown);
-    return () => window.removeEventListener("pageshow", shown);
+    return () => {
+      window.removeEventListener("pagehide", left);
+      window.removeEventListener("pageshow", shown);
+    };
   }, [copy]);
 
   if (old === copy) return <p role="status">טוענים...</p>;
-  return <CardList {...list} />;
+  return (
+    <div ref={listRef}>
+      <CardList {...list} />
+    </div>
+  );
 }
 
 /** A list of requests whose buttons ask in a window, and then tell what happened. */

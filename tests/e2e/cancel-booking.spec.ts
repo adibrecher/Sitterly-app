@@ -215,7 +215,9 @@ test("AC4.11 AC4.12 a page that the browser kept whole asks again when it is sho
   await expect(card(page, sitterName)).toContainText("טלפון");
   const [{ id }] = (await must(sitter.from("requests").select("id"))) as { id: string }[];
   await must(sitter.rpc("cancel_booking", { request_id: id }));
-  // What the browser sends when Back shows a page from its memory. Playwright's browser does not keep pages.
+  // What the browser sends when a page is left, and when Back shows it from memory. Playwright's browser does not keep pages.
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
+  await expect(page.getByText("טלפון:")).toBeHidden();
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
   await expectCancelled(page, sitterName);
 });

@@ -138,7 +138,7 @@
   font-weight: 600;
 }
 
-/* A button alone may take more than its half, so that its words stay on one line. */
+/* A button alone may take more than its half, so that its words stay on one line. A very long name still breaks. */
 .buttons > :only-child {
   grid-column: 1 / -1;
   justify-self: start;
