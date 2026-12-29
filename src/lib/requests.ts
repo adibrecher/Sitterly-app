@@ -1,12 +1,14 @@
 import type { CityId } from "./cities";
 import type { BadgeColor, BadgeShape } from "./sitter-profile";
 
-export type RequestState = "pending" | "accepted" | "declined" | "expired" | "unavailable" | "cancelled";
+/** booked: another accepted booking overlaps it. The parent sees it as unavailable (AC4.13). */
+export type RequestState = "pending" | "accepted" | "declined" | "expired" | "booked" | "unavailable" | "cancelled" | "ended";
 
 /** What a parent sees about a request. The database calculates the state and sends nothing private. */
 export type MyRequest = {
   id: string;
   state: RequestState;
+  sitter_id: string;
   first_name: string;
   badge_shape: BadgeShape;
   badge_color: BadgeColor;
@@ -18,17 +20,49 @@ export type MyRequest = {
   cancelled_before_answer: boolean;
 };
 
+/** What a babysitter sees about a request she received. The database sends nothing private. */
+export type ReceivedRequest = {
+  id: string;
+  state: RequestState;
+  parent_id: string;
+  first_name: string;
+  area: CityId;
+  starts_at: string;
+  ends_at: string;
+  note: string | null;
+  cancelled_by_me: boolean;
+  cancelled_before_answer: boolean;
+};
+
+/** The other side of an accepted booking, which the rule on contacts shows only then (AC4.16). */
+export type Contact = { phone: string; last_name: string | null };
+
 export const stateNames: Record<RequestState, string> = {
   pending: "ממתינה לתשובה",
   accepted: "מאושרת",
   declined: "נדחתה",
   expired: "פג תוקף",
+  booked: "השעות כבר תפוסות",
   unavailable: "כבר לא זמינה",
   cancelled: "בוטלה",
+  ended: "הסתיימה",
 };
 
-/** Only a request that waits for an answer has a cancel button (AC4.14). */
-export const canCancel = ({ state }: MyRequest) => state === "pending";
+/** The parent can cancel a request that waits, also when it is no longer available (AC4.14). */
+export const canCancel = ({ state }: { state: RequestState }) => state === "pending" || state === "unavailable";
+
+/** Only a request that can no longer happen can be deleted from a list (AC4.15). */
+export const canDelete = ({ state }: { state: RequestState }) =>
+  state === "declined" || state === "expired" || state === "cancelled" || state === "ended";
+
+/** Only a request that waits, and is not locked, can be answered (AC4.3, AC4.13). */
+export const canAnswer = ({ state }: { state: RequestState }) => state === "pending";
+
+/** A phone number the way it is read aloud, such as 050-000-0000. */
+export const phoneText = (phone: string) => `${phone.slice(0, 3)}-${phone.slice(3, 6)}-${phone.slice(6)}`;
+
+/** The first name, and the last name when there is one. */
+export const fullName = (firstName: string, contact: Contact) => [firstName, contact.last_name].filter(Boolean).join(" ");
 
 const another = "אפשר לשלוח בקשה אחרת דרך החיפוש.";
 
@@ -39,14 +73,39 @@ export function explain(request: MyRequest): string {
       return "מספרי הטלפון יוצגו רק אחרי אישור.";
     case "accepted":
       return "";
+    case "ended":
+      return "ההזמנה הזאת כבר עברה.";
     case "declined":
       return another;
     case "expired":
       return "לא ניתנה תשובה עד שעת ההתחלה.";
+    case "booked":
     case "unavailable":
       return `השעות האלה כבר לא פנויות.\n${another}`;
     case "cancelled":
       if (request.cancelled_before_answer) return "הבקשה בוטלה על ידך לפני שהתקבלה תשובה.";
+      return request.cancelled_by_me ? "ההזמנה בוטלה על ידך." : `ההזמנה בוטלה על ידי ${request.first_name}.`;
+  }
+}
+
+/** What the state means for the babysitter, with each sentence on its own line. */
+export function explainReceived(request: ReceivedRequest): string {
+  switch (request.state) {
+    case "pending":
+      return "אישור יציג להורה את שם המשפחה שלך, ולשניכם את מספרי הטלפון.";
+    case "accepted":
+    case "declined":
+      return "";
+    case "ended":
+      return "ההזמנה הזאת כבר עברה.";
+    case "expired":
+      return "לא ניתנה תשובה עד שעת ההתחלה.";
+    case "booked":
+      return "יש לך הזמנה מאושרת בשעות האלה.";
+    case "unavailable":
+      return "השעות האלה כבר לא ברשימת השעות הפנויות שלך.";
+    case "cancelled":
+      if (request.cancelled_before_answer) return `הבקשה בוטלה על ידי ${request.first_name} לפני שהתקבלה תשובה.`;
       return request.cancelled_by_me ? "ההזמנה בוטלה על ידך." : `ההזמנה בוטלה על ידי ${request.first_name}.`;
   }
 }
