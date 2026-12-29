@@ -1,44 +1,41 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cities, cityName, type CityId } from "@/lib/cities";
 import { badgeColors, badgeShapes, type ProfileField, type SitterProfile } from "@/lib/sitter-profile";
 import { NameBadge } from "../name-badge";
-import { saveProfile, type ProfileState } from "./actions";
-import { orTell } from "../or-tell";
+import type { ProfileState } from "./actions";
 import form from "../form.module.css";
 import screen from "../screen.module.css";
 import styles from "./profile.module.css";
 
-const save = orTell<ProfileState>(saveProfile, {
-  errors: {},
-  problem: "לא הצלחנו לשמור את הפרופיל.\nאפשר לנסות שוב.",
-});
-
 const Required = () => <span className={screen.required}> *</span>;
 
-export function ProfileForm({ firstName, profile }: { firstName: string; profile: SitterProfile | null }) {
-  const [state, action, pending] = useActionState(save, { errors: {} });
+/** The fields. The first time they have a large save button; after that, a small one in the row of the title (AC2.10). */
+export function ProfileForm(props: {
+  firstName: string;
+  profile: SitterProfile | null;
+  answer: ProfileState;
+  pending: boolean;
+  onChange: () => void;
+  onSave: (details: FormData) => void;
+  onCancel: () => void;
+}) {
+  const { firstName, profile, answer: state, pending } = props;
   const [chosen, setChosen] = useState<CityId[]>(profile?.cities ?? []);
   const [listOpen, setListOpen] = useState(false);
   const [shape, setShape] = useState(profile?.badge_shape ?? "star");
   const [color, setColor] = useState(profile?.badge_color ?? "pink");
-  // The answer of the last save is hidden once something changes after it.
-  const [changed, setChanged] = useState(false);
   // Cities that were removed: added again, they start without their saved neighborhoods.
   const [removed, setRemoved] = useState<CityId[]>([]);
   // Cities that were removed since the last save: its messages about their neighborhoods no longer apply.
   const [answered, setAnswered] = useState<CityId[]>([]);
-  // A save brings a new profile. The neighborhood lists are then built again from what was saved,
-  // unless she already changed something else, or the last save was refused.
-  const [shown, setShown] = useState({ profile, version: 0 });
-  if (shown.profile !== profile) {
-    const rebuild = state.saved && !changed;
-    setShown({ profile, version: rebuild ? shown.version + 1 : shown.version });
-    if (rebuild) setRemoved([]);
-  }
   const formRef = useRef<HTMLFormElement>(null);
   const addRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  // The edit button that opened the fields is gone, so the keyboard continues from their title.
+  useEffect(() => titleRef.current?.focus(), []);
 
   // After a refused save, move to the first field to fix. It may be inside a closed list.
   useEffect(() => {
@@ -56,7 +53,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
     setRemoved([...removed, ...gone]);
     setAnswered([...answered, ...gone]);
     setListOpen(false);
-    setChanged(true);
+    props.onChange();
     // The button that was pressed is gone, so the keyboard continues from here.
     addRef.current?.focus();
   }
@@ -72,23 +69,46 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
       ? { "aria-invalid": true, "aria-describedby": `${field}-error`, "data-invalid": true }
       : undefined;
 
+  const problem = state.problem && !pending && (
+    <p role="alert" className={form.problem}>
+      {state.problem}
+    </p>
+  );
+
   return (
     <form
       ref={formRef}
       className={form.form}
       noValidate
-      action={action}
       // Sent by hand, because React empties a form after its action and she would lose what she typed.
       onSubmit={(event) => {
         event.preventDefault();
         if (pending) return;
-        const details = new FormData(event.currentTarget);
-        setChanged(false);
         setAnswered([]);
-        startTransition(() => action(details));
+        props.onSave(new FormData(event.currentTarget));
       }}
-      onChange={() => setChanged(true)}
+      onChange={props.onChange}
     >
+      {profile && (
+        <div className={`${styles.row} ${styles.editing}`}>
+          <h2 ref={titleRef} tabIndex={-1}>
+            הפרטים שלי
+          </h2>
+          <button type="button" className={styles.cancel} aria-disabled={pending} onClick={() => !pending && props.onCancel()}>
+            ביטול
+          </button>
+          <button
+            type="submit"
+            className={`${styles.small} ${styles.full}`}
+            aria-disabled={pending}
+            // The second press of a double click on edit, which was in this place.
+            onClick={(event) => event.detail > 1 && event.preventDefault()}
+          >
+            {pending ? "שומרים..." : "שמירה"}
+          </button>
+          {problem}
+        </div>
+      )}
       <p className={styles.explain}>השם הפרטי שלך יופיע להורים בתוך הסמל שייבחר.</p>
       <fieldset className={styles.group}>
         <legend>הצורה שלי</legend>
@@ -242,7 +262,7 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
             ? []
             : (profile?.neighborhoods.filter((one) => one.city === id).map((one) => one.name) ?? []);
           return (
-            <details key={`${id} ${shown.version}`} className={styles.neighborhoods}>
+            <details key={id} className={styles.neighborhoods}>
               <summary>
                 שכונות ב{name} <span className={screen.note}>(לא חובה)</span>
               </summary>
@@ -274,17 +294,14 @@ export function ProfileForm({ firstName, profile }: { firstName: string; profile
           );
         })}
 
-      {state.problem && !pending && (
-        <p role="alert" className={form.problem}>
-          {state.problem}
-        </p>
+      {!profile && (
+        <>
+          {problem}
+          <button type="submit" className={form.primary} aria-disabled={pending}>
+            {pending ? "שומרים..." : "שמירה"}
+          </button>
+        </>
       )}
-      <p role="status" className={styles.saved}>
-        {state.saved && !changed && !pending && "הפרופיל נשמר."}
-      </p>
-      <button type="submit" className={form.primary} aria-disabled={pending}>
-        {pending ? "שומרים..." : "שמירה"}
-      </button>
     </form>
   );
 }
