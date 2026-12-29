@@ -41,7 +41,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC4.1** A parent can send a request for the searched hours, with an optional note of up to 200 characters. Its status is *pending*.
 - **AC4.2** The server checks availability again when the request is sent. A parent cannot have two pending requests to the same babysitter for the same hours.
 - **AC4.3** Only the babysitter who received a pending request can accept or decline it. The babysitter cannot change an answer; an accepted booking can only be cancelled (AC4.9). The parent can cancel a request that is still pending (AC4.14).
-- **AC4.4** After acceptance, both sides see the other's phone number and last name, if the parent gave one. Before it, or after a decline, neither can obtain them in any way, including a direct call to the server or database. The sign-up form says so under the phone field.
+- **AC4.4** After acceptance, both sides see the other's phone number and last name, if the parent gave one. Before it, or after a decline, neither can obtain them in any way, including a direct call to the server or database. The sign-up form says so under the name of the phone field.
 - **AC4.5** After acceptance, the hours no longer appear in search. Hours before or after the booking in the same block stay available.
 - **AC4.6** Two overlapping requests can never both be accepted, even at the same moment. The second attempt gets "these hours are already booked" (D5).
 - **AC4.7** A pending request whose start time has passed is shown as *expired* and cannot be accepted or declined.
