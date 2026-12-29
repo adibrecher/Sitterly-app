@@ -30,6 +30,13 @@ export const messages = {
   email_taken: "כבר יש חשבון עם המייל הזה.",
 } as const;
 
+/** Blank and invisible characters, the same list as in the database function `trimmed`. */
+const blank = "[\\t-\\r \\u0085\\u00A0\\u00AD\\u061C\\u1680\\u180E\\u2000-\\u200F\\u2028-\\u202F\\u205F-\\u2064\\u2066-\\u2069\\u3000\\u3164\\uFEFF]+";
+const blanksAround = new RegExp(`^${blank}|${blank}$`, "g");
+
+/** English letters, digits and the signs that Supabase Auth takes. It refuses any other email. */
+const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z0-9-]*[a-z0-9]$/i;
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Today's date in Israel, as yyyy-mm-dd. */
@@ -49,11 +56,11 @@ function yearsBefore(date: string, years: number): string {
  * `today` is the date in Israel, as yyyy-mm-dd.
  */
 export function checkSignUp(form: Record<string, string | undefined>, today: string): SignUpCheck {
-  const text = (name: string) => (form[name] ?? "").trim();
+  const text = (name: string) => (form[name] ?? "").replace(blanksAround, "");
   const errors: Partial<Record<Field, string>> = {};
 
   const email = text("email");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = messages.email;
+  if (!emailPattern.test(email)) errors.email = messages.email;
 
   const password = form.password ?? "";
   // Counted in characters, as AC1.1 says. Supabase keeps at most 72 bytes of a password.
