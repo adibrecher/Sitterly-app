@@ -159,7 +159,20 @@ export function SignUpForm({ today }: { today: string }) {
         </>
       )}
 
-      <Field name="phone" label="טלפון נייד" type="tel" state={state} autoComplete="tel" />
+      <Field
+        name="phone"
+        label="טלפון נייד"
+        type="tel"
+        state={state}
+        autoComplete="tel"
+        help={
+          role === "parent"
+            ? "מספר הטלפון יוצג לבייביסיטר רק אחרי אישור הבקשה"
+            : role === "babysitter"
+              ? "מספר הטלפון יוצג להורה רק אחרי אישור הבקשה"
+              : undefined
+        }
+      />
       <Field name="email" label="מייל" type="email" state={state} autoComplete="email" />
       <Field name="password" label="סיסמה" type="password" state={state} autoComplete="new-password" />
 
