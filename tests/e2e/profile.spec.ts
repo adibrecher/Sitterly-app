@@ -277,7 +277,13 @@ test("AC2.7 a neighborhood to fix is shown each time, also if its list was close
 
 test("AC2.10 a saved profile is shown as text, without fields and without a save button", async ({ page }, info) => {
   await newSitter(page, info);
+  // The first time, there is only the large save button, after the fields.
   await expect(page.getByRole("button", { name: "עריכה" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "ביטול" })).toHaveCount(0);
+  const large = (await page.getByRole("button", { name: "שמירה" }).boundingBox())!;
+  const last = (await page.getByLabel("תיאור קצר").boundingBox())!;
+  expect(large.width).toBe(last.width);
+  expect(large.y).toBeGreaterThan(last.y);
   await fillProfile(page);
   await addCity(page, "בת ים");
   await page.getByText("שכונות בחולון").click();
@@ -363,6 +369,11 @@ test("AC2.10 cancelling an edit saves nothing, and the old details and messages 
   await expect(page.getByLabel("כוכב")).toBeChecked();
   await expect(page.getByRole("button", { name: "הסרת חולון" })).toBeVisible();
   await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+
+  // Also a change that could be saved.
+  await page.getByLabel("₪ לשעה").fill("65");
+  await page.getByRole("button", { name: "ביטול" }).click();
+  await expect(page.getByText("50 ₪")).toBeVisible();
   await page.reload();
   await expect(page.getByText("50 ₪")).toBeVisible();
 });
@@ -402,6 +413,13 @@ test("AC2.10 when the connection is lost while saving an edit, the fields stay o
   await save(page);
   await expect(page.getByRole("main").getByRole("alert")).toHaveText("לא הצלחנו לשמור את הפרופיל. אפשר לנסות שוב.");
   await expect(page.getByLabel("₪ לשעה")).toHaveValue("70");
+  // The same failure again after cancelling is told again.
+  await page.getByRole("button", { name: "ביטול" }).click();
+  await edit(page);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+  await page.getByLabel("₪ לשעה").fill("70");
+  await save(page);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("לא הצלחנו לשמור את הפרופיל. אפשר לנסות שוב.");
   await page.context().setOffline(false);
   await save(page);
   await saved(page);

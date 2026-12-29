@@ -158,6 +158,9 @@ test("AC2.7 adding free hours after a refused save keeps the neighborhoods she m
   await add(page);
   await expect(page.getByRole("button", { name: /^מחיקת / })).toBeVisible();
   await expect(page.getByLabel("קריית שרת")).toBeChecked();
+  await page.getByRole("button", { name: /^מחיקת / }).click();
+  await expect(page.getByText("השעות נמחקו.")).toBeVisible();
+  await expect(page.getByLabel("קריית שרת")).toBeChecked();
 });
 
 test("AC5.2 the keyboard keeps its place when hours are deleted while the form is open", async ({ page }, info) => {
