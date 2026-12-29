@@ -85,3 +85,33 @@
 .large .long {
   font-size: 1.125rem;
 }
+
+/* Both names, each starting a line. She sees them only here, so a long name continues on the next line and is never cut. */
+.both {
+  position: relative;
+  max-width: 72%;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.both span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.smaller {
+  font-size: 1.125rem;
+}
+
+.smallest {
+  font-size: 0.9375rem;
+}
+
+.cloud .both {
+  top: 0.5rem;
+}
+
+.heart .both {
+  top: -0.75rem;
+}

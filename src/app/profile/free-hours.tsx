@@ -42,6 +42,14 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
     else formRef.current?.querySelector<HTMLElement>("[aria-invalid]")?.focus();
   }, [state]);
 
+  // The message that hours were added or deleted goes away by itself.
+  const [old, setOld] = useState(state);
+  useEffect(() => {
+    if (!state.done) return;
+    const timer = setTimeout(() => setOld(state), 5000);
+    return () => clearTimeout(timer);
+  }, [state]);
+
   const send = (details: FormData) => {
     if (pending) return;
     setClosed(false);
@@ -76,7 +84,7 @@ export function FreeHours({ hours, today }: { hours: { id: string; text: string 
         </p>
       )}
       <p role="status" className={styles.saved}>
-        {pending ? "שומרים..." : state.done}
+        {pending ? "שומרים..." : state !== old && state.done}
       </p>
       {adding ? (
         <form

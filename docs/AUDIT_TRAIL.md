@@ -547,6 +547,26 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Second review: the `reviewer` agent found nothing that must be fixed, and five suggestions. One was a fault of this change: a save pressed before the page was ready reloaded the page, lost what was typed and put it in the address. A browser test showed it (failed on both sizes); after the fix it passes, and what was typed now stays. The fixes after this review were not reviewed again.
 - Left as known limits: a save that ends while she already opened the free hours moves the keyboard to the edit button; and the row of the button is lower by one line while editing, because of the line about required fields above it.
 - Final verification: `npm run lint` and `npm run typecheck` passed, `npm run test:e2e` 178 passed and 8 skipped. The unit and database results above still hold, because nothing they test changed after them.
+- Owner review: the owner said yes to the merge on 2026-12-29, after the GitHub checks passed on `f2ebd0a`. Pull request 17 was merged as `b06aaeb`. No migration.
+
+## 2026-12-29: the message of a saved profile goes away by itself
+- Intent and why: the owner asked that "הפרופיל נשמר." disappears a few seconds after pressing save.
+- Specification / acceptance criteria: AC2.10 changed. The agent chose five seconds.
+- Commit before the run (SHA and message): `f2ebd0a` "Keep what was typed when save is pressed before the page is ready, and log the second review".
+- Verification: the browser test was written first and failed on both sizes. After the code, `npx playwright test profile.spec -g AC2.10` gave 14 passed; lint and type check passed.
+- Then the owner said yes to the same for "השעות נוספו." and "השעות נמחקו." (AC2.2 changed). The browser test was written first and failed on both sizes; after the code, `npx playwright test free-hours.spec` gave 25 passed, 1 skipped.
+
+## 2026-12-29: the full name inside the badge of a saved profile
+- Intent and why: the owner asked that a saved profile shows only the chosen badge, in the center, with the first and last name in it.
+- Specification / acceptance criteria: AC2.6 changed. AC2.9 stays: parents see only the first name in the badge, because the last name is shared only after a request is accepted.
+- Commit before the run (SHA and message): `b06aaeb`, the merge of pull request 17, merged into the branch.
+- Plan, and who approved it: the owner approved a sketch. The agent proposed in it to drop the separate box with the name, so that the name does not appear twice, and to move the age beside the experience and the hourly rate.
+- Commits: the test came first and failed on both sizes, with the AC2.10 test that now expects both names. Two older checks changed with the criterion: the name with the age is looked for while editing, because the saved profile no longer has that box.
+- Actions, changed files, branch: `name-badge.tsx` can take a last name, which only `profile-text.tsx` gives it. Longer names are written smaller; a name that is still too long was cut with dots (changed after the review). On `claude/project-thread-66wqct`, together with the messages that go away by themselves.
+- Screenshots at 360 pixels: `docs/screenshots/S7-saved.png` and `S7-dot.png` were taken again. All three shapes were looked at with a short, a medium and a long name.
+- Review of both changes: the `reviewer` agent found one thing that must be fixed: a very long name was cut with dots, although a saved profile shows the names only in the badge. The test was changed first to a longer name and to check that nothing is cut, and it failed on both sizes; now a long name continues on the next line. From its suggestions, the tests of the five seconds allow only four to six seconds.
+- Second review: nothing that must be fixed. Left as a known limit: names of about 80 letters together would run past the badge; sign-up sets no limit on the length of a name.
+- Final verification of both changes: `npm run lint` and `npm run typecheck` passed, `npm run test:unit` 81 passed and `npm run test:db` 142 passed (before the fix of long names, which changed only styles and browser tests), and `npm run test:e2e` 184 passed and 8 skipped, after it.
 - Owner review: pending
 
 ## 2026-12-29: an agent that tries to break the app
