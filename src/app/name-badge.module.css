@@ -85,3 +85,35 @@
 .large .long {
   font-size: 1.125rem;
 }
+
+/* Both names, each on its own line. A name that is still too long is cut with dots. */
+.both {
+  position: relative;
+  max-width: 72%;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.both span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smaller {
+  font-size: 1.125rem;
+}
+
+.smallest {
+  font-size: 0.9375rem;
+}
+
+.cloud .both {
+  top: 0.5rem;
+}
+
+.heart .both {
+  top: -0.75rem;
+}

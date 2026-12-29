@@ -7,6 +7,8 @@ import styles from "./profile.module.css";
 /** A saved profile as text, with a small button that opens the fields (AC2.10). */
 export function ProfileText(props: {
   firstName: string;
+  lastName: string;
+  age: number;
   profile: SitterProfile;
   saved: boolean;
   /** The keyboard continues from the edit button. */
@@ -32,12 +34,22 @@ export function ProfileText(props: {
         {props.saved && "הפרופיל נשמר."}
       </p>
       <div className={screen.badge}>
-        <NameBadge name={props.firstName} shape={profile.badge_shape} color={profile.badge_color} large />
+        <NameBadge
+          name={props.firstName}
+          lastName={props.lastName}
+          shape={profile.badge_shape}
+          color={profile.badge_color}
+          large
+        />
       </div>
       <dl className={screen.facts}>
         <div>
           <dt>ערים</dt>
           <dd>{profile.cities.map(cityName).join(", ")}</dd>
+        </div>
+        <div>
+          <dt>גיל</dt>
+          <dd>{props.age}</dd>
         </div>
         <div>
           <dt>ניסיון</dt>

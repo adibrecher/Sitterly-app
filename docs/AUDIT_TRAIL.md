@@ -560,3 +560,6 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Specification / acceptance criteria: AC2.6 changed. AC2.9 stays: parents see only the first name in the badge, because the last name is shared only after a request is accepted.
 - Commit before the run (SHA and message): `b06aaeb`, the merge of pull request 17, merged into the branch.
 - Plan, and who approved it: the owner approved a sketch. The agent proposed in it to drop the separate box with the name, so that the name does not appear twice, and to move the age beside the experience and the hourly rate.
+- Commits: the test came first and failed on both sizes, with the AC2.10 test that now expects both names. Two older checks changed with the criterion: the name with the age is looked for while editing, because the saved profile no longer has that box.
+- Actions, changed files, branch: `name-badge.tsx` can take a last name, which only `profile-text.tsx` gives it. Longer names are written smaller; a name that is still too long is cut with dots. On `claude/project-thread-66wqct`, together with the messages that go away by themselves.
+- Screenshots at 360 pixels: `docs/screenshots/S7-saved.png` and `S7-dot.png` were taken again. All three shapes were looked at with a short, a medium and a long name.

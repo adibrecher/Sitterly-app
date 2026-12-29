@@ -501,7 +501,7 @@ test("AC2.6 a saved profile shows both names inside the badge, in the center, an
   await fillProfile(page);
   for (const shape of ["כוכב", "ענן", "לב"]) {
     if (shape !== "כוכב") await edit(page);
-    await page.getByLabel(shape).check();
+    await page.getByRole("radio", { name: shape, exact: true }).check();
     await save(page);
     await saved(page);
     const names = page.getByRole("main").getByText("אלכסנדרה כהן-רוזנבלום", { exact: true });
