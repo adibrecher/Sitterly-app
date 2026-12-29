@@ -84,7 +84,7 @@ Everything uses free plans. The reasons for each choice, the alternatives and th
 - The app stores no separate information about children, and asks parents not to write names or phone numbers in the AI search.
 - All data in this repository is invented. Passwords and keys are never saved here.
 
-**Known limits:** the app does not verify identity or age, and notices appear only inside the app.
+**Known limits:** the app does not verify identity, age or that an email belongs to the person who signs up with it, and notices appear only inside the app.
 
 ## Testing
 

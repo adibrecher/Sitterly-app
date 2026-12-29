@@ -236,3 +236,23 @@ test("AC1.5 without the window, for example before the page is ready, no account
   await context.close();
   await expectNoAccount(page, email);
 });
+
+test("AC1.2 an email in Hebrew letters is named before the account is created", async ({ page }) => {
+  await fillParent(page, "דוד@example.com");
+  await send(page);
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.getByLabel("מייל")).toHaveAccessibleDescription("חסרה כתובת מייל תקינה");
+});
+
+test("AC1.2 no more than 20 characters can be typed in a first name or a last name", async ({ page }) => {
+  await page.goto("/sign-up");
+  for (const role of ["הורה", "בייביסיטר"]) {
+    await page.getByLabel(role, { exact: true }).check();
+    for (const name of ["שם פרטי", "שם משפחה"]) {
+      const input = page.getByLabel(name);
+      await input.fill("");
+      await input.pressSequentially("אבגדהוזחטיכלמנסעפצקרשת");
+      await expect(input).toHaveValue("אבגדהוזחטיכלמנסעפצקר");
+    }
+  }
+});

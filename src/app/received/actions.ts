@@ -24,6 +24,17 @@ const answerRefusals: Record<string, ActionState> = {
   },
 };
 
+/** Declining is refused for the same reasons, and a locked request can be cancelled instead (AC4.13). */
+const declineRefusals: Record<string, ActionState> = {
+  ...answerRefusals,
+  hours_already_booked: {
+    problem: "יש לך כבר הזמנה מאושרת בשעות האלה, ולכן הבקשה לא נדחתה.\nאפשר לבטל אותה.",
+  },
+  hours_not_available: {
+    problem: "השעות האלה כבר לא ברשימת השעות הפנויות שלך, ולכן הבקשה לא נדחתה.\nאפשר לבטל אותה.",
+  },
+};
+
 /** What the database answers when it does not cancel, in words. */
 const cancelRefusals: Record<string, ActionState> = {
   request_already_cancelled: { done: "הבקשה בוטלה." },
@@ -46,7 +57,7 @@ const done = {
   cancelBooking: "ההזמנה בוטלה.",
   delete: "הבקשה נמחקה מהרשימה.",
 };
-const refusals = { accept: answerRefusals, decline: answerRefusals, cancel: cancelRefusals, cancelBooking: bookingRefusals, delete: deleteRefusals };
+const refusals = { accept: answerRefusals, decline: declineRefusals, cancel: cancelRefusals, cancelBooking: bookingRefusals, delete: deleteRefusals };
 
 /**
  * Accepts or declines a request (AC4.3), cancels one that she cannot answer (AC4.13) or an accepted

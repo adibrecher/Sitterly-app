@@ -264,7 +264,7 @@ test("AC5.1 the request screens fit a phone without scrolling sideways, and the 
     }));
     expect(content, what).toBeLessThanOrEqual(screen);
   };
-  const name = "Alexandra-Josephine-" + crypto.randomUUID().slice(0, 8);
+  const name = "Alexandra-J-" + crypto.randomUUID().slice(0, 8);
   await freeSitter(info, { name, rate: 300, day: 26 });
   await newParent(page, info);
   await openProfile(page, name, 26);

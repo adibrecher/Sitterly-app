@@ -107,6 +107,24 @@ describe("what a babysitter sees in Requests received", () => {
     await must(accept(sitter, id));
   });
 
+  test("AC4.13 a request whose hours are booked or deleted cannot be declined, and stays locked", async () => {
+    const taken = await sent(dana, "18:00", "20:00");
+    const booked = await sent(gil, "19:00", "21:00");
+    await must(accept(sitter, taken));
+    expect((await decline(sitter, booked)).error?.message).toBe("hours_already_booked");
+    expect(await statusOf(booked)).toBe("pending");
+
+    const other = await newSitter("Tal");
+    const lone = await newRequest(dana, other, at(3, 17), at(3, 20)); // she has no free hours at all
+    expect((await decline(other, lone)).error?.message).toBe("hours_not_available");
+    expect(await statusOf(lone)).toBe("pending");
+
+    // Once the booking is cancelled, the request waits again and she can decline it (AC4.10).
+    await must(dana.client.rpc("cancel_booking", { request_id: taken }));
+    await must(decline(sitter, booked));
+    expect(await statusOf(booked)).toBe("declined");
+  });
+
   test("AC4.14 a parent cancels a request that is no longer available, and the babysitter sees it cancelled", async () => {
     const id = await sent();
     const [hours] = (await must(sitter.client.from("availability").select("id")))!;

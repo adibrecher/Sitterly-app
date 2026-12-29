@@ -17,6 +17,7 @@ import { rangeParts, rangeText } from "@/lib/times";
 import { NameBadge } from "../name-badge";
 import type { RequestAction } from "../request-answer";
 import { type Card, RequestCards } from "../request-cards";
+import { newCopy } from "../new-copy";
 import { actOnRequest } from "./actions";
 import { seeCancellations } from "../see-cancellations";
 import screen from "../screen.module.css";
@@ -115,6 +116,7 @@ export default async function RequestsPage({
       </header>
       <main className={screen.main}>
         <RequestCards
+          copy={newCopy()}
           cards={cards}
           act={actOnRequest}
           path="/requests"

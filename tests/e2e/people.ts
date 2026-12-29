@@ -76,7 +76,7 @@ export async function pickTimes(page: Page, start: string, end: string, day = 10
 /** An invented babysitter with a full profile, free on a day of next month from 18:00 to 23:30. */
 export async function freeSitter(
   info: TestInfo,
-  details: { name: string; rate: number; neighborhood?: string; day?: number; email?: string },
+  details: { name: string; lastName?: string; rate: number; neighborhood?: string; day?: number; email?: string },
 ) {
   const client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -87,7 +87,7 @@ export async function freeSitter(
   };
   const data = {
     role: "babysitter", first_name: details.name, phone: "0500000003", adult: true,
-    last_name: "Hidden-name", birth_date: "2001-02-03",
+    last_name: details.lastName ?? "Hidden-name", birth_date: "2001-02-03",
   };
   const email = details.email ?? newEmail(crypto.randomUUID(), info);
   await must(client.auth.signUp({ email, password: "eight-ch", options: { data } }));
