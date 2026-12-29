@@ -202,3 +202,18 @@ test("AC2.10 free hours are added also while a saved profile is shown as text", 
   await page.getByRole("button", { name: /^מחיקת / }).click();
   await expect(page.getByText("השעות נמחקו.")).toBeVisible();
 });
+
+test("AC2.2 the message that hours were added or deleted goes away by itself", async ({ page }, info) => {
+  await newSitter(page, info);
+  await pickTimes(page, "18:00", "21:00");
+  await add(page);
+  const goes = async (message: string) => {
+    await expect(page.getByText(message)).toBeVisible();
+    await page.waitForTimeout(3000); // long enough to read it
+    await expect(page.getByText(message)).toBeVisible();
+    await expect(page.getByText(message)).toHaveCount(0, { timeout: 4000 });
+  };
+  await goes("השעות נוספו.");
+  await page.getByRole("button", { name: /^מחיקת / }).click();
+  await goes("השעות נמחקו.");
+});
