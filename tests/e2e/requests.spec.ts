@@ -156,17 +156,58 @@ test("AC4.3 AC4.13 a decline, a cancelled booking and deleted hours are shown in
   await expect(card(page, cancelled)).toContainText(`ההזמנה בוטלה על ידי ${cancelled}.`);
   await expect(card(page, gone)).toContainText("כבר לא זמינה");
   await expect(card(page, gone)).toContainText("השעות האלה כבר לא פנויות.");
-  for (const name of [declined, cancelled, gone]) await expect(cancelButton(page, name)).toHaveCount(0);
+  for (const name of [declined, cancelled]) await expect(cancelButton(page, name)).toHaveCount(0);
+  // AC4.14: a request that is no longer available can be cancelled, so as not to wait for it.
+  await expect(cancelButton(page, gone)).toBeVisible();
   // Newest first.
   const names = await page.getByRole("main").getByRole("listitem").getByRole("heading").allTextContents();
   expect(names).toEqual([gone, cancelled, declined]);
 
-  // AC4.14: if the hours are free again, it waits again, and can be cancelled.
+  // AC4.14: if the hours are free again, it waits again, and can still be cancelled.
   const hours = { on_day: nextMonthDay(24), start_time: "18:00", end_time: "23:30" };
   expect((await third.rpc("add_free_hours", hours)).error).toBeNull();
   await page.reload();
   await expect(card(page, gone)).toContainText("ממתינה לתשובה");
   await expect(cancelButton(page, gone)).toBeVisible();
+});
+
+test("AC4.16 AC4.12 after acceptance the parent sees the babysitter's name and phone, with a call button", async ({ page }, info) => {
+  const { name, sitter } = await sitterAndParent(page, info, 26);
+  await sendRequest(page, name, 26);
+  await expect(card(page, name).getByText("טלפון:")).toHaveCount(0);
+  await answer(sitter, "accept_request");
+  await page.reload();
+  const request = card(page, name);
+  await expect(request).toContainText("מאושרת");
+  await expect(request).toContainText(`${name} Hidden-name`);
+  await expect(request).toContainText("טלפון: 050-000-0003");
+  await expect(request.getByRole("link", { name: `חיוג ל${name}` })).toHaveAttribute("href", "tel:0500000003");
+  await answer(sitter, "cancel_booking");
+  await page.reload();
+  await expect(request).toContainText("בוטלה");
+  await expect(request).not.toContainText("050-000-0003");
+});
+
+test("AC4.15 AC4.14 a parent cancels a request that is no longer available, and deletes it from the list only", async ({ page }, info) => {
+  const { name, sitter } = await sitterAndParent(page, info, 27);
+  await sendRequest(page, name, 27);
+  const { data } = await sitter.from("availability").select("id").single();
+  expect((await sitter.rpc("delete_free_hours", { hours_id: data!.id })).error).toBeNull();
+  await page.reload();
+  await expect(card(page, name).getByRole("button", { name: "מחיקה מהרשימה" })).toHaveCount(0);
+  await cancelButton(page, name).click();
+  await confirm(page).click();
+  await expect(card(page, name)).toContainText("הבקשה בוטלה על ידך לפני שהתקבלה תשובה.");
+
+  await card(page, name).getByRole("button", { name: "מחיקה מהרשימה" }).click();
+  const remove = page.getByRole("dialog", { name: "למחוק את הבקשה מהרשימה?" });
+  await expect(remove.getByRole("button", { name: "חזרה" })).toBeFocused();
+  await remove.getByRole("button", { name: "כן, למחוק" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "הבקשה נמחקה מהרשימה." })).toBeVisible();
+  await expect(card(page, name)).toHaveCount(0);
+  // The babysitter still sees it.
+  const { data: seen } = await sitter.rpc("requests_received");
+  expect(seen).toMatchObject([{ state: "cancelled", cancelled_before_answer: true }]);
 });
 
 test("AC5.2 a parent without requests is told so, and the bar moves between the screens", async ({ page }, info) => {
