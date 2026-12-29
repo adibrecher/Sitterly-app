@@ -519,3 +519,12 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Checks after the review: `npm run lint` and `npm run typecheck` passed, `npm run test:unit` 81 passed, `npm run test:db` 142 passed, `npm run test:e2e` 161 passed and 7 skipped.
 - Second review: the `reviewer` agent found nothing that must be fixed. Left as known limits, for the owner: after Back, the dot can show for a moment until the database answers, and Back to a list can show "חדש" once more from the browser's copy; the dot is read through a server function, which waits behind another button press for a moment.
 - Merge: the owner said yes on 2026-12-29, after the GitHub checks passed on `9a2096f`, and with it accepted the two wordings the agent chose. Pull request 15 was merged as `3e479ee`, and the job "Update the online database" applied `20261229150000_cancel_notice.sql`.
+
+## 2026-12-29: the app goes online on Vercel
+- Intent and why: the owner asked to see the app, and chose a Vercel link over running it on their own computer. This changes D8, which put the deployment after everything else.
+- Specification / acceptance criteria: none; D8 in PRD.md.
+- Commit before the run (SHA and message): `2aa5a73` "Log the merge of pull request 15, and tick its step in the work plan".
+- Actions, changed files, branch: the owner opened the Vercel project (Hobby plan), connected it to this repository, entered the two public values from `.env.example`, and deployed `main` (`3e479ee`). No secret key was used. On `claude/project-thread-kn90zc` the agent added `vercel.json`, which moves the server from Vercel's default, Washington, to Frankfurt, where the database is, and updated README.md, PRD.md and ARCHITECTURE.md.
+- Verification: before the deployment, `npm run build` passed on `3e479ee`. After it, https://sitterly-app.vercel.app and its sign-up page were opened and showed their texts with no error. The step in the work plan is not ticked yet, because signing up and searching online were not tried.
+- Limitations and open risks: the link is public, so anyone who has it can sign up; only invented data may be entered.
+- Owner review: pending
