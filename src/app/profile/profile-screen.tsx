@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useState, type ReactNode } from "react";
 import type { SitterProfile } from "@/lib/sitter-profile";
 import { saveProfile, type ProfileState } from "./actions";
 import { ProfileForm } from "./profile-form";
@@ -18,12 +18,12 @@ const noAnswer: ProfileState = { errors: {} };
 /** S7: her details as text, or as fields until the first save and after pressing edit (AC2.10). */
 export function ProfileScreen(props: {
   firstName: string;
-  /** Her full name and age, from sign-up. */
-  who: string;
+  lastName: string;
+  age: number;
   profile: SitterProfile | null;
   children: ReactNode;
 }) {
-  const { firstName, profile } = props;
+  const { firstName, lastName, age, profile } = props;
   const [state, action, pending] = useActionState(save, noAnswer);
   const [editing, setEditing] = useState(!profile);
   // The fields were closed: the button that did it is gone, so the keyboard continues from edit.
@@ -44,6 +44,13 @@ export function ProfileScreen(props: {
     }
   }
 
+  // The message that it was saved goes away by itself.
+  useEffect(() => {
+    if (!state.saved) return;
+    const timer = setTimeout(() => setOld(state), 5000);
+    return () => clearTimeout(timer);
+  }, [state]);
+
   function open(fields: boolean) {
     setOld(state);
     setChanged(false);
@@ -60,26 +67,32 @@ export function ProfileScreen(props: {
       </header>
       <main className={`${screen.main} ${screen.two}`}>
         <div className={`${screen.panel} ${styles.about}`}>
-          <section className={styles.card}>
-            <p className={styles.name}>{props.who}</p>
-          </section>
           {editing || !profile ? (
-            <ProfileForm
-              firstName={firstName}
-              profile={profile}
-              answer={answer}
-              pending={pending}
-              action={action}
-              onChange={() => setChanged(true)}
-              onSave={(details) => {
-                setChanged(false);
-                startTransition(() => action(details));
-              }}
-              onCancel={() => open(false)}
-            />
+            <>
+              <section className={styles.card}>
+                <p className={styles.name}>
+                  {firstName} {lastName}, גיל {age}
+                </p>
+              </section>
+              <ProfileForm
+                firstName={firstName}
+                profile={profile}
+                answer={answer}
+                pending={pending}
+                action={action}
+                onChange={() => setChanged(true)}
+                onSave={(details) => {
+                  setChanged(false);
+                  startTransition(() => action(details));
+                }}
+                onCancel={() => open(false)}
+              />
+            </>
           ) : (
             <ProfileText
               firstName={firstName}
+              lastName={lastName}
+              age={age}
               profile={profile}
               saved={answer.saved === true}
               focus={closed}

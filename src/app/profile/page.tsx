@@ -40,7 +40,8 @@ export default async function ProfilePage() {
     <SitterScreens current="/profile" hidden={!saved}>
       <ProfileScreen
         firstName={firstName}
-        who={`${firstName} ${contact.data!.last_name}, גיל ${ageOn(birth.data!.birth_date, israelToday())}`}
+        lastName={contact.data!.last_name}
+        age={ageOn(birth.data!.birth_date, israelToday())}
         profile={saved as SitterProfile | null}
       >
         <FreeHours

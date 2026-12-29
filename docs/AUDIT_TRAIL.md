@@ -530,6 +530,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Verification of this change: `npm run lint` and `npm run typecheck` passed, `npm run test:unit` 81 passed, `npm run test:db` 142 passed, `npm run test:e2e` 161 passed and 7 skipped.
 - Review: the `reviewer` agent found nothing that must be fixed. From its suggestions, the limits above were added. Left for the owner: PRD.md still says to drop the deployment first if time is short.
 - Owner review: pending
+- Merge: the owner said yes on 2026-12-29, after the GitHub checks passed on `2356c4e`. Pull request 16 was merged as `02a811b`, and Vercel deployed it by itself in under a minute. Checked on the live site after it: the server answers from Frankfurt (`x-vercel-id: iad1::fra1::...`), the welcome, sign-up and sign-in pages open at 360 pixels with no error in the browser, a visitor who opens the search is sent to sign in, and a wrong password gets the message of a wrong password, so the site reaches the database. Signing up and searching online are still to be tried.
 
 ## 2026-12-29: a small edit button on a saved profile
 - Intent and why: the owner asked that a saved profile no longer shows a large save button each time. A smaller button at the side starts editing, and in the same place it becomes save.
@@ -546,6 +547,49 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Second review: the `reviewer` agent found nothing that must be fixed, and five suggestions. One was a fault of this change: a save pressed before the page was ready reloaded the page, lost what was typed and put it in the address. A browser test showed it (failed on both sizes); after the fix it passes, and what was typed now stays. The fixes after this review were not reviewed again.
 - Left as known limits: a save that ends while she already opened the free hours moves the keyboard to the edit button; and the row of the button is lower by one line while editing, because of the line about required fields above it.
 - Final verification: `npm run lint` and `npm run typecheck` passed, `npm run test:e2e` 178 passed and 8 skipped. The unit and database results above still hold, because nothing they test changed after them.
+- Owner review: the owner said yes to the merge on 2026-12-29, after the GitHub checks passed on `f2ebd0a`. Pull request 17 was merged as `b06aaeb`. No migration.
+
+## 2026-12-29: the message of a saved profile goes away by itself
+- Intent and why: the owner asked that "הפרופיל נשמר." disappears a few seconds after pressing save.
+- Specification / acceptance criteria: AC2.10 changed. The agent chose five seconds.
+- Commit before the run (SHA and message): `f2ebd0a` "Keep what was typed when save is pressed before the page is ready, and log the second review".
+- Verification: the browser test was written first and failed on both sizes. After the code, `npx playwright test profile.spec -g AC2.10` gave 14 passed; lint and type check passed.
+- Then the owner said yes to the same for "השעות נוספו." and "השעות נמחקו." (AC2.2 changed). The browser test was written first and failed on both sizes; after the code, `npx playwright test free-hours.spec` gave 25 passed, 1 skipped.
+
+## 2026-12-29: the full name inside the badge of a saved profile
+- Intent and why: the owner asked that a saved profile shows only the chosen badge, in the center, with the first and last name in it.
+- Specification / acceptance criteria: AC2.6 changed. AC2.9 stays: parents see only the first name in the badge, because the last name is shared only after a request is accepted.
+- Commit before the run (SHA and message): `b06aaeb`, the merge of pull request 17, merged into the branch.
+- Plan, and who approved it: the owner approved a sketch. The agent proposed in it to drop the separate box with the name, so that the name does not appear twice, and to move the age beside the experience and the hourly rate.
+- Commits: the test came first and failed on both sizes, with the AC2.10 test that now expects both names. Two older checks changed with the criterion: the name with the age is looked for while editing, because the saved profile no longer has that box.
+- Actions, changed files, branch: `name-badge.tsx` can take a last name, which only `profile-text.tsx` gives it. Longer names are written smaller; a name that is still too long was cut with dots (changed after the review). On `claude/project-thread-66wqct`, together with the messages that go away by themselves.
+- Screenshots at 360 pixels: `docs/screenshots/S7-saved.png` and `S7-dot.png` were taken again. All three shapes were looked at with a short, a medium and a long name.
+- Review of both changes: the `reviewer` agent found one thing that must be fixed: a very long name was cut with dots, although a saved profile shows the names only in the badge. The test was changed first to a longer name and to check that nothing is cut, and it failed on both sizes; now a long name continues on the next line. From its suggestions, the tests of the five seconds allow only four to six seconds.
+- Second review: nothing that must be fixed. Left as a known limit: names of about 80 letters together would run past the badge; sign-up sets no limit on the length of a name.
+- Final verification of both changes: `npm run lint` and `npm run typecheck` passed, `npm run test:unit` 81 passed and `npm run test:db` 142 passed (before the fix of long names, which changed only styles and browser tests), and `npm run test:e2e` 184 passed and 8 skipped, after it.
+- Owner review: pending
+
+## 2026-12-29: an agent that tries to break the app
+- Intent and why: the owner asked for a second review agent, after a slide in a course lesson. The `reviewer` agent reads the code of a change; this one uses the running app and tries to break its rules.
+- Specification / acceptance criteria: none changed. It attacks the criteria in SPEC.md.
+- Commit before the run (SHA and message): `02a811b` "Merge pull request #16 from adibrecher/claude/project-thread-kn90zc".
+- Plan, and who approved it: the agent proposed where it lives, that it reads SPEC.md and not a separate rules file, that it attacks a local copy and not the live site, and that it runs at the end of each stage and before submission. The owner asked which rules it covers, how it knows them and what a local copy means, and then said to build it.
+- Actions, changed files, branch: `.claude/agents/breaker.md`, a new step in the `merge-pack` skill, and a line in CLAUDE.md and in README.md, on `claude/project-thread-cr7rew`.
+- Failures: a new agent file is not known to a conversation that is already open (`Agent type 'breaker' not found`), so in this first run three general agents got the file as their instructions. From the next conversation it can be called by its name.
+- First run, on all 42 criteria, against `main` as it was at `02a811b`: three at the same time (AC1 and AC2; AC3 and AC5; AC4). 31 held, 7 broke, and 4 were not tested, because the AI search does not exist yet (AC3.5 to AC3.8). The agent that ran them then repeated each break itself, and each one happened again:
+  - AC4.13: `decline_request` does not check the lock, so a babysitter can decline a request whose hours are booked or deleted, by a direct call or from a tab opened earlier.
+  - AC4.11 and AC4.12: after the browser's Back, a list is shown from the browser's memory. A booking that the other side cancelled meanwhile still shows as accepted, with the phone, until the page is loaded again or the list is opened from the bar; and a booking already seen shows "חדש" again. The database itself does not give the phone after the cancellation. The entry of pull request 15 listed only the second part as a known limit.
+  - AC1.2: a direct call to the sign-in service, not through the app, can create an account without a password. The exact call is left out here until it is fixed, because this repository is public; the owner has it. The owner of that email can then not sign up. A regular sign-up with somebody else's email probably takes it too, because email confirmation is off; that was not tried.
+  - AC1.2 and AC1.4: a direct sign-up with a name made only of a tab or a new line is accepted.
+  - AC1.2: an email with Hebrew letters passes the form's check, and the message after it does not name the field.
+  - AC1.1: a password of more than 72 bytes (72 English letters, or 36 Hebrew ones) is refused, and the specification does not mention a maximum.
+  - AC5.1: the page of an unknown address is in English, and a first name of 24 letters or more without a space makes screens scroll sideways at 360 pixels.
+- A remark that breaks no written rule: after a refused search, a double press on "חיפוש" can hit "יציאה", because the message above it disappears and the buttons move. In the repeat it ended on the welcome screen in 1 of 3 tries.
+- The breaks were seen on the local copy only. The live site runs the same code; nothing was tried on it.
+- Nothing was fixed. The owner decides what to fix, and each fix starts with a test that fails.
+- Verification: `npm run lint` and `npm run typecheck` passed, `npm run test:unit` 81 passed, `npm run test:db` 142 passed, `npm run test:e2e` 161 passed and 7 skipped. After it, only this file and the instructions of the breaker and the skill changed.
+- Review: the `reviewer` agent found two things that must be fixed, both in the wording of this entry: the account without a password was explained inexactly, and the password limit is in bytes. From its suggestions: the breaker first checks that the app really uses the local database, and the skill says when to stop and rebuild the app and which stage is meant. A second review found nothing that must be fixed; from its suggestions, the exact call was taken out of this entry before anything was pushed.
+- Merge of `main`: pull request 17 was merged while this one was being prepared, and both added to the end of this file; both entries were kept. AC2.10, which it added, was not attacked in the first run. No code comes from this branch, so its database and browser tests on top of that merge are the ones that GitHub runs.
 - Owner review: pending
 
 ## 2026-12-29: a layout for computers

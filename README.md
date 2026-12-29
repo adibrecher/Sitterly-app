@@ -105,6 +105,7 @@ The work is iterative. The architecture, the components and the decisions can ch
 - The documents come before the code, and the owner approved them.
 - [CLAUDE.md](CLAUDE.md) holds the rules the agent follows.
 - Before every pull request, a [skill](.claude/skills/merge-pack/SKILL.md) gathers the evidence that the change is ready, and a [reviewer agent](.claude/agents/reviewer.md) that did not write the change checks it.
+- At the end of each stage and before submission, a [breaker agent](.claude/agents/breaker.md) that did not write the app tries at least three ways to break each rule in a running local copy. It fixes nothing, and reports how to repeat what it found.
 - The [audit trail](docs/AUDIT_TRAIL.md) records what was asked, what was done, how it was checked and what the owner decided, including ideas that were rejected.
 
 | Stage | State |
