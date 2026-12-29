@@ -61,6 +61,7 @@ export default async function ReceivedPage() {
       actions,
       call: contact && { phone: contact.phone, name: request.first_name },
       when,
+      afterCancel: "אי אפשר לשחזר בקשה שבוטלה.",
       shares: `שם המשפחה שלך יוצג ל${request.first_name}, ומספרי הטלפון יוצגו לשניכם.`,
       body: (
         <>

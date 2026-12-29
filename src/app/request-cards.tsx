@@ -24,6 +24,8 @@ export type Card = {
   when?: string;
   /** What accepting shares, for its window. */
   shares?: string;
+  /** What cancelling means, for its window, when it is not the parent's request. */
+  afterCancel?: string;
 };
 
 type Act = (
@@ -60,7 +62,7 @@ const windows: Record<
   },
   cancel: {
     title: "לבטל את הבקשה?",
-    text: () => "אי אפשר לשחזר בקשה שבוטלה.\nאפשר לשלוח בקשה חדשה.",
+    text: (card) => [card.when, card.afterCancel ?? "אי אפשר לשחזר בקשה שבוטלה.\nאפשר לשלוח בקשה חדשה."].filter(Boolean).join("\n"),
     yes: "כן, לבטל",
     working: "מבטלים...",
   },

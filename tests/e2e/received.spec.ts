@@ -148,6 +148,8 @@ test("AC4.13 AC4.6 a request whose hours are booked or deleted cannot be answere
   }
   await button(page, booked, "ביטול הבקשה").click();
   const dialog = page.getByRole("dialog", { name: "לבטל את הבקשה?" });
+  await expect(dialog).toContainText("אי אפשר לשחזר בקשה שבוטלה.");
+  await expect(dialog).not.toContainText("בקשה חדשה"); // a babysitter does not send requests
   await expect(dialog.getByRole("button", { name: "חזרה" })).toBeFocused();
   await dialog.getByRole("button", { name: "כן, לבטל" }).click();
   await expect(status(page, "הבקשה בוטלה.")).toBeVisible();

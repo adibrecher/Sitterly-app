@@ -159,6 +159,13 @@ as $$
 declare
   found_request public.requests;
 begin
+  -- The same lock as in accept_request and delete_free_hours, so that the state that lets the babysitter
+  -- cancel cannot change while she does.
+  perform 1 from public.profiles p
+  join public.requests r on r.sitter_id = p.user_id
+  where r.id = request_id and auth.uid() in (r.parent_id, r.sitter_id)
+  for no key update of p;
+
   select * into found_request from public.requests
   where id = request_id and auth.uid() in (parent_id, sitter_id) for update;
 

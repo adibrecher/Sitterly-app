@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/current-user";
 import {
   type ActionState,
   deleteRefusals,
+  failed,
   type RequestAction,
 } from "../request-answer";
 
@@ -41,12 +42,6 @@ const done = {
   decline: "הבקשה נדחתה.",
   cancel: "הבקשה בוטלה.",
   delete: "הבקשה נמחקה מהרשימה.",
-};
-const failed = {
-  accept: "לא הצלחנו לשלוח את התשובה.\nאפשר לנסות שוב.",
-  decline: "לא הצלחנו לשלוח את התשובה.\nאפשר לנסות שוב.",
-  cancel: "לא הצלחנו לבטל את הבקשה.\nאפשר לנסות שוב.",
-  delete: "לא הצלחנו למחוק את הבקשה.\nאפשר לנסות שוב.",
 };
 const refusals = { accept: answerRefusals, decline: answerRefusals, cancel: cancelRefusals, delete: deleteRefusals };
 
