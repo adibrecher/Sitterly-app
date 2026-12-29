@@ -4,7 +4,7 @@ import { hasUnseenCancellations } from "./unseen-cancellations";
 
 const screens = { "/received": "בקשות שקיבלתי", "/profile": "הפרופיל והשעות שלי" };
 
-/** The babysitter's screens, with a bar at the bottom that moves between them. */
+/** The babysitter's screens, with a bar that moves between them. */
 export async function SitterScreens(props: { current: keyof typeof screens; children: ReactNode; hidden?: boolean }) {
   // The list itself shows what is new, so it needs no dot (AC4.11).
   const dot = !props.hidden && props.current !== "/received" && (await hasUnseenCancellations());

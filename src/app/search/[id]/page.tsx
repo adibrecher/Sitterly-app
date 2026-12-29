@@ -26,31 +26,33 @@ export default async function SitterPage({ params, searchParams }: PageProps<"/s
         </Link>
         <h1>{sitter ? `הפרופיל של ${sitter.first_name}` : "הפרופיל לא זמין"}</h1>
       </header>
-      <main className={screen.main}>
+      <main className={`${screen.main} ${sitter ? screen.two : ""}`}>
         {sitter ? (
           <>
-            <div className={screen.badge}>
-              <NameBadge name={sitter.first_name} shape={sitter.badge_shape} color={sitter.badge_color} large />
+            <div className={screen.panel}>
+              <div className={screen.badge}>
+                <NameBadge name={sitter.first_name} shape={sitter.badge_shape} color={sitter.badge_color} large />
+              </div>
+              <dl className={screen.facts}>
+                <div>
+                  <dt>ערים</dt>
+                  <dd>{sitter.cities.map(cityName).join(", ")}</dd>
+                </div>
+                <div>
+                  <dt>גיל</dt>
+                  <dd>{sitter.age}</dd>
+                </div>
+                <div>
+                  <dt>ניסיון</dt>
+                  <dd>{yearsText(sitter.experience_years)}</dd>
+                </div>
+                <div>
+                  <dt>לשעה</dt>
+                  <dd>{sitter.hourly_rate} ₪</dd>
+                </div>
+              </dl>
+              <p className={screen.lines}>{sitter.description}</p>
             </div>
-            <dl className={screen.facts}>
-              <div>
-                <dt>ערים</dt>
-                <dd>{sitter.cities.map(cityName).join(", ")}</dd>
-              </div>
-              <div>
-                <dt>גיל</dt>
-                <dd>{sitter.age}</dd>
-              </div>
-              <div>
-                <dt>ניסיון</dt>
-                <dd>{yearsText(sitter.experience_years)}</dd>
-              </div>
-              <div>
-                <dt>לשעה</dt>
-                <dd>{sitter.hourly_rate} ₪</dd>
-              </div>
-            </dl>
-            <p className={screen.lines}>{sitter.description}</p>
             <SendRequest sitter={{ id, name: sitter.first_name }} query={found.query} summary={found.summary} />
           </>
         ) : (

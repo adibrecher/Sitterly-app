@@ -30,13 +30,15 @@ test("AC5.1 the page does not scroll sideways", async ({ page }) => {
   expect(content).toBeLessThanOrEqual(screen);
 });
 
-test("S1 shows the drawing of a young woman lifting a child", async ({ page }) => {
+test("S1 shows the drawing of a young woman lifting a child", async ({ page }, info) => {
   const drawing = page.getByRole("img", { name: "בחורה צעירה מרימה ילד" });
   await expect(drawing).toBeVisible();
   await expect.poll(() => drawing.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   const box = await drawing.boundingBox();
   const sentence = await page.getByText("מחפשים, שולחים בקשה, ויוצאים.", { exact: true }).boundingBox();
-  expect(box!.y).toBeGreaterThanOrEqual(sentence!.y + sentence!.height);
+  // Below the sentences on a phone. On a computer it is beside them (AC5.3).
+  if (info.project.name === "phone") expect(box!.y).toBeGreaterThanOrEqual(sentence!.y + sentence!.height);
+  else expect(box!.x + box!.width).toBeLessThanOrEqual(sentence!.x);
   expect(box!.x).toBeGreaterThanOrEqual(0);
   expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
 });

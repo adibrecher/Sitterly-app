@@ -22,7 +22,7 @@ export function SendRequest(props: { sitter: { id: string; name: string }; query
   return (
     <form
       noValidate
-      className={form.form}
+      className={`${form.form} ${styles.request}`}
       onSubmit={(event) => {
         event.preventDefault();
         if (pending) return;

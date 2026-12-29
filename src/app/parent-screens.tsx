@@ -4,7 +4,7 @@ import { hasUnseenCancellations } from "./unseen-cancellations";
 
 const screens = { "/search": "חיפוש", "/requests": "הבקשות שלי" };
 
-/** The parent's screens, with a bar at the bottom that moves between them. */
+/** The parent's screens, with a bar that moves between them. */
 export async function ParentScreens(props: {
   current: keyof typeof screens;
   children: ReactNode;
