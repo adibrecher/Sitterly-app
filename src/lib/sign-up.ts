@@ -34,6 +34,9 @@ export const messages = {
 const blank = "[\\t-\\r \\u0085\\u00A0\\u00AD\\u061C\\u1680\\u180E\\u2000-\\u200F\\u2028-\\u202F\\u205F-\\u2064\\u2066-\\u2069\\u3000\\u3164\\uFEFF]+";
 const blanksAround = new RegExp(`^${blank}|${blank}$`, "g");
 
+/** A name needs a letter, in any alphabet. Four Hangul fillers count as letters, although they show nothing. */
+const hasLetter = (name: string) => /\p{L}/u.test(name.replace(/[\u115F\u1160\u3164\uFFA0]/g, ""));
+
 /** English letters, digits and the signs that Supabase Auth takes. It refuses any other email. */
 const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z0-9-]*[a-z0-9]$/i;
 
@@ -71,7 +74,7 @@ export function checkSignUp(form: Record<string, string | undefined>, today: str
   if (role !== "parent" && role !== "babysitter") errors.role = messages.role;
 
   const first_name = text("first_name");
-  if (!first_name) errors.first_name = messages.first_name;
+  if (!hasLetter(first_name)) errors.first_name = messages.first_name;
 
   const phone = text("phone").replace(/[\s-]/g, "");
   if (!/^05[0-9]{8}$/.test(phone)) errors.phone = messages.phone;
@@ -82,7 +85,10 @@ export function checkSignUp(form: Record<string, string | undefined>, today: str
 
   // A babysitter must give a last name. For a parent it is optional, and an empty one is not sent (AC1.4).
   const last_name = text("last_name");
-  if (last_name) data.last_name = last_name;
+  if (last_name) {
+    if (!hasLetter(last_name)) errors.last_name = messages.last_name;
+    data.last_name = last_name;
+  }
 
   if (role === "babysitter") {
     if (!last_name) errors.last_name = messages.last_name;

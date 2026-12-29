@@ -1,17 +1,24 @@
 -- Two rules that a direct call could break, found by the breaker agent on 2026-12-29.
 
--- A text without the blanks around it. btrim alone removes only ordinary spaces, so a name made of a
--- tab, a new line or an invisible character passed as a name (AC1.2, AC1.4). The app has the same list
--- in src/lib/sign-up.ts.
+-- A text without the blanks around it. btrim alone removes only ordinary spaces. The app has the same
+-- list in src/lib/sign-up.ts.
 create function public.trimmed(value text) returns text
 language sql immutable set search_path = ''
 as $$
   select btrim(value, U&'\0009\000A\000B\000C\000D\0020\0085\00A0\00AD\061C\1680\180E\2000\2001\2002\2003\2004\2005\2006\2007\2008\2009\200A\200B\200C\200D\200E\200F\2028\2029\202A\202B\202C\202D\202E\202F\205F\2060\2061\2062\2063\2064\2066\2067\2068\2069\3000\3164\FEFF');
 $$;
 
-revoke execute on function public.trimmed(text) from public, anon, authenticated;
+-- A name needs at least one letter, in any alphabet, so that one made of blank or invisible signs is
+-- missing (AC1.2, AC1.4). Unicode counts four Hangul fillers as letters, although they show nothing.
+create function public.has_letter(value text) returns boolean
+language sql immutable set search_path = ''
+as $$
+  select translate(value, U&'\115F\1160\3164\FFA0', '') collate pg_catalog."und-x-icu" ~ '[[:alpha:]]';
+$$;
 
--- As before, with trimmed instead of btrim.
+revoke execute on function public.trimmed(text), public.has_letter(text) from public, anon, authenticated;
+
+-- As before, with trimmed instead of btrim, and with has_letter.
 create or replace function public.create_profile_from_sign_up() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
@@ -28,12 +35,12 @@ declare
 begin
   if coalesce(details ->> 'adult', '') <> 'true' then raise exception 'adult_not_declared'; end if;
   if role_text is null or role_text not in ('parent', 'babysitter') then raise exception 'role_invalid'; end if;
-  if jsonb_typeof(details -> 'first_name') is distinct from 'string' or first_name = '' then
+  if jsonb_typeof(details -> 'first_name') is distinct from 'string' or not public.has_letter(first_name) then
     raise exception 'first_name_missing';
   end if;
   if phone is null or phone !~ '^05[0-9]{8}$' then raise exception 'phone_invalid'; end if;
   if (last_name_sent or role_text = 'babysitter')
-    and (jsonb_typeof(details -> 'last_name') is distinct from 'string' or last_name is null) then
+    and (jsonb_typeof(details -> 'last_name') is distinct from 'string' or last_name is null or not public.has_letter(last_name)) then
     raise exception 'last_name_missing';
   end if;
 
