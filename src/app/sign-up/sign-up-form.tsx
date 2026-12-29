@@ -140,7 +140,7 @@ export function SignUpForm({ today }: { today: string }) {
             </legend>
             <label>
               <span>יום</span>
-              <select name="birth_day" defaultValue={state.values.birth_day ?? ""} aria-label="יום">
+              <select name="birth_day" defaultValue={state.values.birth_day ?? ""} aria-label="יום" aria-required="true">
                 <option value="">יום</option>
                 {Array.from({ length: 31 }, (_, i) => (
                   <option key={i} value={i + 1}>
@@ -151,7 +151,7 @@ export function SignUpForm({ today }: { today: string }) {
             </label>
             <label>
               <span>חודש</span>
-              <select name="birth_month" defaultValue={state.values.birth_month ?? ""} aria-label="חודש">
+              <select name="birth_month" defaultValue={state.values.birth_month ?? ""} aria-label="חודש" aria-required="true">
                 <option value="">חודש</option>
                 {months.map((month, i) => (
                   <option key={month} value={i + 1}>
@@ -162,7 +162,7 @@ export function SignUpForm({ today }: { today: string }) {
             </label>
             <label>
               <span>שנה</span>
-              <select name="birth_year" defaultValue={state.values.birth_year ?? ""} aria-label="שנה">
+              <select name="birth_year" defaultValue={state.values.birth_year ?? ""} aria-label="שנה" aria-required="true">
                 <option value="">שנה</option>
                 {years.map((year) => (
                   <option key={year} value={year}>

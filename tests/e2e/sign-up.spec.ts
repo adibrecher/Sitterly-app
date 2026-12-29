@@ -34,8 +34,12 @@ test("AC1.2 every required field is marked, and the last name only for a babysit
   await expect(mark("שם משפחה")).toHaveCount(0);
   await page.getByLabel("בייביסיטר", { exact: true }).check();
   for (const name of [...always, "שם משפחה", "תאריך לידה"]) await expect(mark(name), name).toBeVisible();
+  // Told to screen readers too.
+  for (const name of ["שם משפחה", "יום", "חודש", "שנה", "מייל", "מלאו לי 18"])
+    await expect(page.getByLabel(name), name).toHaveAttribute("aria-required", "true");
   await page.getByLabel("הורה", { exact: true }).check();
   await expect(mark("שם משפחה")).toHaveCount(0);
+  await expect(page.getByLabel("שם משפחה")).toHaveAttribute("aria-required", "false");
   for (const name of always) await expect(mark(name), name).toBeVisible();
 });
 

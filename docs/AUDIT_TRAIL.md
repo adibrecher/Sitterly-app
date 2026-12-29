@@ -562,3 +562,14 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Verification after the fixes: `npm run lint` and `npm run typecheck` passed, `npm run test:unit` 81 passed, `npm run test:e2e` 185 passed and 15 skipped. The database results above still hold, because nothing they test changed.
 - Second review: the `reviewer` agent found nothing that must be fixed. From its suggestions, DESIGN.md and AC5.3 were worded more exactly. Left as known limits: the test of two requests in a row would not notice three, and S8 has no layout test of its own; on a phone, the Tab key reaches the bar at the bottom before the screen; the loading and error screens stay a narrow column on a computer.
 - Owner review: pending
+
+## 2026-12-29: the required fields of the sign-up are marked
+- Intent and why: the owner looked at the screenshots of the computer layout and asked why the required fields of the sign-up have no red asterisks, although the profile has them. The agent explained that they were never there and proposed to add them; the owner asked to put them in the same pull request.
+- Specification / acceptance criteria: AC1.2 now asks for the mark and for the line that explains it.
+- Commit before the run (SHA and message): `3168d84` "Word the computer layout exactly, and log the second review".
+- Plan, and who approved it: the owner approved the proposal, for phones and computers.
+- Commits: `8c61946` the criterion and the test, which failed on both sizes; then `b64b290` the code.
+- Actions, changed files, branch: `src/app/sign-up/` and `form.module.css`, on `claude/project-thread-u7asoh`. The last name is marked only for a babysitter, because it is optional for a parent.
+- Verification: `npm run lint` and `npm run typecheck` passed, `npm run test:unit` 81 passed, `npm run test:e2e` 187 passed and 15 skipped. The database did not change. The three sign-up screenshots in `docs/screenshots/` were taken again at 360 pixels.
+- Review: the `reviewer` agent found no fault in the code, and asked for this entry and for new screenshots. Done from its suggestions: screen readers are told that the lists of the date of birth are required, and the test checks it. These last changes were not reviewed again.
+- Owner review: pending
