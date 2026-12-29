@@ -20,8 +20,10 @@ export type Card = {
   actions: RequestAction[];
   /** The other side of an accepted booking (AC4.16). */
   call?: { phone: string; name: string };
-  /** More words for the window of an answer, such as the date and hours. */
-  ask?: string;
+  /** The date and hours, for the windows of an answer. */
+  when?: string;
+  /** What accepting shares, for its window. */
+  shares?: string;
 };
 
 type Act = (
@@ -43,14 +45,14 @@ const windows: Record<
 > = {
   accept: {
     title: "לאשר את הבקשה?",
-    text: (card) => card.ask ?? "",
+    text: (card) => [card.when, card.shares].filter(Boolean).join("\n"),
     yes: "כן, לאשר",
     working: "שולחים את התשובה...",
   },
   decline: {
     title: "לדחות את הבקשה?",
     text: (card) =>
-      [card.ask, "אי אפשר לשנות את התשובה אחרי הדחייה."]
+      [card.when, "אי אפשר לשנות את התשובה אחרי הדחייה."]
         .filter(Boolean)
         .join("\n"),
     yes: "כן, לדחות",

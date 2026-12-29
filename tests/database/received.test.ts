@@ -102,7 +102,7 @@ describe("what a babysitter sees in Requests received", () => {
     expect((await received())[0].state).toBe("unavailable");
     expect((await accept(sitter, id)).error?.message).toBe("hours_not_available");
     expect(await statusOf(id)).toBe("pending");
-    // It can still be declined, and is accepted again once the hours are back.
+    // It can be accepted again once the hours are back.
     await must(addHours(sitter, day(3), "19:00", "23:30"));
     await must(accept(sitter, id));
   });

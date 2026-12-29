@@ -80,7 +80,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | Criterion | Kind of test | Test |
 |---|---|---|
 | AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
-| AC1.3 | database, browser | `tests/database/sign-up.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/database/free-hours.test.ts`, `tests/database/search.test.ts`, `tests/e2e/profile.spec.ts`, `tests/database/my-requests.test.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts` (the profile, the search and the parent's requests so far; the rest comes with the other screens) |
+| AC1.3 | database, browser | `tests/database/sign-up.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/database/free-hours.test.ts`, `tests/database/search.test.ts`, `tests/e2e/profile.spec.ts`, `tests/database/my-requests.test.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/database/received.test.ts`, `tests/e2e/received.spec.ts` |
 | AC1.4 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
 | AC1.5 | browser | `tests/e2e/sign-up.spec.ts` |
 | AC2.1 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` |
@@ -105,7 +105,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.3 | database, browser for the main path | `tests/database/requests.test.ts`, `tests/e2e/received.spec.ts` |
 | AC4.4 | database, browser (nothing private in the server's answer), broken on purpose | `tests/database/phone-privacy.test.ts`, `tests/database/my-requests.test.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts`, `tests/e2e/sign-up.spec.ts` (the note under the phone) |
 | AC4.5 | database | `tests/database/search.test.ts` |
-| AC4.6 | database with two attempts at the same moment, broken on purpose | `tests/database/requests.test.ts` |
+| AC4.6 | database with two attempts at the same moment, broken on purpose | `tests/database/requests.test.ts`, `tests/e2e/received.spec.ts` (what she sees) |
 | AC4.7, AC4.9 | unit (words), database, browser | `tests/unit/requests.test.ts`, `tests/database/requests.test.ts`, `tests/database/my-requests.test.ts` (no browser test yet) |
 | AC4.8 | database | `tests/database/requests.test.ts`, `tests/database/my-requests.test.ts` |
 | AC4.10 | database | `tests/database/requests.test.ts`, `tests/database/my-requests.test.ts`, `tests/database/search.test.ts` |
@@ -115,8 +115,8 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.14 | unit (words), database, browser | `tests/unit/requests.test.ts`, `tests/database/my-requests.test.ts`, `tests/e2e/requests.spec.ts` |
 | AC4.15 | unit (when), database, browser | `tests/unit/requests.test.ts`, `tests/database/received.test.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` |
 | AC4.16 | browser | `tests/e2e/received.spec.ts` |
-| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts` (all the screens so far) |
-| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts` (the profile, free hours, search and requests so far; the loading and error states of the search and request screens have no test) |
+| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (all the screens so far) |
+| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (the profile, free hours, search and both lists of requests so far; the loading and error states of the search and request screens have no test) |
 
 ### AI evaluation set
 **Why the sentences are in Hebrew:** parents will write to the app in Hebrew, so the AI has to be tested on real Hebrew. Only the Hebrew sentence is sent to the AI. The English translation is there for the reader.

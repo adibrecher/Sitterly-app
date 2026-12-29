@@ -58,7 +58,8 @@ export default async function ReceivedPage() {
       id: request.id,
       actions,
       call: contact && { phone: contact.phone, name: request.first_name },
-      ask: `${when}\nשם המשפחה שלך יוצג ל${request.first_name}, ומספרי הטלפון יוצגו לשניכם.`,
+      when,
+      shares: `שם המשפחה שלך יוצג ל${request.first_name}, ומספרי הטלפון יוצגו לשניכם.`,
       body: (
         <>
           <div>

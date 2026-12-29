@@ -216,6 +216,10 @@ test("AC5.2 a parent without requests is told so, and the bar moves between the 
   await bar(page).getByRole("link", { name: "הבקשות שלי" }).click();
   await expect(page).toHaveURL("/requests");
   await expect(page.getByText("עוד לא שלחת בקשות.")).toBeVisible();
+  // The babysitter's screen leads a parent back (AC1.3).
+  await page.goto("/received");
+  await expect(page).toHaveURL("/search");
+  await page.goto("/requests");
   await expect(bar(page).getByRole("link", { name: "הבקשות שלי" })).toHaveAttribute("aria-current", "page");
   await page.getByRole("main").getByRole("link", { name: "לחיפוש" }).click();
   await expect(page).toHaveURL("/search");

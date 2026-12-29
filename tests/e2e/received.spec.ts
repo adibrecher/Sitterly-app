@@ -107,6 +107,7 @@ test("AC4.3 AC4.15 declining asks first, and a declined request can be deleted f
   await button(page, name, "דחייה").click();
   const dialog = page.getByRole("dialog", { name: "לדחות את הבקשה?" });
   await expect(dialog).toContainText("אי אפשר לשנות את התשובה אחרי הדחייה.");
+  await expect(dialog).not.toContainText("מספרי הטלפון"); // declining shares nothing
   await dialog.getByRole("button", { name: "כן, לדחות" }).click();
   await expect(status(page, "הבקשה נדחתה.")).toBeVisible();
   await expect(card(page, name)).toContainText("נדחתה");
@@ -143,7 +144,6 @@ test("AC4.13 AC4.6 a request whose hours are booked or deleted has no buttons, a
   await expect(card(page, gone)).toContainText("כבר לא זמינה");
   await expect(card(page, gone)).toContainText("השעות האלה כבר לא ברשימת השעות הפנויות שלך.");
   for (const name of [booked, gone]) await expect(card(page, name).getByRole("button")).toHaveCount(0);
-  // Waiting requests come first, so these come after the booking only if none waits.
   await expect(card(page, winner)).toContainText("מאושרת");
 });
 
