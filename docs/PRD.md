@@ -46,7 +46,7 @@ Mark an item only when it is really finished.
 - [x] Profile and free hours
 - [x] Regular search
 - [x] Request, accept, decline, phones after acceptance
-- [ ] Cancellation and its in-app notice
+- [x] Cancellation and its in-app notice
 
 **Stage 3: AI, checks, demo**
 - [ ] AI search with fallback, and its evaluation
