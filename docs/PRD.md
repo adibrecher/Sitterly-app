@@ -45,7 +45,7 @@ Mark an item only when it is really finished.
 - [ ] Sign-up and roles, and the two buttons on the welcome screen that lead to sign-up and sign-in
 - [x] Profile and free hours
 - [x] Regular search
-- [ ] Request, accept, decline, phones after acceptance
+- [x] Request, accept, decline, phones after acceptance
 - [ ] Cancellation and its in-app notice
 
 **Stage 3: AI, checks, demo**
