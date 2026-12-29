@@ -14,6 +14,7 @@ export default async function SignUpPage() {
     <div className={styles.beside}>
       <main className={styles.main}>
         <h1>הרשמה מהירה</h1>
+        <p className={styles.explain}>שדות עם * הם חובה.</p>
         <SignUpForm today={israelToday()} />
       </main>
       <div className={styles.drawing}>

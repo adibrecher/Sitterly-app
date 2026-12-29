@@ -11,6 +11,11 @@
   font-weight: 600;
 }
 
+/* A line that belongs to the title above it. */
+.main .explain {
+  margin: -1.25rem 0 1.5rem;
+}
+
 .form {
   display: flex;
   flex-direction: column;
