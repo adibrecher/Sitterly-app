@@ -67,7 +67,7 @@ Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with 
 
 **Changed on 2026-12-26:** the badge shapes are star, cloud and heart. The sketches still show the earlier circle and rectangle; the real screen is in [S7-my-profile.png](screenshots/S7-my-profile.png), and its free hours are in [S7-free-hours.png](screenshots/S7-free-hours.png) and [S7-free-hours-list.png](screenshots/S7-free-hours-list.png). The parent's screens as built are in [S3-search.png](screenshots/S3-search.png), [S4-results.png](screenshots/S4-results.png), [S4-no-results.png](screenshots/S4-no-results.png), [S5-profile.png](screenshots/S5-profile.png), [S6-my-requests.png](screenshots/S6-my-requests.png) and [S6-cancel.png](screenshots/S6-cancel.png).
 
-**Not built yet (2026-12-29):** the sentence box in S3, and the button that cancels an accepted booking in S6 and S8. S3 has a sign-out button at the bottom. The bar at the bottom stays in sight on all the parent's screens.
+**Not built yet (2026-12-29):** the sentence box in S3, and the button that cancels an accepted booking in S6 and S8. The real S8 is in [S8-requests.png](screenshots/S8-requests.png) and [S8-accept.png](screenshots/S8-accept.png); its sketch below is the earlier one. S3 has a sign-out button at the bottom. The bar at the bottom stays in sight on all the parent's screens.
 
 The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. The two sketches of S6 were added on 2026-12-27. After seeing them, the owner added the button that cancels a waiting request, and chose its size and place: the size of "Cancel booking", at the start of the row, where the call button is on an accepted booking.
 

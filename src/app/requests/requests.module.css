@@ -136,3 +136,10 @@
   font-size: 1.125rem;
   font-weight: 600;
 }
+
+/* A button alone may take more than its half, so that its words stay on one line. */
+.buttons > :only-child {
+  justify-self: start;
+  min-width: 100%;
+  white-space: nowrap;
+}
