@@ -18,6 +18,8 @@ export type MyRequest = {
   note: string | null;
   cancelled_by_me: boolean;
   cancelled_before_answer: boolean;
+  /** The other side cancelled this booking, and this list has not shown it yet (AC4.11). */
+  cancelled_new: boolean;
 };
 
 /** What a babysitter sees about a request she received. The database sends nothing private. */
@@ -32,6 +34,8 @@ export type ReceivedRequest = {
   note: string | null;
   cancelled_by_me: boolean;
   cancelled_before_answer: boolean;
+  /** The other side cancelled this booking, and this list has not shown it yet (AC4.11). */
+  cancelled_new: boolean;
 };
 
 /** The other side of an accepted booking, which the rule on contacts shows only then (AC4.16). */
@@ -53,6 +57,12 @@ export const canCancel = ({ state }: { state: RequestState }) => state === "pend
 
 /** The babysitter can cancel a request that she cannot answer, so that it does not wait (AC4.13). */
 export const canCancelReceived = ({ state }: { state: RequestState }) => state === "booked" || state === "unavailable";
+
+/** Either side can cancel an accepted booking until it starts (AC4.9). */
+export const canCancelBooking = (
+  { state, starts_at }: { state: RequestState; starts_at: string },
+  now = new Date(),
+) => state === "accepted" && new Date(starts_at) > now;
 
 /** Only a request that can no longer happen can be deleted from a list (AC4.15). */
 export const canDelete = ({ state }: { state: RequestState }) =>

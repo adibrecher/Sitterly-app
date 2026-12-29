@@ -2,7 +2,7 @@
 
 A web app that helps parents find and book available babysitters.
 
-> **Status, 29 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in, the babysitter's profile with her free hours, the parent's regular search, sending a request, and the babysitter's screen of requests received, where she accepts or declines. Cancelling an accepted booking on a screen comes next. This page describes the planned product and is updated as the work moves forward.
+> **Status, 29 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in, the babysitter's profile with her free hours, the parent's regular search, sending a request, and the babysitter's screen of requests received, where she accepts or declines. Either side can cancel an accepted booking, and the other side sees it marked as new in its list, with a dot in the bar at the bottom. This page describes the planned product and is updated as the work moves forward.
 
 Sitterly is a personal project for the Vibe Coding course. Submission date: 18 January 2027.
 
@@ -21,7 +21,7 @@ Sitterly puts both sides in one place: a parent finds someone who is really free
 3. The parent sees only babysitters who are free for all of those hours, opens a profile and sends a request.
 4. The babysitter accepts or declines.
 5. After she accepts, both sides see each other's phone number and settle the details by phone. Those hours no longer appear in search.
-6. The parent can cancel a request that was not answered yet, and each side can delete a request that can no longer happen from its own list. After acceptance, either side can cancel until the booking starts: the hours become free again, and the other side sees a notice in the app.
+6. The parent can cancel a request that was not answered yet, and each side can delete a request that can no longer happen from its own list. After acceptance, either side can cancel until the booking starts: the hours become free again, and the other side sees the booking marked as new in its list.
 
 ## Features
 

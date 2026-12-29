@@ -93,7 +93,7 @@ test("AC4.3 AC4.4 AC4.16 accepting asks first, and then both sides see each othe
   await expect(request).toContainText(`${name} Of-the-parent`);
   await expect(request).toContainText("טלפון: 050-000-0091");
   await expect(request.getByRole("link", { name: `חיוג ל${name}` })).toHaveAttribute("href", "tel:0500000091");
-  await expect(request.getByRole("button")).toHaveCount(0);
+  await expect(request.getByRole("button")).toHaveText(["ביטול ההזמנה"]); // the answer cannot change (AC4.9)
   expect((await onlyRequest(asker)).state).toBe("accepted");
 });
 

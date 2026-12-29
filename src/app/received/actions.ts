@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/current-user";
 import {
   type ActionState,
+  bookingRefusals,
   deleteRefusals,
   failed,
   type RequestAction,
@@ -35,19 +36,21 @@ const functions = {
   accept: "accept_request",
   decline: "decline_request",
   cancel: "cancel_request",
+  cancelBooking: "cancel_booking",
   delete: "hide_request",
 } as const;
 const done = {
   accept: "הבקשה אושרה.",
   decline: "הבקשה נדחתה.",
   cancel: "הבקשה בוטלה.",
+  cancelBooking: "ההזמנה בוטלה.",
   delete: "הבקשה נמחקה מהרשימה.",
 };
-const refusals = { accept: answerRefusals, decline: answerRefusals, cancel: cancelRefusals, delete: deleteRefusals };
+const refusals = { accept: answerRefusals, decline: answerRefusals, cancel: cancelRefusals, cancelBooking: bookingRefusals, delete: deleteRefusals };
 
 /**
- * Accepts or declines a request (AC4.3), cancels one that she cannot answer (AC4.13), or deletes one
- * from her list (AC4.15).
+ * Accepts or declines a request (AC4.3), cancels one that she cannot answer (AC4.13) or an accepted
+ * booking (AC4.9), or deletes one from her list (AC4.15).
  */
 export async function actOnReceived(
   _previous: ActionState,
