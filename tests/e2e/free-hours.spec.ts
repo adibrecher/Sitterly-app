@@ -146,6 +146,7 @@ test("AC2.7 adding free hours after a refused save keeps the neighborhoods she m
   await expect(page.getByText("הפרופיל נשמר.")).toBeVisible();
   await page.reload();
 
+  await page.getByRole("button", { name: "עריכה" }).click();
   await page.getByText("שכונות בחולון").click();
   await page.getByLabel("קריית שרת").check();
   await page.getByLabel("תיאור קצר").fill("");
@@ -178,4 +179,23 @@ test("AC5.2 when the connection is lost while adding hours, she is told and keep
   await expect(page.getByRole("main").getByRole("alert")).toHaveText("לא הצלחנו לשמור את השינוי. אפשר לנסות שוב.");
   await expect(field(page, "משעה")).toHaveText("18:00");
   await page.context().setOffline(false);
+});
+
+test("AC2.10 free hours are added also while a saved profile is shown as text", async ({ page }, info) => {
+  await fillBabysitter(page, newEmail("noa", info), { day: "1", month: "1", year: "2000" });
+  await create(page);
+  await page.getByRole("button", { name: "הוספת עיר" }).click();
+  await page.getByRole("button", { name: "חולון", exact: true }).click();
+  await page.getByLabel("שנות ניסיון").fill("0");
+  await page.getByLabel("₪ לשעה").fill("50");
+  await page.getByLabel("תיאור קצר").fill("סבלנית.");
+  await page.getByRole("button", { name: "שמירה" }).click();
+  await expect(page.getByText("הפרופיל נשמר.")).toBeVisible();
+  await page.getByRole("button", { name: "הוספת שעות" }).click();
+  await pickTimes(page, "18:00", "21:00");
+  await add(page);
+  await expect(page.getByText("השעות נוספו.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "עריכה" })).toBeVisible();
+  await page.getByRole("button", { name: /^מחיקת / }).click();
+  await expect(page.getByText("השעות נמחקו.")).toBeVisible();
 });
