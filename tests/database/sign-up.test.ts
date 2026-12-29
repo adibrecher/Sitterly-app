@@ -61,6 +61,14 @@ describe("AC1.1 a valid sign-up creates the account", () => {
     expect(await must(admin.from("birth_dates").select("*").eq("user_id", id))).toEqual([]);
   });
 
+  test("AC1.1 names in other alphabets are accepted", async () => {
+    for (const first_name of ["José", "Мария", "سارة", "א"]) {
+      const { client, data, error } = await signUp({ ...parent, first_name });
+      expect(error, first_name).toBeNull();
+      expect(await must(client.from("profiles").select("first_name").eq("user_id", data.user!.id).single())).toEqual({ first_name });
+    }
+  });
+
   test("AC1.1 a name keeps the spaces and hyphens inside it, and loses blanks around it", async () => {
     const { client, data, error } = await signUp({ ...parent, first_name: "\tבת אל\n", last_name: "\u00A0בר-לב\u200F" });
     expect(error).toBeNull();
@@ -101,11 +109,17 @@ describe("AC1.2 a missing or invalid detail creates no account", () => {
     ["first name of a tab and a new line", { ...parent, first_name: "\t\n" }],
     ["first name of a non-breaking space", { ...parent, first_name: "\u00A0" }],
     ["first name of invisible characters", { ...parent, first_name: "\u200B\u200F\uFEFF" }],
+    ["first name of a blank Braille sign", { ...parent, first_name: "\u2800" }],
+    ["first name of Hangul fillers", { ...parent, first_name: "\u115F\u1160\u3164\uFFA0" }],
+    ["first name of other invisible signs", { ...parent, first_name: "\u034F\uFE0F\u206A\u{E0020}" }],
+    ["first name without a letter", { ...parent, first_name: "12-3." }],
     ["first name that is not text", { ...parent, first_name: { a: 1 } }],
     ["no phone", { ...parent, phone: undefined }],
     ["phone that is not an Israeli mobile", { ...parent, phone: "0312345678" }],
     ["phone too short", { ...parent, phone: "050123456" }],
     ["password of 7 characters", parent, "seven-c"],
+    ["password of 73 bytes", parent, "x".repeat(73)],
+    ["password of 37 Hebrew letters", parent, "א".repeat(37)],
   ];
   for (const [name, details, password] of cases) {
     test(`AC1.2 ${name}`, async () => {
@@ -114,6 +128,14 @@ describe("AC1.2 a missing or invalid detail creates no account", () => {
       expect(await accountExists(email)).toBe(false);
     });
   }
+});
+
+test("AC1.2 an email in Hebrew letters creates no account, even by a direct call", async () => {
+  const email = `דוד-${crypto.randomUUID()}@example.com`;
+  const client = createClient(url, publicKey, options);
+  const { error } = await client.auth.signUp({ email, password: "eight-ch", options: { data: parent } });
+  expect(error).not.toBeNull();
+  expect(await accountExists(email)).toBe(false);
 });
 
 describe("AC1.3 the role is fixed", () => {
@@ -152,6 +174,7 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
     ["last name of a new line", { ...babysitter, last_name: "\n" }],
     ["last name of an invisible character", { ...babysitter, last_name: "\u200B" }],
     ["a parent with a last name of a tab", { ...parent, last_name: "\t" }],
+    ["last name of a Hangul filler", { ...babysitter, last_name: "\u115F" }],
     ["no date of birth", { ...babysitter, birth_date: undefined }],
     ["a date that does not exist", { ...babysitter, birth_date: "2000-02-30" }],
     ["a parent with an empty last name", { ...parent, last_name: " " }],

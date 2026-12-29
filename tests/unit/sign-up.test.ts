@@ -37,6 +37,10 @@ describe("AC1.1 valid details become the details sent to sign-up", () => {
     expect(checkSignUp({ ...parent, password }, today)).toMatchObject({ ok: true, password });
   });
 
+  test.each(["בת אל", "José", "Мария", "سارة", "O'Neil", "א"])("AC1.1 the name %s", (first_name) => {
+    expect(checkSignUp({ ...parent, first_name }, today)).toMatchObject({ ok: true, data: { first_name } });
+  });
+
   test("AC1.1 a babysitter, with spaces trimmed", () => {
     const result = checkSignUp({ ...babysitter, first_name: " Noa ", last_name: " Invented " }, today);
     expect(result).toEqual({
@@ -69,6 +73,11 @@ describe("AC1.2 a missing or wrong detail names the field to fix", () => {
     ["first_name", { ...parent, first_name: "\t\n" }],
     ["first_name", { ...parent, first_name: "\u200B\u200F" }],
     ["last_name", { ...babysitter, last_name: "\u00A0\u200B" }],
+    ["first_name", { ...parent, first_name: "\u2800" }],
+    ["first_name", { ...parent, first_name: "\u115F\u1160\u3164\uFFA0" }],
+    ["first_name", { ...parent, first_name: "\u034F\uFE0F\u206A\u{E0020}" }],
+    ["first_name", { ...parent, first_name: "12-3." }],
+    ["last_name", { ...babysitter, last_name: "\u115F" }],
     ["role", { ...parent, role: "" }],
     ["first_name", { ...parent, first_name: "  " }],
     ["phone", { ...parent, phone: "0300000001" }],
