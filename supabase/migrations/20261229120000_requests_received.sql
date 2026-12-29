@@ -1,5 +1,5 @@
 -- The babysitter's Requests received (S8), answers that check the free hours again, and deleting a
--- request from one's own list (AC2.8, AC4.3, AC4.13, AC4.15).
+-- request from one's own list (AC2.8, AC4.3, AC4.13, AC4.14, AC4.15).
 
 -- Each side hides a request only from its own list (AC4.15). Nobody writes these directly.
 alter table public.requests
@@ -148,6 +148,32 @@ begin
       case when public.request_state(r) = 'pending' then r.starts_at end,
       r.created_at desc,
       r.id;
+end;
+$$;
+
+-- The parent cancels a request that waits, as before (AC4.14). The babysitter can cancel one only
+-- when she cannot answer it, because its hours are booked or no longer free (AC4.13).
+create or replace function public.cancel_request(request_id uuid) returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  found_request public.requests;
+begin
+  select * into found_request from public.requests
+  where id = request_id and auth.uid() in (parent_id, sitter_id) for update;
+
+  if not found then raise exception 'request_not_found'; end if;
+  if found_request.cancelled_before_answer then raise exception 'request_already_cancelled'; end if;
+  if found_request.status <> 'pending' then raise exception 'request_already_answered'; end if;
+  if found_request.starts_at <= now() then raise exception 'request_expired'; end if;
+  if auth.uid() = found_request.sitter_id
+    and public.request_state(found_request) not in ('booked', 'unavailable') then
+    raise exception 'request_can_be_answered';
+  end if;
+
+  update public.requests
+  set status = 'cancelled', cancelled_by = auth.uid(), cancelled_before_answer = true
+  where id = found_request.id;
 end;
 $$;
 

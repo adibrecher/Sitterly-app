@@ -4,6 +4,7 @@ import { cityName } from "@/lib/cities";
 import { requireUser } from "@/lib/current-user";
 import {
   canAnswer,
+  canCancelReceived,
   canDelete,
   type Contact,
   explainReceived,
@@ -53,6 +54,7 @@ export default async function ReceivedPage() {
         : undefined;
     const actions: RequestAction[] = [];
     if (canAnswer(request)) actions.push("accept", "decline");
+    if (canCancelReceived(request)) actions.push("cancel");
     if (canDelete(request)) actions.push("delete");
     return {
       id: request.id,

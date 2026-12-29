@@ -51,6 +51,9 @@ export const stateNames: Record<RequestState, string> = {
 /** The parent can cancel a request that waits, also when it is no longer available (AC4.14). */
 export const canCancel = ({ state }: { state: RequestState }) => state === "pending" || state === "unavailable";
 
+/** The babysitter can cancel a request that she cannot answer, so that it does not wait (AC4.13). */
+export const canCancelReceived = ({ state }: { state: RequestState }) => state === "booked" || state === "unavailable";
+
 /** Only a request that can no longer happen can be deleted from a list (AC4.15). */
 export const canDelete = ({ state }: { state: RequestState }) =>
   state === "declined" || state === "expired" || state === "cancelled" || state === "ended";
@@ -83,9 +86,14 @@ export function explain(request: MyRequest): string {
     case "unavailable":
       return `השעות האלה כבר לא פנויות.\n${another}`;
     case "cancelled":
-      if (request.cancelled_before_answer) return "הבקשה בוטלה על ידך לפני שהתקבלה תשובה.";
-      return request.cancelled_by_me ? "ההזמנה בוטלה על ידך." : `ההזמנה בוטלה על ידי ${request.first_name}.`;
+      return cancelledText(request);
   }
+}
+
+/** Who cancelled, and whether it was a request before an answer or a booking. */
+function cancelledText(request: { first_name: string; cancelled_by_me: boolean; cancelled_before_answer: boolean }) {
+  const by = request.cancelled_by_me ? "על ידך" : `על ידי ${request.first_name}`;
+  return request.cancelled_before_answer ? `הבקשה בוטלה ${by} לפני שהתקבלה תשובה.` : `ההזמנה בוטלה ${by}.`;
 }
 
 /** What the state means for the babysitter, with each sentence on its own line. */
@@ -105,8 +113,7 @@ export function explainReceived(request: ReceivedRequest): string {
     case "unavailable":
       return "השעות האלה כבר לא ברשימת השעות הפנויות שלך.";
     case "cancelled":
-      if (request.cancelled_before_answer) return `הבקשה בוטלה על ידי ${request.first_name} לפני שהתקבלה תשובה.`;
-      return request.cancelled_by_me ? "ההזמנה בוטלה על ידך." : `ההזמנה בוטלה על ידי ${request.first_name}.`;
+      return cancelledText(request);
   }
 }
 

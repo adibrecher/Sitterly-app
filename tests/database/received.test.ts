@@ -147,10 +147,10 @@ describe("AC4.13 the babysitter cancels a request that is booked or no longer av
   test("AC4.13 a waiting request that she can answer, an answered one or another's cannot be cancelled by her", async () => {
     const free = await sent(dana, "18:00", "19:00");
     expect((await cancel(sitter, free)).error?.message).toBe("request_can_be_answered");
+    const locked = await sent(dana, "20:00", "23:00");
     const booking = await sent(gil, "22:00", "23:30");
     await must(accept(sitter, booking));
     expect((await cancel(sitter, booking)).error?.message).toBe("request_already_answered");
-    const locked = await sent(dana, "20:00", "23:00");
     const other = await newSitter("Tal");
     expect((await cancel(other, locked)).error?.message).toBe("request_not_found");
     expect([await statusOf(free), await statusOf(booking), await statusOf(locked)]).toEqual(["pending", "accepted", "pending"]);
