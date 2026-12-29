@@ -103,9 +103,16 @@ describe("AC1.4 a babysitter gives her last name and an adult date of birth", ()
     expect(checkSignUp(born, "2026-03-01").ok).toBe(true);
   });
 
-  test("AC1.4 a parent's last name and date of birth are not sent", () => {
-    const result = checkSignUp({ ...babysitter, role: "parent" }, today);
-    expect(result.ok && result.data).toEqual({ role: "parent", first_name: "Dana", phone: "0500000001", adult: true });
+  test("AC1.4 a parent's date of birth is not sent, and her last name is, trimmed", () => {
+    const result = checkSignUp({ ...babysitter, role: "parent", last_name: " Invented " }, today);
+    expect(result.ok && result.data).toEqual({ role: "parent", first_name: "Dana", last_name: "Invented", phone: "0500000001", adult: true });
+  });
+
+  test("AC1.4 a parent's last name is optional, and an empty one is not sent", () => {
+    for (const last_name of [undefined, "", "   "]) {
+      const result = checkSignUp({ ...parent, last_name }, today);
+      expect(result.ok && result.data, String(last_name)).toEqual({ role: "parent", first_name: "Dana", phone: "0500000001", adult: true });
+    }
   });
 });
 
