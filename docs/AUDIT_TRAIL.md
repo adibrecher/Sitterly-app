@@ -546,7 +546,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Second review: the `reviewer` agent found nothing that must be fixed, and five suggestions. One was a fault of this change: a save pressed before the page was ready reloaded the page, lost what was typed and put it in the address. A browser test showed it (failed on both sizes); after the fix it passes, and what was typed now stays. The fixes after this review were not reviewed again.
 - Left as known limits: a save that ends while she already opened the free hours moves the keyboard to the edit button; and the row of the button is lower by one line while editing, because of the line about required fields above it.
 - Final verification: `npm run lint` and `npm run typecheck` passed, `npm run test:e2e` 178 passed and 8 skipped. The unit and database results above still hold, because nothing they test changed after them.
-- Owner review: pending
+- Owner review: the owner said yes to the merge on 2026-12-29, after the GitHub checks passed on `f2ebd0a`. Pull request 17 was merged as `b06aaeb`. No migration.
 
 ## 2026-12-29: the message of a saved profile goes away by itself
 - Intent and why: the owner asked that "הפרופיל נשמר." disappears a few seconds after pressing save.
@@ -554,3 +554,9 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Commit before the run (SHA and message): `f2ebd0a` "Keep what was typed when save is pressed before the page is ready, and log the second review".
 - Verification: the browser test was written first and failed on both sizes. After the code, `npx playwright test profile.spec -g AC2.10` gave 14 passed; lint and type check passed.
 - Then the owner said yes to the same for "השעות נוספו." and "השעות נמחקו." (AC2.2 changed). The browser test was written first and failed on both sizes; after the code, `npx playwright test free-hours.spec` gave 25 passed, 1 skipped.
+
+## 2026-12-29: the full name inside the badge of a saved profile
+- Intent and why: the owner asked that a saved profile shows only the chosen badge, in the center, with the first and last name in it.
+- Specification / acceptance criteria: AC2.6 changed. AC2.9 stays: parents see only the first name in the badge, because the last name is shared only after a request is accepted.
+- Commit before the run (SHA and message): `b06aaeb`, the merge of pull request 17, merged into the branch.
+- Plan, and who approved it: the owner approved a sketch. The agent proposed in it to drop the separate box with the name, so that the name does not appear twice, and to move the age beside the experience and the hourly rate.
