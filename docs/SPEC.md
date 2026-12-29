@@ -49,7 +49,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC4.8** Users see only their own requests.
 - **AC4.9** Until the start time, either side of an accepted booking can cancel it, after confirming (D6). It is cancelled immediately, without the other side's approval, and its status is *cancelled*. Nobody else can cancel it. A cancelled booking cannot be restored; the parent can send a new request.
 - **AC4.10** After a cancellation, the hours appear in search again if the free hours still exist. Pending requests that were locked only because of that booking can be accepted again (D5).
-- **AC4.11** When one side cancels an accepted booking, the other side's list (S6 for the parent, S8 for the babysitter) shows that booking with a bold frame and the label "חדש", and the bar at the bottom shows a dot next to the name of that list on every screen. Both are read from the database when a screen opens. Once the list has been opened with the booking in it, the dot is gone, and the next time the list opens the booking has no mark. The side that cancelled sees neither. Cancelling a request that was still waiting, or one that could not be answered, gives neither to either side (AC4.13, AC4.14). Nothing is sent outside the app.
+- **AC4.11** When one side cancels an accepted booking, the other side's list (S6 for the parent, S8 for the babysitter) shows that booking with a bold frame and the label "חדש", and the menu (the bar at the bottom on a phone, at the top on a computer) shows a dot next to the name of that list on every screen. Both are read from the database when a screen opens. Once the list has been opened with the booking in it, the dot is gone, and the next time the list opens the booking has no mark. The side that cancelled sees neither. Cancelling a request that was still waiting, or one that could not be answered, gives neither to either side (AC4.13, AC4.14). Nothing is sent outside the app.
 - **AC4.12** A phone number is shown only inside an accepted booking: for the parent in *My requests* (S6), for the babysitter in *Requests received* (S8). Cancelling a booking hides the phone in that booking. Another accepted booking between the same two people still shows it. A last name follows the same rule. The babysitter's date of birth is never shown to a parent, only her age (S4 and S5).
 - **AC4.13** If the babysitter deletes free hours that a pending request needs, the request is locked: it cannot be accepted, and the parent sees "no longer available". The babysitter sees "no longer available" too, or "hours already booked" when another accepted booking overlaps (D5). She cannot accept or decline it, but she can cancel it, after confirming, so that it does not wait (decided by the owner on 2026-12-29). The parent then sees that she cancelled it, and either side can delete it (AC4.15).
 - **AC4.14** Until the start time, the parent who sent a pending request can cancel it, after confirming (D6). Its status is *cancelled*: the babysitter sees that it was cancelled and cannot answer it. It cannot be restored; the parent can send a new request. If the babysitter answered first, nothing is cancelled, and the parent is told that there is already an answer. A request that is no longer available can be cancelled the same way, so that the parent does not wait for the hours to be free again; the babysitter then sees it as cancelled.
@@ -60,6 +60,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 ### Every screen
 - **AC5.1** Hebrew, right to left, usable at 360 pixels wide without sideways scrolling.
 - **AC5.2** Loading, empty, error and success states are shown in words. Every field has a label, and all actions work with a keyboard.
+- **AC5.3** In a window at least 1024 pixels wide, the screens use the width of a computer: the menu, the name Sitterly and the sign-out button are in a bar at the top; the welcome, sign-up and sign-in screens have the drawing on the left; the search fields are in one wide card; results are three in a row and requests two in a row; and on the profile screens the details are on the right, with the request (S5) or the free hours (S7) on the left. In a narrower window, the phone layout stays. Every screen has the same content and actions in both.
 
 ## 3. Architectural guidance
 See [ARCHITECTURE.md](ARCHITECTURE.md). Rules that must hold: access rules are enforced in the database, not only on screens; the AI is called only from the server, behind one replaceable function; times are stored in UTC and shown in Israel time.
@@ -71,7 +72,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). Rules that must hold: access rules are e
 | Access, phone privacy, double booking, cancellation (AC1.3, AC3.2, AC4.3 to AC4.14) | Tests against a real test database, signed in as different users |
 | Core scenario, and AI failure | End-to-end browser tests with a fake AI |
 | AI quality | The evaluation set below, against the real model, run separately from CI |
-| Clarity and layout | Owner's walk-through on a phone, with screenshots |
+| Clarity and layout | Owner's walk-through on a phone and a computer, with screenshots |
 
 For AC3.1, AC4.4 and AC4.6, break the rule on purpose once, confirm that a test fails, restore it, and record both outputs in the audit trail.
 
@@ -119,6 +120,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.16 | browser | `tests/e2e/received.spec.ts` |
 | AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (all the screens so far) |
 | AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (the profile, free hours, search and both lists of requests so far; the loading and error states of the search and request screens have no test) |
+| AC5.3 | browser at 1280, 1024 and 1023 pixels, owner's walk-through | `tests/e2e/wide-screen.spec.ts` |
 
 ### AI evaluation set
 **Why the sentences are in Hebrew:** parents will write to the app in Hebrew, so the AI has to be tested on real Hebrew. Only the Hebrew sentence is sent to the AI. The English translation is there for the reader.
