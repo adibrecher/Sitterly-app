@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
-import { checkSignUp } from "@/lib/sign-up";
+import { checkSignUp, longestName } from "@/lib/sign-up";
 import { signUp, type SignUpState } from "./actions";
 import styles from "../form.module.css";
 import screen from "../screen.module.css";
@@ -10,7 +10,7 @@ import screen from "../screen.module.css";
 const months = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
 
 /** Text fields keep what the user typed after a failed attempt, except the password. */
-function Field(props: { name: string; label: string; type?: string; state: SignUpState; autoComplete?: string; help?: string }) {
+function Field(props: { name: string; label: string; type?: string; state: SignUpState; autoComplete?: string; help?: string; maxLength?: number }) {
   const error = props.state.errors[props.name as keyof SignUpState["errors"]];
   const describedBy = [props.help && `${props.name}-help`, error && `${props.name}-error`].filter(Boolean).join(" ");
   return (
@@ -26,6 +26,7 @@ function Field(props: { name: string; label: string; type?: string; state: SignU
         name={props.name}
         type={props.type ?? "text"}
         autoComplete={props.autoComplete}
+        maxLength={props.maxLength}
         defaultValue={props.type === "password" ? undefined : props.state.values[props.name]}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
@@ -102,7 +103,7 @@ export function SignUpForm({ today }: { today: string }) {
         )}
       </fieldset>
 
-      <Field name="first_name" label="שם פרטי" state={state} autoComplete="given-name" />
+      <Field name="first_name" label="שם פרטי" state={state} autoComplete="given-name" maxLength={longestName} />
 
       {/* A parent's last name is optional (AC1.4). */}
       <Field
@@ -110,6 +111,7 @@ export function SignUpForm({ today }: { today: string }) {
         label="שם משפחה"
         state={state}
         autoComplete="family-name"
+        maxLength={longestName}
         help={role === "parent" ? "לא חובה" : undefined}
       />
 

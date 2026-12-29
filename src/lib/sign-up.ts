@@ -21,9 +21,11 @@ export const messages = {
   password_long: "הסיסמה ארוכה מדי: עד 72 תווים באנגלית.",
   role: "יש לבחור הורה או בייביסיטר.",
   first_name: "חסר שם פרטי",
+  first_name_long: "השם הפרטי ארוך מדי: עד 20 תווים.",
   phone: "חסר מספר נייד ישראלי: 10 ספרות שמתחילות ב-05",
   adult: "יש לאשר שמלאו לך 18.",
   last_name: "חסר שם משפחה",
+  last_name_long: "שם המשפחה ארוך מדי: עד 20 תווים.",
   birth_date_missing: "חסר תאריך לידה מלא",
   birth_date_impossible: "התאריך הזה לא קיים.",
   birth_date_young: "אפשר להירשם כבייביסיטר רק מגיל 18.",
@@ -39,6 +41,9 @@ const hasLetter = (name: string) => /\p{L}/u.test(name.replace(/[\u115F\u1160\u3
 
 /** English letters, digits and the signs that Supabase Auth takes. It refuses any other email. */
 const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z0-9-]*[a-z0-9]$/i;
+
+/** The most characters in a first name, and in a last name. The database has the same number. */
+export const longestName = 20;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -75,6 +80,7 @@ export function checkSignUp(form: Record<string, string | undefined>, today: str
 
   const first_name = text("first_name");
   if (!hasLetter(first_name)) errors.first_name = messages.first_name;
+  else if ([...first_name].length > longestName) errors.first_name = messages.first_name_long;
 
   const phone = text("phone").replace(/[\s-]/g, "");
   if (!/^05[0-9]{8}$/.test(phone)) errors.phone = messages.phone;
@@ -87,6 +93,7 @@ export function checkSignUp(form: Record<string, string | undefined>, today: str
   const last_name = text("last_name");
   if (last_name) {
     if (!hasLetter(last_name)) errors.last_name = messages.last_name;
+    else if ([...last_name].length > longestName) errors.last_name = messages.last_name_long;
     data.last_name = last_name;
   }
 
