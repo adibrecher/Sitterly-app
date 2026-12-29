@@ -56,6 +56,10 @@ Mark an item only when it is really finished.
 
 If time is short, drop deployment first, then visual polish. Do not drop access rules, tests or AI search.
 
+## Future requirements
+Not part of this version. For a future project that continues this one (added by the owner on 2026-12-29).
+- Email confirmation at sign-up, so that nobody can take an email that belongs to somebody else.
+
 ## Success measures
 - All acceptance criteria in SPEC.md have evidence.
 - A parent gets from the search screen to a sent request in at most four screens.
