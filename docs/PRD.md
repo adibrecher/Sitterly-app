@@ -1,6 +1,6 @@
 # Product requirements: Sitterly
 
-**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-27. Framing is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md); exact behavior is in [SPEC.md](SPEC.md).
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-29. Framing is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md); exact behavior is in [SPEC.md](SPEC.md).
 
 ## Core scenario (the demo)
 A parent needs someone tomorrow evening from 20:00 to 23:00. They search, see who is free, open a profile and send a request. The babysitter accepts. Both now see each other's phone number and continue by phone.
@@ -10,7 +10,7 @@ Only these four are built. Anything else needs the owner's approval.
 
 | ID | Capability | Includes |
 |---|---|---|
-| C1 | Sign-up | Email and password, choosing parent or babysitter, first name, phone, 18+ declaration; a babysitter also gives her last name and date of birth |
+| C1 | Sign-up | Email and password, choosing parent or babysitter, first name, phone, 18+ declaration, an optional last name for a parent; a babysitter also gives her last name and date of birth |
 | C2 | Babysitter profile | One or more cities, optional neighborhoods, years of experience, short description, hourly rate, name badge, free hours |
 | C3 | Search | By area, date and hours, with an optional neighborhood that affects only the order of results; last, also by a free Hebrew sentence using AI |
 | C4 | Booking request | One date and hours; accept or decline; phones shown to both after acceptance; either side can cancel an accepted booking, and the other side sees a notice inside the app; the parent can cancel a request that is still waiting (both added in D6) |

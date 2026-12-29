@@ -47,7 +47,7 @@ flowchart TD
 | # | Screen | Shown first | Main action | Special states |
 |---|---|---|---|---|
 | S1 | Welcome | Large sentence on what Sitterly does; below it a drawing of a young woman lifting a child, and the name Sitterly on a pink hill | "להרשמה מהירה" (quick sign-up), filled pink button | "להתחברות" (sign in), white button with a pink border |
-| S2 | Sign up / sign in | Parent or babysitter choice; a babysitter is also asked for last name and date of birth | Create account | Error next to the field; email already used; a window that asks to confirm the details that cannot be changed later |
+| S2 | Sign up / sign in | Parent or babysitter choice; a babysitter is also asked for last name and date of birth, and a parent may give a last name; a note under the name of the phone field says that the other side sees it only after the request is accepted | Create account | Error next to the field; email already used; a window that asks to confirm the details that cannot be changed later |
 | S3 | Search (parent) | Sentence box, with the regular form below | Search | AI working; AI unavailable; details missing |
 | S4 | Results (parent) | The search in words, then babysitter cards | Open profile | Loading; no results; connection error |
 | S5 | Babysitter profile (parent) | Name, cities, experience, rate, requested hours, an optional note | Send request | Hours just taken; request already sent |
@@ -55,7 +55,7 @@ flowchart TD
 | S7 | My profile and free hours (babysitter) | First name, last name and age from sign-up, badge shape and color, profile details with required fields marked by an asterisk, then upcoming free hours | Save | Required details missing, other screens locked; overlapping hours; hours with a booking |
 | S8 | Requests received (babysitter) | Waiting requests first | Accept; cancel, once accepted | No requests; hours already booked; expired; cancelled |
 
-A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept asks for confirmation, because it shares the phone numbers and the babysitter's last name. Cancel also asks for confirmation, for a waiting request and for an accepted booking, because it takes effect immediately and cannot be undone.
+A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept asks for confirmation, because it shares the phone numbers and last names. Cancel also asks for confirmation, for a waiting request and for an accepted booking, because it takes effect immediately and cannot be undone.
 
 **Cancellation notice:** the next time the other side opens the app, a message appears over any screen, for example "ההזמנה ל-24.12, 20:00-23:00, בוטלה" ("The booking for 24.12, 20:00-23:00, was cancelled"), with one button to close it.
 

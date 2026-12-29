@@ -15,14 +15,42 @@ test("AC1.1 a parent signs up and is signed in", async ({ page }, info) => {
   await expect(page.getByRole("heading", { name: "חיפוש בייביסיטר" })).toBeVisible();
 });
 
-test("AC1.4 only a babysitter is asked for her last name and date of birth", async ({ page }) => {
+test("AC1.4 a parent may give a last name, and only a babysitter is asked for a date of birth", async ({ page }) => {
   await page.goto("/sign-up");
   await page.getByLabel("הורה", { exact: true }).check();
-  await expect(page.getByLabel("שם משפחה")).toBeHidden();
+  await expect(page.getByLabel("שם משפחה")).toHaveAccessibleDescription("לא חובה");
   await expect(page.getByLabel("יום")).toBeHidden();
   await page.getByLabel("בייביסיטר", { exact: true }).check();
-  await expect(page.getByLabel("שם משפחה")).toBeVisible();
+  await expect(page.getByLabel("שם משפחה")).toHaveAccessibleDescription("");
   await expect(page.getByLabel("יום")).toBeVisible();
+});
+
+test("AC4.4 the note under the phone says who sees it, and only after acceptance", async ({ page }) => {
+  await page.goto("/sign-up");
+  await expect(page.getByLabel("טלפון נייד")).toHaveAccessibleDescription("");
+  await page.getByLabel("הורה", { exact: true }).check();
+  await expect(page.getByLabel("טלפון נייד")).toHaveAccessibleDescription("מספר הטלפון יוצג לבייביסיטר רק אחרי אישור הבקשה");
+  await page.getByLabel("בייביסיטר", { exact: true }).check();
+  await expect(page.getByLabel("טלפון נייד")).toHaveAccessibleDescription("מספר הטלפון יוצג להורה רק אחרי אישור הבקשה");
+});
+
+test("AC1.2 AC4.4 a wrong phone is named after the note", async ({ page }, info) => {
+  await fillParent(page, newEmail("wrong-phone", info));
+  await page.getByLabel("טלפון נייד").fill("123");
+  await send(page);
+  await expect(page.getByLabel("טלפון נייד")).toHaveAccessibleDescription(
+    "מספר הטלפון יוצג לבייביסיטר רק אחרי אישור הבקשה חסר מספר נייד ישראלי: 10 ספרות שמתחילות ב-05",
+  );
+});
+
+test("AC1.4 AC1.5 a parent with a last name confirms it too", async ({ page }, info) => {
+  await fillParent(page, newEmail("dana-last", info));
+  await page.getByLabel("שם משפחה").fill("Invented");
+  await send(page);
+  const window = page.getByRole("dialog");
+  await expect(window).toHaveAccessibleDescription("אחרי יצירת החשבון אי אפשר לשנות את השם ושם המשפחה.");
+  await window.getByRole("button", { name: "כן, ליצור חשבון" }).click();
+  await expect(page).toHaveURL("/search");
 });
 
 test("AC1.1 a babysitter signs up with her last name and date of birth, and lands on her profile", async ({ page }, info) => {

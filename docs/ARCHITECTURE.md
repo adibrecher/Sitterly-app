@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-27 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-29 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md); a parent's optional last name in `contacts`). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
 
 This is the current plan, not a final one. The architecture and its components can change as the work moves forward. The owner decides on each change, and the reason is recorded in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
 
@@ -38,7 +38,7 @@ sequenceDiagram
 | Table | Main fields | Who can read |
 |---|---|---|
 | `profiles` | user id, role, first name | The user; for the other side, only through search and requests |
-| `contacts` | user id, phone, last name (babysitters only) | The user; the other side only when an accepted request connects them |
+| `contacts` | user id, phone, last name (required for babysitters, optional for parents) | The user; the other side only when an accepted request connects them |
 | `birth_dates` | user id, date of birth (babysitters only) | The babysitter; parents get only the calculated age, never the date |
 | `sitter_profiles` | user id, experience, description, hourly rate, badge shape, badge color | The babysitter; parents only through search |
 | `sitter_cities` | sitter id, city | The babysitter; parents only through search |

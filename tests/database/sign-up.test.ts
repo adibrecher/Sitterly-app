@@ -61,6 +61,14 @@ describe("AC1.1 a valid sign-up creates the account", () => {
     expect(await must(admin.from("birth_dates").select("*").eq("user_id", id))).toEqual([]);
   });
 
+  test("AC1.4 a parent may give a last name", async () => {
+    const { client, data, error } = await signUp({ ...parent, last_name: " Invented " });
+    expect(error).toBeNull();
+    expect(await must(client.from("contacts").select("last_name").eq("user_id", data.user!.id).single())).toEqual({
+      last_name: "Invented",
+    });
+  });
+
   test("AC1.1 a babysitter also gets her last name and date of birth", async () => {
     const { client, data, error } = await signUp(babysitter);
     expect(error).toBeNull();
@@ -132,7 +140,8 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
     ["empty last name", { ...babysitter, last_name: " " }],
     ["no date of birth", { ...babysitter, birth_date: undefined }],
     ["a date that does not exist", { ...babysitter, birth_date: "2000-02-30" }],
-    ["a parent with a last name, which only babysitters give", { ...parent, last_name: "Invented" }],
+    ["a parent with an empty last name", { ...parent, last_name: " " }],
+    ["a parent with a last name that is not text", { ...parent, last_name: 5 }],
     ["a parent with a date of birth", { ...parent, birth_date: "2000-05-17" }],
   ];
   for (const [name, details] of missing) {
@@ -157,6 +166,18 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
     expect(await must(admin.from("contacts").select("last_name").eq("user_id", id).single())).toEqual({
       last_name: "Invented",
     });
+  });
+
+  test("AC1.4 a parent cannot change her last name, or add one later", async () => {
+    for (const details of [{ ...parent, last_name: "Invented" }, parent]) {
+      const { client, data } = await signUp(details);
+      const id = data.user!.id;
+      const before = await must(admin.from("contacts").select("last_name").eq("user_id", id).single());
+      const update = await client.from("contacts").update({ last_name: "Other" }).eq("user_id", id);
+      expect(update.error?.code).toBe("42501");
+      expect((await client.auth.updateUser({ data: { last_name: "Other" } })).error).toBeNull();
+      expect(await must(admin.from("contacts").select("last_name").eq("user_id", id).single())).toEqual(before);
+    }
   });
 
   test("AC1.4 a parent never reads a babysitter's date of birth, even after a booking", async () => {
