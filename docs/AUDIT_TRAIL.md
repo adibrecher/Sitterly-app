@@ -518,3 +518,9 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Rule broken on purpose: in `cancelled_new`, the condition that the caller is not the side that cancelled was removed for one run. `npm run test:db -- tests/database/cancel-notice.test.ts` gave 3 failed, among them `expected 1 to be +0`. The change was undone, and `npm run test:db` gave 142 passed.
 - Checks after the review: `npm run lint` and `npm run typecheck` passed, `npm run test:unit` 81 passed, `npm run test:db` 142 passed, `npm run test:e2e` 161 passed and 7 skipped.
 - Second review: the `reviewer` agent found nothing that must be fixed. Left as known limits, for the owner: after Back, the dot can show for a moment until the database answers, and Back to a list can show "חדש" once more from the browser's copy; the dot is read through a server function, which waits behind another button press for a moment.
+
+## 2026-12-29: a small edit button on a saved profile
+- Intent and why: the owner asked that a saved profile no longer shows a large save button each time. A smaller button at the side starts editing, and in the same place it becomes save.
+- Specification / acceptance criteria: AC2.10 is new. AC2.1, AC2.6, AC2.7 and AC2.9 stay as they are.
+- Commit before the run (SHA and message): `3e479ee` "Merge pull request #15 from adibrecher/claude/project-thread-87xqz9".
+- Plan, and who approved it: the agent made a sketch first. The owner remarked that the edit button stood beside the name, which cannot be changed, so it moved beside a new title, "הפרטים שלי". The owner then approved the second sketch and the start of building, with three things the agent proposed: a cancel button beside save, a row of buttons that stays in sight while scrolling, and the large save button only the first time.
