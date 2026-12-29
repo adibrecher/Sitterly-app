@@ -75,3 +75,13 @@
   fill: #cfe5d0;
   stroke: #cfe5d0;
 }
+
+/* On her own page (S5). */
+.large {
+  max-width: 9rem;
+  font-size: 1.625rem;
+}
+
+.large .long {
+  font-size: 1.125rem;
+}

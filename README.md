@@ -2,7 +2,7 @@
 
 A web app that helps parents find and book available babysitters.
 
-> **Status, 26 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in and the babysitter's profile with her free hours so far. This page describes the planned product and is updated as the work moves forward.
+> **Status, 29 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in, the babysitter's profile with her free hours, the parent's regular search, sending a request, and the babysitter's screen of requests received, where she accepts or declines. Either side can cancel an accepted booking, and the other side sees it marked as new in its list, with a dot in the bar at the bottom. This page describes the planned product and is updated as the work moves forward.
 
 Sitterly is a personal project for the Vibe Coding course. Submission date: 18 January 2027.
 
@@ -21,7 +21,7 @@ Sitterly puts both sides in one place: a parent finds someone who is really free
 3. The parent sees only babysitters who are free for all of those hours, opens a profile and sends a request.
 4. The babysitter accepts or declines.
 5. After she accepts, both sides see each other's phone number and settle the details by phone. Those hours no longer appear in search.
-6. Either side can cancel until the booking starts. The hours become free again, and the other side sees a notice in the app.
+6. The parent can cancel a request that was not answered yet, and each side can delete a request that can no longer happen from its own list. After acceptance, either side can cancel until the booking starts: the hours become free again, and the other side sees the booking marked as new in its list.
 
 ## Features
 
@@ -78,7 +78,7 @@ Everything uses free plans. The reasons for each choice, the alternatives and th
 
 ## Privacy and safety
 
-- A phone number and a babysitter's last name are hidden until she accepts a request. The database enforces this, not only the screen.
+- Phone numbers and last names are hidden until the babysitter accepts a request. The database enforces this, not only the screen.
 - Parents see a babysitter's age, never her date of birth.
 - The database prevents two accepted bookings for the same babysitter at the same time.
 - The app stores no separate information about children, and asks parents not to write names or phone numbers in the AI search.
@@ -88,7 +88,7 @@ Everything uses free plans. The reasons for each choice, the alternatives and th
 
 ## Testing
 
-Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests are written from them. So far there are tests for the welcome screen, sign-up, the babysitter's profile and free hours, phone privacy, answering requests and double booking; the rest of this list is the plan:
+Every feature has numbered acceptance criteria in the [specification](docs/SPEC.md), and the tests are written from them. So far there are tests for the welcome screen, sign-up, the babysitter's profile and free hours, search, phone privacy, sending and answering requests, and double booking; the rest of this list is the plan:
 
 - Unit tests for time rules, form checks and AI answers.
 - Tests against a real test database for access rules, phone privacy and double booking.
@@ -111,7 +111,7 @@ The work is iterative. The architecture, the components and the decisions can ch
 |---|---|
 | Documents and screen sketches | Ready |
 | Project setup and automated checks | Ready |
-| Sign-up, profile, search and requests | Started: sign-up and sign-in screens, the babysitter's profile and free hours, the database rules for sign-up, hidden phones and double booking, and an online database that GitHub keeps up to date |
+| Sign-up, profile, search and requests | Started: sign-up and sign-in screens, the babysitter's profile and free hours, the regular search, sending a request, both lists of requests with accepting, declining and deleting, the database rules for sign-up, hidden phones and double booking, and an online database that GitHub keeps up to date |
 | AI search, full check and deployment | Not started |
 
 ## Documents

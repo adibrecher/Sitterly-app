@@ -2,9 +2,9 @@ import type { BadgeColor, BadgeShape } from "@/lib/sitter-profile";
 import styles from "./name-badge.module.css";
 
 /** A babysitter's first name inside the shape and color she chose (AC2.9). */
-export function NameBadge(props: { name: string; shape: BadgeShape; color: BadgeColor }) {
+export function NameBadge(props: { name: string; shape: BadgeShape; color: BadgeColor; large?: boolean }) {
   return (
-    <span className={`${styles.badge} ${styles[props.shape]} ${styles[props.color]}`}>
+    <span className={`${styles.badge} ${styles[props.shape]} ${styles[props.color]} ${props.large ? styles.large : ""}`}>
       <svg aria-hidden="true" viewBox="0 0 108 96">
         {props.shape === "star" && <polygon points="54,7 70,28 96,37 81,60 80,87 54,79 28,87 27,60 12,37 38,28" />}
         {props.shape === "cloud" && (

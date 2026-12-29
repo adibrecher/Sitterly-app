@@ -30,7 +30,7 @@ export async function proxy(request: NextRequest) {
     // Asks Supabase itself, so a session of a deleted user does not send the browser in circles.
     const { data } = await supabase.auth.getUser();
     if (data.user) {
-      const redirect = NextResponse.redirect(new URL("/home", request.url));
+      const redirect = NextResponse.redirect(new URL("/search", request.url));
       response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
       return redirect;
     }

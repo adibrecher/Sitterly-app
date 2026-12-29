@@ -52,13 +52,14 @@ export type TimeField = "month" | "day" | "start" | "end";
 export type TimeErrors = Partial<Record<TimeField, string>>;
 
 export const messages = {
-  month: "חסר חודש.",
-  day: "חסר יום.",
+  month: "חסר חודש",
+  day: "חסר יום",
   day_passed: "היום הזה כבר עבר.",
-  start: "חסרה שעת התחלה.",
-  end: "חסרה שעת סיום.",
+  start: "חסרה שעת התחלה",
+  end: "חסרה שעת סיום",
   identical: "שעת הסיום זהה לשעת ההתחלה.",
   started: "השעה הזאת כבר עברה.",
+  skipped: "אחת השעות לא קיימת בתאריך הזה, בגלל המעבר לשעון קיץ.",
 } as const;
 
 /** Checks a date and hours that were chosen from the lists. The database checks them again. */
@@ -88,10 +89,22 @@ export function checkTimes(
   return { ok: true, day, start, end };
 }
 
-/** For example "יום רביעי 23.12, 18:00 עד 23:30". */
-export function rangeText(startsAt: string, endsAt: string): string {
+const dayText = (day: string) => `יום ${dayLabel(day)}`;
+const spanText = (start: string, end: string) => `${start} עד ${end}${end > start ? "" : " למחרת"}`;
+
+/** Hours that were chosen, for example "יום רביעי 23.12, 18:00 עד 23:30". */
+export function hoursText(day: string, start: string, end: string): string {
+  return `${dayText(day)}, ${spanText(start, end)}`;
+}
+
+/** The day and the hours apart, for hours that are stored as moments. */
+export function rangeParts(startsAt: string, endsAt: string): { day: string; hours: string } {
   const start = inIsrael(new Date(startsAt));
-  const end = inIsrael(new Date(endsAt));
-  const nextDay = start.date === end.date ? "" : " למחרת";
-  return `יום ${dayLabel(start.date)}, ${start.hour} עד ${end.hour}${nextDay}`;
+  return { day: dayText(start.date), hours: spanText(start.hour, inIsrael(new Date(endsAt)).hour) };
+}
+
+/** The same in one line. */
+export function rangeText(startsAt: string, endsAt: string): string {
+  const { day, hours } = rangeParts(startsAt, endsAt);
+  return `${day}, ${hours}`;
 }

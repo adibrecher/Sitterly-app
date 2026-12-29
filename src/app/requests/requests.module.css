@@ -1,0 +1,161 @@
+.message {
+  outline: none;
+}
+
+.done {
+  margin: 0 0 0.75rem;
+  color: #2e6b34;
+  font-weight: 500;
+  white-space: pre-line;
+}
+
+.done:empty {
+  margin: 0;
+}
+
+.message [role="alert"] {
+  margin-bottom: 0.75rem;
+}
+
+.requests {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.requests li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid #e6d6c6;
+  border-radius: 1.75rem;
+  background: #fff;
+}
+
+.requests h2,
+.requests p {
+  margin: 0;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 6.25rem 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.requests .state {
+  width: fit-content;
+  margin-bottom: 0.375rem;
+  padding: 0.1875rem 0.875rem;
+  border-radius: 1rem;
+  background: #e9e3de;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.requests .pending {
+  background: #f8e3c4;
+}
+
+.requests .accepted {
+  background: #cfe5d0;
+}
+
+.when {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.soft {
+  color: #6e5a50;
+  font-size: 0.9375rem;
+}
+
+.lines {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* Two equal places: the first one is on the right. */
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+
+.cancel {
+  min-height: 3.125rem;
+  padding: 0 0.5rem;
+  border: 2px solid #a2333a;
+  border-radius: 1.625rem;
+  background: #fff;
+  color: #a2333a;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accept,
+.call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.125rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 1.625rem;
+  background: var(--pink-strong);
+  color: inherit;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.quiet {
+  min-height: 3.125rem;
+  padding: 0 0.5rem;
+  border: 2px solid #b9a597;
+  border-radius: 1.625rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* A button alone may take more than its half, so that its words stay on one line. */
+.buttons > :only-child {
+  justify-self: start;
+  min-width: 100%;
+  white-space: nowrap;
+}
+
+/* A booking that the other side cancelled, shown for the first time (AC4.11). */
+.requests li.new {
+  border: 3px solid #d9667f;
+  box-shadow: 0 0 0 4px var(--pink);
+}
+
+.requests .newTag {
+  width: fit-content;
+  padding: 0.125rem 0.75rem;
+  border-radius: 0.875rem;
+  background: #a8354f;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}

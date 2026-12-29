@@ -1,14 +1,16 @@
 import { beforeAll, beforeEach, describe, expect, test } from "vitest";
-import { admin, at, must, newRequest, type Person, signIn, visitor } from "./people";
+import { admin, at, makeFree, must, newRequest, type Person, signIn, visitor } from "./people";
 
 let parent: Person;
 let sitter: Person;
 let stranger: Person;
 
 beforeAll(async () => {
-  parent = await signIn("Dana", "parent", "0500000001");
-  sitter = await signIn("Noa", "babysitter", "0500000002", "Invented");
-  stranger = await signIn("Gil", "parent", "0500000003");
+  parent = await signIn("Dana", "parent", "0500000001", "Of-the-parent");
+  sitter = await signIn("Noa", "babysitter", "0500000002", "Of-the-sitter");
+  stranger = await signIn("Gil", "parent", "0500000003", "Of-the-stranger");
+  // Free hours that cover every request of these tests, since accepting checks them (AC4.13).
+  for (const person of [sitter]) await makeFree(person, at(-3, 0), at(40, 0));
 });
 
 beforeEach(async () => {
@@ -27,7 +29,10 @@ async function phonesSeenBy(person: Person): Promise<string[]> {
     await must(person.client.from("requests").select("*")),
   ]);
   const phones = rows!.map((row) => row.phone).sort();
-  expect(everything.includes("Invented")).toBe(phones.includes(sitter.phone));
+  const lastNames = { "Of-the-parent": parent, "Of-the-sitter": sitter, "Of-the-stranger": stranger };
+  for (const [lastName, owner] of Object.entries(lastNames)) {
+    expect(everything.includes(lastName), lastName).toBe(phones.includes(owner.phone));
+  }
   return phones;
 }
 
@@ -43,13 +48,15 @@ describe("AC4.4 phones stay hidden until the request is accepted", () => {
     expect(await phonesSeenBy(sitter)).toEqual([sitter.phone]);
   });
 
-  test("AC4.4 after acceptance both sides read the phone, and the parent the last name", async () => {
+  test("AC4.4 after acceptance both sides read the phone and the last name", async () => {
     const id = await newRequest(parent, sitter, at(3, 18), at(3, 21));
     await must(sitter.client.rpc("accept_request", { request_id: id }));
     expect(await phonesSeenBy(parent)).toEqual([parent.phone, sitter.phone]);
     expect(await phonesSeenBy(sitter)).toEqual([parent.phone, sitter.phone]);
-    const seen = await must(parent.client.from("contacts").select("last_name").eq("user_id", sitter.id).single());
-    expect(seen).toEqual({ last_name: "Invented" });
+    for (const [reader, other, last_name] of [[parent, sitter, "Of-the-sitter"], [sitter, parent, "Of-the-parent"]] as const) {
+      const seen = await must(reader.client.from("contacts").select("last_name").eq("user_id", other.id).single());
+      expect(seen).toEqual({ last_name });
+    }
   });
 
   test("AC4.4 after a decline, neither side reads the other's phone", async () => {
@@ -80,6 +87,7 @@ describe("AC4.4 phones stay hidden until the request is accepted", () => {
     const added = await parent.client.from("requests").insert({
       parent_id: parent.id,
       sitter_id: sitter.id,
+      area: "holon",
       starts_at: at(4, 18),
       ends_at: at(4, 21),
       status: "accepted",

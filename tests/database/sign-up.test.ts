@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { createClient } from "@supabase/supabase-js";
 import { inject } from "vitest";
-import { admin, at, must, newRequest, signIn } from "./people";
+import { admin, at, makeFree, must, newRequest, signIn } from "./people";
 
 const { url, publicKey } = inject("database");
 const options = { auth: { persistSession: false, autoRefreshToken: false } };
@@ -59,6 +59,14 @@ describe("AC1.1 a valid sign-up creates the account", () => {
       last_name: null,
     });
     expect(await must(admin.from("birth_dates").select("*").eq("user_id", id))).toEqual([]);
+  });
+
+  test("AC1.4 a parent may give a last name", async () => {
+    const { client, data, error } = await signUp({ ...parent, last_name: " Invented " });
+    expect(error).toBeNull();
+    expect(await must(client.from("contacts").select("last_name").eq("user_id", data.user!.id).single())).toEqual({
+      last_name: "Invented",
+    });
   });
 
   test("AC1.1 a babysitter also gets her last name and date of birth", async () => {
@@ -132,7 +140,8 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
     ["empty last name", { ...babysitter, last_name: " " }],
     ["no date of birth", { ...babysitter, birth_date: undefined }],
     ["a date that does not exist", { ...babysitter, birth_date: "2000-02-30" }],
-    ["a parent with a last name, which only babysitters give", { ...parent, last_name: "Invented" }],
+    ["a parent with an empty last name", { ...parent, last_name: " " }],
+    ["a parent with a last name that is not text", { ...parent, last_name: 5 }],
     ["a parent with a date of birth", { ...parent, birth_date: "2000-05-17" }],
   ];
   for (const [name, details] of missing) {
@@ -159,10 +168,23 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
     });
   });
 
+  test("AC1.4 a parent cannot change her last name, or add one later", async () => {
+    for (const details of [{ ...parent, last_name: "Invented" }, parent]) {
+      const { client, data } = await signUp(details);
+      const id = data.user!.id;
+      const before = await must(admin.from("contacts").select("last_name").eq("user_id", id).single());
+      const update = await client.from("contacts").update({ last_name: "Other" }).eq("user_id", id);
+      expect(update.error?.code).toBe("42501");
+      expect((await client.auth.updateUser({ data: { last_name: "Other" } })).error).toBeNull();
+      expect(await must(admin.from("contacts").select("last_name").eq("user_id", id).single())).toEqual(before);
+    }
+  });
+
   test("AC1.4 a parent never reads a babysitter's date of birth, even after a booking", async () => {
     const asker = await signIn("Dana", "parent", "0500000031");
     const sitter = await signIn("Noa", "babysitter", "0500000032", "Invented");
     const id = await newRequest(asker, sitter, at(3, 17), at(3, 20));
+    await makeFree(sitter, at(3, 17), at(3, 20));
     await must(sitter.client.rpc("accept_request", { request_id: id }));
     expect(await must(asker.client.from("birth_dates").select("*"))).toEqual([]);
   });
@@ -186,7 +208,7 @@ describe("AC1.3 only a parent asks, and only a babysitter is asked", () => {
     for (const [asker, asked] of [[dana, gil], [noa, tal], [noa, dana]]) {
       const { error } = await admin
         .from("requests")
-        .insert({ parent_id: asker.id, sitter_id: asked.id, starts_at: at(3, 17), ends_at: at(3, 20) });
+        .insert({ parent_id: asker.id, sitter_id: asked.id, area: "holon", starts_at: at(3, 17), ends_at: at(3, 20) });
       expect(error?.message).toBe("request_roles_invalid");
     }
   });

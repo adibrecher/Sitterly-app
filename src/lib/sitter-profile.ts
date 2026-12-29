@@ -32,16 +32,16 @@ export type ProfileField = "cities" | "experience_years" | "hourly_rate" | "desc
 export type ProfileErrors = Partial<Record<ProfileField, string>>;
 
 export const messages = {
-  cities: "חסרה לפחות עיר אחת.",
-  experience_years: "חסרות שנות ניסיון: מספר שלם בין 0 ל-60.",
-  hourly_rate: "חסר מחיר לשעה: מספר שלם בין 1 ל-300.",
-  description: "חסר תיאור קצר.",
+  cities: "חסרה לפחות עיר אחת",
+  experience_years: "חסרות שנות ניסיון: מספר שלם בין 0 ל-60",
+  hourly_rate: "חסר מחיר לשעה: מספר שלם בין 1 ל-300",
+  description: "חסר תיאור קצר",
   description_long: "התיאור ארוך מדי: עד 300 תווים.",
   neighborhood_long: "שם השכונה ארוך מדי: עד 40 תווים.",
 } as const;
 
 /** Names are the same if they differ only in spaces and hyphens (AC3.9). */
-const sameName = (name: string) => name.replace(/[\s\-־]/g, "");
+export const sameName = (name: string) => name.replace(/[\s\-־]/g, "");
 
 /** A whole number in the range, or null. */
 function wholeNumber(text: string, lowest: number, highest: number): number | null {

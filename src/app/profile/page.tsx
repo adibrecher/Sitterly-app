@@ -4,9 +4,11 @@ import { israelToday } from "@/lib/sign-up";
 import { ageOn, type SitterProfile } from "@/lib/sitter-profile";
 import { rangeText } from "@/lib/times";
 import { signOut } from "../sign-in/actions";
+import { SitterScreens } from "../sitter-screens";
 import { FreeHours } from "./free-hours";
 import { ProfileForm } from "./profile-form";
 import form from "../form.module.css";
+import screen from "../screen.module.css";
 import styles from "./profile.module.css";
 
 export const metadata: Metadata = { title: "הפרופיל שלי | Sitterly" };
@@ -34,17 +36,17 @@ export default async function ProfilePage() {
     neighborhoods: neighborhoods.data!,
   };
 
-  return (
+  const page = (
     <>
-      <header className={styles.header}>
+      <header className={screen.header}>
         <h1>הפרופיל שלי</h1>
         <p>שדות עם * הם חובה.</p>
         {!saved && <p>אחרי שהם יישמרו, אפשר יהיה להמשיך לשאר המסכים.</p>}
       </header>
-      <main className={styles.main}>
+      <main className={screen.main}>
         <section className={styles.card}>
           <p className={styles.name}>
-            {firstName} {contact.data!.last_name}, בת {ageOn(birth.data!.birth_date, israelToday())}
+            {firstName} {contact.data!.last_name}, גיל {ageOn(birth.data!.birth_date, israelToday())}
           </p>
         </section>
         <ProfileForm firstName={firstName} profile={saved as SitterProfile | null} />
@@ -52,12 +54,18 @@ export default async function ProfilePage() {
           today={israelToday()}
           hours={hours.data!.map(({ id, starts_at, ends_at }) => ({ id, text: rangeText(starts_at, ends_at) }))}
         />
-        <form action={signOut} className={styles.signOut}>
+        <form action={signOut} className={screen.signOut}>
           <button type="submit" className={form.secondary}>
             יציאה
           </button>
         </form>
       </main>
     </>
+  );
+  // Until the profile is complete, it is the only screen she can use (AC2.8), so there is no bar.
+  return (
+    <SitterScreens current="/profile" hidden={!saved}>
+      {page}
+    </SitterScreens>
   );
 }

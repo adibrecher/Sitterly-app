@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { checkTimes, dayOptions, hourOptions, messages, monthOptions, rangeText } from "@/lib/times";
+import { checkTimes, dayOptions, hourOptions, hoursText, messages, monthOptions, rangeParts, rangeText } from "@/lib/times";
 
 const valid = { month: "2026-12", day: "2026-12-27", start: "20:00", end: "23:00" };
 const now = new Date("2026-12-26T14:00:00Z"); // 16:00 in Israel
@@ -80,6 +80,15 @@ describe("AC2.2 showing free hours", () => {
   });
 
   test("AC2.2 an end on the next day is said in words", () => {
+    expect(rangeParts("2026-12-26T18:00:00+00:00", "2026-12-26T22:30:00+00:00")).toEqual({
+      day: "יום שבת 26.12",
+      hours: "20:00 עד 00:30 למחרת",
+    });
     expect(rangeText("2026-12-26T18:00:00+00:00", "2026-12-26T22:30:00+00:00")).toBe("יום שבת 26.12, 20:00 עד 00:30 למחרת");
   });
+});
+
+test("AC3.10 chosen hours in words, also when they pass midnight", () => {
+  expect(hoursText("2026-12-23", "20:00", "23:00")).toBe("יום רביעי 23.12, 20:00 עד 23:00");
+  expect(hoursText("2026-12-23", "20:00", "00:30")).toBe("יום רביעי 23.12, 20:00 עד 00:30 למחרת");
 });

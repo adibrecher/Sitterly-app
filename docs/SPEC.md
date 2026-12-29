@@ -1,6 +1,6 @@
 # Specification: Sitterly
 
-**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-27. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-29. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
 
 ## 1. Goal and reason
 Let a parent find a babysitter who is free for specific hours, ask them, and get an answer. The result is only useful if "free" is true, and only safe if phone numbers stay private until both sides agree. When two choices conflict, prefer correct availability and privacy over convenience.
@@ -11,8 +11,8 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC1.1** With a valid email, a password of at least 8 characters, role, first name, Israeli mobile number and the 18+ box ticked, the account is created. A parent lands on search (S3), and a babysitter on her profile (S7).
 - **AC1.2** If a field is missing or invalid, or the box is not ticked, no account is created and the message names the field to fix.
 - **AC1.3** The role cannot be changed after sign-up. A parent cannot open babysitter screens or perform babysitter actions, and the reverse, even by calling the server directly.
-- **AC1.4** A babysitter also gives her last name and date of birth at sign-up. If the date makes her younger than 18, no account is created and the message says why. The app does not verify that the date is true. Neither detail can be changed after the account is created.
-- **AC1.5** When all the details are valid, and before the account is created, a window says which details cannot be changed later, and asks to confirm them: the first name, and for a babysitter also her last name and date of birth. Only confirming creates the account. Going back closes the window, creates nothing and keeps what was filled in.
+- **AC1.4** A babysitter also gives her last name and date of birth at sign-up. If the date makes her younger than 18, no account is created and the message says why. The app does not verify that the date is true. A parent may also give a last name; it is optional. None of these details can be changed after the account is created.
+- **AC1.5** When all the details are valid, and before the account is created, a window says which details cannot be changed later, and asks to confirm them: the first name, the last name when one was given, and for a babysitter also her date of birth. Only confirming creates the account. Going back closes the window, creates nothing and keeps what was filled in.
 
 ### C2 Babysitter profile
 - **AC2.1** A babysitter can save one or more cities she can travel to (from the list, D3; at least one is required), years of experience (whole number, 0 to 60), description (up to 300 characters) and hourly rate (whole shekels, 1 to 300).
@@ -40,17 +40,21 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 ### C4 Booking request
 - **AC4.1** A parent can send a request for the searched hours, with an optional note of up to 200 characters. Its status is *pending*.
 - **AC4.2** The server checks availability again when the request is sent. A parent cannot have two pending requests to the same babysitter for the same hours.
-- **AC4.3** Only the babysitter who received a pending request can accept or decline it. The babysitter cannot change an answer; an accepted booking can only be cancelled (AC4.9).
-- **AC4.4** After acceptance, both sides see the other's phone number, and the parent also sees the babysitter's last name. Before it, or after a decline, neither can obtain them in any way, including a direct call to the server or database.
+- **AC4.3** Only the babysitter who received a pending request can accept or decline it, in *Requests received* (S8). Each answer asks for confirmation first. The babysitter cannot change an answer; an accepted booking can only be cancelled (AC4.9). The parent can cancel a request that is still pending (AC4.14), and the babysitter one that she cannot answer (AC4.13).
+- **AC4.4** After acceptance, both sides see the other's phone number and last name, if the parent gave one. Before it, or after a decline, neither can obtain them in any way, including a direct call to the server or database. The sign-up form says so under the name of the phone field.
 - **AC4.5** After acceptance, the hours no longer appear in search. Hours before or after the booking in the same block stay available.
 - **AC4.6** Two overlapping requests can never both be accepted, even at the same moment. The second attempt gets "these hours are already booked" (D5).
 - **AC4.7** A pending request whose start time has passed is shown as *expired* and cannot be accepted or declined.
 - **AC4.8** Users see only their own requests.
 - **AC4.9** Until the start time, either side of an accepted booking can cancel it, after confirming (D6). It is cancelled immediately, without the other side's approval, and its status is *cancelled*. Nobody else can cancel it. A cancelled booking cannot be restored; the parent can send a new request.
 - **AC4.10** After a cancellation, the hours appear in search again if the free hours still exist. Pending requests that were locked only because of that booking can be accepted again (D5).
-- **AC4.11** The next time the other side opens or reloads the app, a notice says which booking was cancelled (date and hours). It stays until they close it, and then does not return. The side that cancelled gets no notice. Nothing is sent outside the app.
-- **AC4.12** A phone number is shown only inside an accepted booking: for the parent in *My requests* (S6), for the babysitter in *Requests received* (S8). Cancelling a booking hides the phone in that booking. Another accepted booking between the same two people still shows it. The babysitter's last name follows the same rule for the parent. Her date of birth is never shown to a parent, only her age (S4 and S5).
-- **AC4.13** If the babysitter deletes free hours that a pending request needs, the request is locked: it cannot be accepted, and the parent sees "no longer available".
+- **AC4.11** When one side cancels an accepted booking, the other side's list (S6 for the parent, S8 for the babysitter) shows that booking with a bold frame and the label "חדש", and the bar at the bottom shows a dot next to the name of that list on every screen. Both are read from the database when a screen opens. Once the list has been opened with the booking in it, the dot is gone, and the next time the list opens the booking has no mark. The side that cancelled sees neither. Cancelling a request that was still waiting, or one that could not be answered, gives neither to either side (AC4.13, AC4.14). Nothing is sent outside the app.
+- **AC4.12** A phone number is shown only inside an accepted booking: for the parent in *My requests* (S6), for the babysitter in *Requests received* (S8). Cancelling a booking hides the phone in that booking. Another accepted booking between the same two people still shows it. A last name follows the same rule. The babysitter's date of birth is never shown to a parent, only her age (S4 and S5).
+- **AC4.13** If the babysitter deletes free hours that a pending request needs, the request is locked: it cannot be accepted, and the parent sees "no longer available". The babysitter sees "no longer available" too, or "hours already booked" when another accepted booking overlaps (D5). She cannot accept or decline it, but she can cancel it, after confirming, so that it does not wait (decided by the owner on 2026-12-29). The parent then sees that she cancelled it, and either side can delete it (AC4.15).
+- **AC4.14** Until the start time, the parent who sent a pending request can cancel it, after confirming (D6). Its status is *cancelled*: the babysitter sees that it was cancelled and cannot answer it. It cannot be restored; the parent can send a new request. If the babysitter answered first, nothing is cancelled, and the parent is told that there is already an answer. A request that is no longer available can be cancelled the same way, so that the parent does not wait for the hours to be free again; the babysitter then sees it as cancelled.
+
+- **AC4.15** Each side can delete a request from its own list, after confirming. It disappears only from that side's list, and cannot be brought back; the other side's list does not change. Only a request that can no longer happen can be deleted: declined, expired, cancelled, or an accepted booking whose end time has passed, shown as *ended*. A pending or locked request, and an accepted booking that has not ended, cannot be deleted, even by a direct call to the server or database.
+- **AC4.16** In an accepted booking each side sees the other's first name, last name when there is one, and phone number, with a button that calls it.
 
 ### Every screen
 - **AC5.1** Hebrew, right to left, usable at 360 pixels wide without sideways scrolling.
@@ -63,7 +67,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). Rules that must hold: access rules are e
 | What | How |
 |---|---|
 | Time rules, form validation, AI answer checking | Unit tests |
-| Access, phone privacy, double booking, cancellation (AC1.3, AC3.2, AC4.3 to AC4.13) | Tests against a real test database, signed in as different users |
+| Access, phone privacy, double booking, cancellation (AC1.3, AC3.2, AC4.3 to AC4.14) | Tests against a real test database, signed in as different users |
 | Core scenario, and AI failure | End-to-end browser tests with a fake AI |
 | AI quality | The evaluation set below, against the real model, run separately from CI |
 | Clarity and layout | Owner's walk-through on a phone, with screenshots |
@@ -75,41 +79,44 @@ Every test has the criterion number in its name. The test column is filled in wh
 
 | Criterion | Kind of test | Test |
 |---|---|---|
-| AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` (until S3 exists, a parent lands on a temporary screen) |
-| AC1.3 | database, browser | `tests/database/sign-up.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/database/free-hours.test.ts`, `tests/e2e/profile.spec.ts` (the profile screen so far; the rest comes with the other screens) |
+| AC1.1, AC1.2 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
+| AC1.3 | database, browser | `tests/database/sign-up.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/database/free-hours.test.ts`, `tests/database/search.test.ts`, `tests/e2e/profile.spec.ts`, `tests/database/my-requests.test.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/database/received.test.ts`, `tests/e2e/received.spec.ts` |
 | AC1.4 | unit, database, browser | `tests/unit/sign-up.test.ts`, `tests/database/sign-up.test.ts`, `tests/e2e/sign-up.spec.ts` |
 | AC1.5 | browser | `tests/e2e/sign-up.spec.ts` |
 | AC2.1 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` |
 | AC2.2, AC2.3 | unit, database, browser | `tests/unit/times.test.ts`, `tests/database/free-hours.test.ts`, `tests/e2e/free-hours.spec.ts` |
 | AC2.4 | database | `tests/database/free-hours.test.ts` |
-| AC2.5 | database | |
+| AC2.5 | database | `tests/database/search.test.ts` |
 | AC2.6 | unit (age), browser | `tests/unit/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` (AC1.4 in `tests/database/sign-up.test.ts` checks that the details cannot be changed) |
-| AC2.8 | database, browser | `tests/e2e/profile.spec.ts` (browser part only; the database part comes with requests. Until S8 exists, she stays on her profile also after saving) |
+| AC2.8 | database, browser | `tests/database/received.test.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/received.spec.ts` |
 | AC2.7 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/unit/cities.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` |
-| AC2.9 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts` (what parents see comes with S4 and S5) |
-| AC3.1 | database, broken on purpose | |
-| AC3.2 | unit (order and age), database (privacy), browser (fields shown, and nothing private in the server's answer) | |
-| AC3.3 | browser | |
-| AC3.4 | unit, browser | |
+| AC2.9 | unit, database, browser | `tests/unit/sitter-profile.test.ts`, `tests/database/sitter-profile.test.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/search.spec.ts` |
+| AC3.1 | database, browser, broken on purpose | `tests/database/search.test.ts`, `tests/e2e/search.spec.ts` |
+| AC3.2 | unit (words), database (order, age and privacy), browser (fields shown, and nothing private in the server's answer) | `tests/unit/search.test.ts`, `tests/database/search.test.ts`, `tests/e2e/search.spec.ts` |
+| AC3.3 | unit, browser | `tests/unit/search.test.ts`, `tests/e2e/search.spec.ts` |
+| AC3.4 | unit, database, browser | `tests/unit/search.test.ts`, `tests/database/search.test.ts`, `tests/e2e/search.spec.ts` |
 | AC3.5 | browser with a fake AI, AI evaluation | |
 | AC3.6 | unit, browser with a fake AI, AI evaluation | |
 | AC3.7 | unit, browser with a fake AI | |
 | AC3.8 | unit, database | |
-| AC3.9 | unit, database | |
-| AC3.10 | unit, database (half hours), browser | `tests/unit/times.test.ts`, `tests/database/free-hours.test.ts`, `tests/e2e/free-hours.spec.ts` (free hours use the lists so far; search comes later) |
-| AC4.1, AC4.2 | database, browser for the main path | |
-| AC4.3 | database, browser for the main path | `tests/database/requests.test.ts` (database part only) |
-| AC4.4 | database, browser (nothing private in the server's answer), broken on purpose | `tests/database/phone-privacy.test.ts` (database part only) |
-| AC4.5 | database | |
-| AC4.6 | database with two attempts at the same moment, broken on purpose | `tests/database/requests.test.ts` |
-| AC4.7, AC4.9 | database, browser | `tests/database/requests.test.ts` (database part only) |
-| AC4.8 | database | `tests/database/requests.test.ts` |
-| AC4.10 | database | `tests/database/requests.test.ts` (accepting a request that was locked; search does not exist yet) |
-| AC4.11 | database, browser | |
-| AC4.12 | database, browser | `tests/database/phone-privacy.test.ts` (database part only) |
-| AC4.13 | database, browser | |
-| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts` (welcome, sign-up, sign-in and profile so far) |
-| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts` (the profile and free hours so far) |
+| AC3.9 | unit, database, browser | `tests/unit/search.test.ts`, `tests/database/search.test.ts`, `tests/e2e/search.spec.ts` |
+| AC3.10 | unit, database (half hours), browser | `tests/unit/times.test.ts`, `tests/database/free-hours.test.ts`, `tests/database/search.test.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts` |
+| AC4.1, AC4.2 | unit (note), database, browser | `tests/unit/requests.test.ts`, `tests/database/my-requests.test.ts`, `tests/e2e/requests.spec.ts` |
+| AC4.3 | database, browser for the main path | `tests/database/requests.test.ts`, `tests/e2e/received.spec.ts` |
+| AC4.4 | database, browser (nothing private in the server's answer), broken on purpose | `tests/database/phone-privacy.test.ts`, `tests/database/my-requests.test.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts`, `tests/e2e/sign-up.spec.ts` (the note under the phone) |
+| AC4.5 | database | `tests/database/search.test.ts` |
+| AC4.6 | database with two attempts at the same moment, broken on purpose | `tests/database/requests.test.ts`, `tests/e2e/received.spec.ts` (what she sees) |
+| AC4.7, AC4.9 | unit (words), database, browser | `tests/unit/requests.test.ts`, `tests/database/requests.test.ts`, `tests/database/my-requests.test.ts`, `tests/database/cancel-notice.test.ts`, `tests/e2e/cancel-booking.spec.ts` |
+| AC4.8 | database | `tests/database/requests.test.ts`, `tests/database/my-requests.test.ts` |
+| AC4.10 | database | `tests/database/requests.test.ts`, `tests/database/my-requests.test.ts`, `tests/database/search.test.ts` |
+| AC4.11 | database, browser | `tests/database/cancel-notice.test.ts`, `tests/e2e/cancel-booking.spec.ts` |
+| AC4.12 | database, browser | `tests/database/phone-privacy.test.ts`, `tests/e2e/received.spec.ts` |
+| AC4.13 | database, browser | `tests/database/my-requests.test.ts`, `tests/database/received.test.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` |
+| AC4.14 | unit (words), database, browser | `tests/unit/requests.test.ts`, `tests/database/my-requests.test.ts`, `tests/e2e/requests.spec.ts` |
+| AC4.15 | unit (when), database, browser | `tests/unit/requests.test.ts`, `tests/database/received.test.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` |
+| AC4.16 | browser | `tests/e2e/received.spec.ts` |
+| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (all the screens so far) |
+| AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (the profile, free hours, search and both lists of requests so far; the loading and error states of the search and request screens have no test) |
 
 ### AI evaluation set
 **Why the sentences are in Hebrew:** parents will write to the app in Hebrew, so the AI has to be tested on real Hebrew. Only the Hebrew sentence is sent to the AI. The English translation is there for the reader.

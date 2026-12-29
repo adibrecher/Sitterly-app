@@ -16,15 +16,15 @@ export type SignUpCheck =
   | { ok: false; errors: Partial<Record<Field, string>> };
 
 export const messages = {
-  email: "חסרה כתובת מייל תקינה.",
+  email: "חסרה כתובת מייל תקינה",
   password: "הסיסמה צריכה להכיל לפחות 8 תווים.",
   password_long: "הסיסמה ארוכה מדי: עד 72 תווים באנגלית.",
   role: "יש לבחור הורה או בייביסיטר.",
-  first_name: "חסר שם פרטי.",
-  phone: "חסר מספר נייד ישראלי: 10 ספרות שמתחילות ב-05.",
+  first_name: "חסר שם פרטי",
+  phone: "חסר מספר נייד ישראלי: 10 ספרות שמתחילות ב-05",
   adult: "יש לאשר שמלאו לך 18.",
-  last_name: "חסר שם משפחה.",
-  birth_date_missing: "חסר תאריך לידה מלא.",
+  last_name: "חסר שם משפחה",
+  birth_date_missing: "חסר תאריך לידה מלא",
   birth_date_impossible: "התאריך הזה לא קיים.",
   birth_date_young: "אפשר להירשם כבייביסיטר רק מגיל 18.",
   email_taken: "כבר יש חשבון עם המייל הזה.",
@@ -73,10 +73,12 @@ export function checkSignUp(form: Record<string, string | undefined>, today: str
 
   const data: SignUpData = { role: role as SignUpData["role"], first_name, phone, adult: true };
 
+  // A babysitter must give a last name. For a parent it is optional, and an empty one is not sent (AC1.4).
+  const last_name = text("last_name");
+  if (last_name) data.last_name = last_name;
+
   if (role === "babysitter") {
-    const last_name = text("last_name");
     if (!last_name) errors.last_name = messages.last_name;
-    data.last_name = last_name;
 
     const [day, month, year] = ["birth_day", "birth_month", "birth_year"].map((name) => Number(text(name)));
     if (!day || !month || !year) {

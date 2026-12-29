@@ -36,5 +36,5 @@ export async function signUp(_previous: SignUpState, formData: FormData): Promis
   if (error?.code === "email_address_invalid") return { errors: { email: messages.email }, values };
   if (error?.code === "weak_password") return { errors: { password: messages.password }, values };
   if (error) return { errors: {}, problem: "לא הצלחנו ליצור את החשבון.\nאפשר לנסות שוב.", values };
-  redirect("/home");
+  redirect("/search");
 }
