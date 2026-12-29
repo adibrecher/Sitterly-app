@@ -2,7 +2,7 @@
 
 A web app that helps parents find and book available babysitters.
 
-> **Status, 29 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in, the babysitter's profile with her free hours, the parent's regular search, sending a request, and the babysitter's screen of requests received, where she accepts or declines. Either side can cancel an accepted booking, and the other side sees it marked as new in its list, with a dot in the bar at the bottom. This page describes the planned product and is updated as the work moves forward.
+> **Status, 29 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in, the babysitter's profile with her free hours, the parent's regular search, sending a request, and the babysitter's screen of requests received, where she accepts or declines. Either side can cancel an accepted booking, and the other side sees it marked as new in its list, with a dot in the bar at the bottom. It is online at https://sitterly-app.vercel.app, for invented data only. This page describes the planned product and is updated as the work moves forward.
 
 Sitterly is a personal project for the Vibe Coding course. Submission date: 18 January 2027.
 
@@ -65,7 +65,7 @@ A parent can write one sentence instead of filling in the form, for example "Nee
 | Database and sign-in | Supabase (PostgreSQL) |
 | AI | Gemini API, a Flash-Lite model |
 | Checks | ESLint, TypeScript, Vitest, Playwright, GitHub Actions |
-| Hosting | Vercel, planned as the last step |
+| Hosting | Vercel, at https://sitterly-app.vercel.app; every merge to `main` updates it |
 
 ```mermaid
 flowchart LR
@@ -112,7 +112,8 @@ The work is iterative. The architecture, the components and the decisions can ch
 | Documents and screen sketches | Ready |
 | Project setup and automated checks | Ready |
 | Sign-up, profile, search and requests | Started: sign-up and sign-in screens, the babysitter's profile and free hours, the regular search, sending a request, both lists of requests with accepting, declining and deleting, the database rules for sign-up, hidden phones and double booking, and an online database that GitHub keeps up to date |
-| AI search, full check and deployment | Not started |
+| Deployment | Online on Vercel, before the AI search |
+| AI search and full check | Not started |
 
 ## Documents
 

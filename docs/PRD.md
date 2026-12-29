@@ -29,7 +29,7 @@ The last column is filled in only where the owner changed the draft. Decisions c
 | D5 | What happens to other requests for the same hours after one is accepted? | They stay visible but can no longer be accepted; the parent sees "no longer available" | Prevents double booking without silent changes | |
 | D6 | Can an accepted booking be cancelled in the app? | Not in this version; the sides call each other | Keeps scope small. Known limitation: the hours stay closed | Changed (2026-12-22). Either side can cancel at once, without the other's approval; the other side sees a notice inside the app. Added (2026-12-27): the parent can also cancel a request that was not answered yet, so that the babysitter does not answer one that is no longer needed. Added (2026-12-29): the babysitter can cancel a request whose hours are booked or no longer free, so that neither side waits for it |
 | D7 | Is the stack in ARCHITECTURE.md accepted? | Yes | Free, and few parts to maintain | |
-| D8 | Should the app be deployed online? | Yes, after everything else is finished; the demo can also run locally | Course material does not state it is required | |
+| D8 | Should the app be deployed online? | Yes, after everything else is finished; the demo can also run locally | Course material does not state it is required | Changed (2026-12-29): deployed now, before the AI search, so that the owner can see the app live |
 
 ## Work plan
 Mark an item only when it is really finished.
@@ -46,7 +46,7 @@ Mark an item only when it is really finished.
 - [x] Profile and free hours
 - [x] Regular search
 - [x] Request, accept, decline, phones after acceptance
-- [ ] Cancellation and its in-app notice
+- [x] Cancellation and its in-app notice
 
 **Stage 3: AI, checks, demo**
 - [ ] AI search with fallback, and its evaluation
