@@ -136,7 +136,9 @@ describe("AC4.14 a parent cancels a request that is still pending", () => {
 
   test("AC4.14 only the parent who sent it can cancel it", async () => {
     const id = await sent();
-    for (const person of [gil, sitter]) expect((await cancel(person, id)).error?.message).toBe("request_not_found");
+    expect((await cancel(gil, id)).error?.message).toBe("request_not_found");
+    // The babysitter can cancel only a request that she cannot answer (AC4.13).
+    expect((await cancel(sitter, id)).error?.message).toBe("request_can_be_answered");
     expect((await cancel({ client: visitor }, id)).error?.code).toBe("42501");
     expect(await statusOf(id)).toBe("pending");
   });

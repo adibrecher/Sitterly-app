@@ -122,6 +122,41 @@ describe("what a babysitter sees in Requests received", () => {
   });
 });
 
+describe("AC4.13 the babysitter cancels a request that is booked or no longer available", () => {
+  test("AC4.13 AC4.15 it is cancelled for both sides, says who cancelled, and both can delete it", async () => {
+    const booked = await sent(dana, "20:00", "23:00");
+    const booking = await sent(gil, "22:00", "23:30");
+    await must(accept(sitter, booking));
+    await must(cancel(sitter, booked));
+    expect(await statusOf(booked)).toBe("cancelled");
+    expect((await mine(dana))[0]).toMatchObject({ id: booked, state: "cancelled", cancelled_by_me: false, cancelled_before_answer: true });
+    expect((await received()).find(({ id }) => id === booked)).toMatchObject({ state: "cancelled", cancelled_by_me: true });
+    await must(hide(dana, booked));
+    await must(hide(sitter, booked));
+
+    const other = await newSitter("Tal");
+    await must(addHours(other, day(3), "18:00", "23:30"));
+    await must(dana.client.rpc("send_request", { to_sitter: other.id, in_city: "holon", on_day: day(3), start_time: "20:00", end_time: "23:00", new_note: null }));
+    const [gone] = (await must(other.client.rpc("requests_received"))) as Received[];
+    const [hours] = (await must(other.client.from("availability").select("id")))!;
+    await must(other.client.rpc("delete_free_hours", { hours_id: hours.id }));
+    await must(cancel(other, gone.id));
+    expect(await statusOf(gone.id)).toBe("cancelled");
+  });
+
+  test("AC4.13 a waiting request that she can answer, an answered one or another's cannot be cancelled by her", async () => {
+    const free = await sent(dana, "18:00", "19:00");
+    expect((await cancel(sitter, free)).error?.message).toBe("request_can_be_answered");
+    const booking = await sent(gil, "22:00", "23:30");
+    await must(accept(sitter, booking));
+    expect((await cancel(sitter, booking)).error?.message).toBe("request_already_answered");
+    const locked = await sent(dana, "20:00", "23:00");
+    const other = await newSitter("Tal");
+    expect((await cancel(other, locked)).error?.message).toBe("request_not_found");
+    expect([await statusOf(free), await statusOf(booking), await statusOf(locked)]).toEqual(["pending", "accepted", "pending"]);
+  });
+});
+
 describe("AC4.15 deleting a request from one's own list", () => {
   test("AC4.15 declined, expired, cancelled and ended requests can be deleted, only from that side's list", async () => {
     const declined = await sent(dana, "18:00", "19:00");

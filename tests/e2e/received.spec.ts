@@ -41,8 +41,8 @@ async function parent(info: TestInfo, name: string, phone: string) {
 const send = (from: Client, to: string, day: number, start = "20:00", end = "23:00", note: string | null = null) =>
   must(from.rpc("send_request", { to_sitter: to, in_city: "holon", on_day: nextMonthDay(day), start_time: start, end_time: end, new_note: note }));
 
-async function onlyRequest(from: Client): Promise<{ id: string; state: string }> {
-  const rows = (await must(from.rpc("my_requests"))) as { id: string; state: string }[];
+async function onlyRequest(from: Client): Promise<{ id: string; state: string; cancelled_by_me: boolean }> {
+  const rows = (await must(from.rpc("my_requests"))) as { id: string; state: string; cancelled_by_me: boolean }[];
   return rows[0];
 }
 
@@ -124,7 +124,7 @@ test("AC4.3 AC4.15 declining asks first, and a declined request can be deleted f
   expect((await onlyRequest(asker)).state).toBe("declined");
 });
 
-test("AC4.13 AC4.6 a request whose hours are booked or deleted has no buttons, and says why", async ({ page }, info) => {
+test("AC4.13 AC4.6 a request whose hours are booked or deleted cannot be answered, says why, and can be cancelled", async ({ page }, info) => {
   const { sitter, id } = await signedInSitter(page, info, 13);
   const [booked, gone, winner] = [unique("אורי"), unique("מיכל"), unique("תמר")];
   const [first, second, third] = await Promise.all([
@@ -143,7 +143,17 @@ test("AC4.13 AC4.6 a request whose hours are booked or deleted has no buttons, a
   await expect(card(page, booked)).toContainText("יש לך הזמנה מאושרת בשעות האלה.");
   await expect(card(page, gone)).toContainText("כבר לא זמינה");
   await expect(card(page, gone)).toContainText("השעות האלה כבר לא ברשימת השעות הפנויות שלך.");
-  for (const name of [booked, gone]) await expect(card(page, name).getByRole("button")).toHaveCount(0);
+  for (const name of [booked, gone]) {
+    await expect(card(page, name).getByRole("button")).toHaveText(["ביטול הבקשה"]);
+  }
+  await button(page, booked, "ביטול הבקשה").click();
+  const dialog = page.getByRole("dialog", { name: "לבטל את הבקשה?" });
+  await expect(dialog.getByRole("button", { name: "חזרה" })).toBeFocused();
+  await dialog.getByRole("button", { name: "כן, לבטל" }).click();
+  await expect(status(page, "הבקשה בוטלה.")).toBeVisible();
+  await expect(card(page, booked)).toContainText("הבקשה בוטלה על ידך לפני שהתקבלה תשובה.");
+  await expect(button(page, booked, "מחיקה מהרשימה")).toBeVisible();
+  expect(await onlyRequest(first)).toMatchObject({ state: "cancelled", cancelled_by_me: false });
   await expect(card(page, winner)).toContainText("מאושרת");
 });
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
-  canAnswer, canCancel, canDelete, checkNote, explain, explainReceived, fullName, type MyRequest, phoneText,
+  canAnswer, canCancel, canCancelReceived, canDelete, checkNote, explain, explainReceived, fullName, type MyRequest, phoneText,
   type ReceivedRequest, type RequestState, stateNames,
 } from "@/lib/requests";
 
@@ -41,6 +41,8 @@ describe("every state is written in words", () => {
     expect(explain({ ...cancelled, cancelled_by_me: true, cancelled_before_answer: true })).toBe(
       "הבקשה בוטלה על ידך לפני שהתקבלה תשובה.",
     );
+    // AC4.13: the babysitter cancelled a request that she could not answer.
+    expect(explain({ ...cancelled, cancelled_before_answer: true })).toBe("הבקשה בוטלה על ידי ליאור לפני שהתקבלה תשובה.");
   });
 });
 
@@ -54,6 +56,8 @@ describe("AC4.15 what can be deleted, and AC4.3 what can be answered", () => {
 
   test("AC4.3 AC4.13 only a waiting request that is not locked can be answered", () => {
     expect(states.filter((state) => canAnswer({ state }))).toEqual(["pending"]);
+    // The babysitter cancels instead a request that she cannot answer.
+    expect(states.filter((state) => canCancelReceived({ state }))).toEqual(["booked", "unavailable"]);
   });
 });
 
@@ -77,6 +81,9 @@ describe("what the babysitter reads about each request", () => {
     expect(explainReceived({ ...cancelled, cancelled_before_answer: true })).toBe("הבקשה בוטלה על ידי עדי לפני שהתקבלה תשובה.");
     expect(explainReceived(cancelled)).toBe("ההזמנה בוטלה על ידי עדי.");
     expect(explainReceived({ ...cancelled, cancelled_by_me: true })).toBe("ההזמנה בוטלה על ידך.");
+    expect(explainReceived({ ...cancelled, cancelled_by_me: true, cancelled_before_answer: true })).toBe(
+      "הבקשה בוטלה על ידך לפני שהתקבלה תשובה.",
+    );
   });
 
   test("AC4.16 the other side's name and phone in an accepted booking", () => {
