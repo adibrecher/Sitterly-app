@@ -61,6 +61,17 @@ A request shows the date, hours, first name, area of the search and note. Status
 
 **Cancellation notice (changed by the owner on 2026-12-29):** there is no message over the screen. In the other side's list, the cancelled booking has a bold pink frame and the label "חדש" ("New"), and the bar at the bottom shows a pink dot next to the name of that list on every screen. The dot goes once the list is opened, and the mark is gone the next time it opens (AC4.11). Sketches, outside Git: `Notice-Parent.png` and `Notice-Sitter.png` in the Hebrew sketches folder. As built: [S6-new.png](screenshots/S6-new.png), [S8-new.png](screenshots/S8-new.png), the dot in [S3-dot.png](screenshots/S3-dot.png) and [S7-dot.png](screenshots/S7-dot.png), and the window that cancels a booking in [S6-cancel-booking.png](screenshots/S6-cancel-booking.png).
 
+## On a computer
+Asked for by the owner on 2026-12-29: on a computer the app looked like a phone screen in the middle, with empty sides. In a window at least 1024 pixels wide the screens now use the width (AC5.3). In a narrower one the phone layout stays.
+
+- The bar at the bottom moves to the top, with the name Sitterly and the sign-out button. Until the first profile is saved, it has no menu.
+- S1 and S2: the words or the form on the right, the drawing on the left.
+- S3: all the fields in one card, the four lists of the date and hours in one row, and the drawing beside it.
+- S4: three results in a row. S6 and S8: two requests in a row.
+- S5 and S7: the details on the right; the request, or the free hours, on the left.
+
+As built: [S1](screenshots/wide-S1-welcome.png), [S2](screenshots/wide-S2-sign-in.png), [S3](screenshots/wide-S3-search.png), [S4](screenshots/wide-S4-results.png), [S5](screenshots/wide-S5-profile.png), [S6](screenshots/wide-S6-my-requests.png), [S7](screenshots/wide-S7-my-profile.png), [S8](screenshots/wide-S8-requests.png).
+
 ## Before building
 Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with the owner. Record what changed.
 
