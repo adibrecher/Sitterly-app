@@ -57,7 +57,7 @@ flowchart TD
 
 A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept and decline ask for confirmation, because the answer cannot be changed, and accepting shares the phone numbers and last names. Cancel also asks for confirmation, for a waiting request and for an accepted booking, because it takes effect immediately and cannot be undone. Deleting from the list asks too: it hides the request only from the side that deletes it, and cannot be undone. A request that is no longer available, or whose hours are booked, cannot be answered, because it can still wait again (AC4.10); either side can cancel it.
 
-**Cancellation notice:** the next time the other side opens the app, a message appears over any screen, for example "ההזמנה ל-24.12, 20:00-23:00, בוטלה" ("The booking for 24.12, 20:00-23:00, was cancelled"), with one button to close it.
+**Cancellation notice (changed by the owner on 2026-12-29):** there is no message over the screen. In the other side's list, the cancelled booking has a bold pink frame and the label "חדש" ("New"), and the bar at the bottom shows a pink dot next to the name of that list on every screen. The dot goes once the list is opened, and the mark is gone the next time it opens (AC4.11). Sketches, outside Git: `Notice-Parent.png` and `Notice-Sitter.png` in the Hebrew sketches folder.
 
 ## Before building
 Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with the owner. Record what changed.
@@ -67,7 +67,7 @@ Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with 
 
 **Changed on 2026-12-26:** the badge shapes are star, cloud and heart. The sketches still show the earlier circle and rectangle; the real screen is in [S7-my-profile.png](screenshots/S7-my-profile.png), and its free hours are in [S7-free-hours.png](screenshots/S7-free-hours.png) and [S7-free-hours-list.png](screenshots/S7-free-hours-list.png). The parent's screens as built are in [S3-search.png](screenshots/S3-search.png), [S4-results.png](screenshots/S4-results.png), [S4-no-results.png](screenshots/S4-no-results.png), [S5-profile.png](screenshots/S5-profile.png), [S6-my-requests.png](screenshots/S6-my-requests.png) and [S6-cancel.png](screenshots/S6-cancel.png).
 
-**Not built yet (2026-12-29):** the sentence box in S3, and the button that cancels an accepted booking in S6 and S8. The real S8 is in [S8-requests.png](screenshots/S8-requests.png) and [S8-accept.png](screenshots/S8-accept.png); its sketch below is the earlier one. S3 has a sign-out button at the bottom. The bar at the bottom stays in sight on all the parent's screens.
+**Not built yet (2026-12-29):** the sentence box in S3. The real S8 is in [S8-requests.png](screenshots/S8-requests.png) and [S8-accept.png](screenshots/S8-accept.png); its sketch below is the earlier one. S3 has a sign-out button at the bottom. The bar at the bottom stays in sight on all the parent's screens.
 
 The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. The two sketches of S6 were added on 2026-12-27. After seeing them, the owner added the button that cancels a waiting request, and chose its size and place: the size of "Cancel booking", at the start of the row, where the call button is on an accepted booking.
 
