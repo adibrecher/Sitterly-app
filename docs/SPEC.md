@@ -1,6 +1,6 @@
 # Specification: Sitterly
 
-**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-27. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-29. Values marked (D#) follow the owner's decisions in [PRD.md](PRD.md).
 
 ## 1. Goal and reason
 Let a parent find a babysitter who is free for specific hours, ask them, and get an answer. The result is only useful if "free" is true, and only safe if phone numbers stay private until both sides agree. When two choices conflict, prefer correct availability and privacy over convenience.
@@ -51,7 +51,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 - **AC4.11** The next time the other side opens or reloads the app, a notice says which booking was cancelled (date and hours). It stays until they close it, and then does not return. The side that cancelled gets no notice. Cancelling a request that was still pending gives no notice to either side (AC4.14). Nothing is sent outside the app.
 - **AC4.12** A phone number is shown only inside an accepted booking: for the parent in *My requests* (S6), for the babysitter in *Requests received* (S8). Cancelling a booking hides the phone in that booking. Another accepted booking between the same two people still shows it. The babysitter's last name follows the same rule for the parent. Her date of birth is never shown to a parent, only her age (S4 and S5).
 - **AC4.13** If the babysitter deletes free hours that a pending request needs, the request is locked: it cannot be accepted, and the parent sees "no longer available".
-- **AC4.14** Until the start time, the parent who sent a pending request can cancel it, after confirming (D6), also while it is no longer available, because it can come back (AC4.10). Its status is *cancelled*: the babysitter sees that it was cancelled and cannot answer it. It cannot be restored; the parent can send a new request. If the babysitter answered first, nothing is cancelled, and the parent is told that there is already an answer.
+- **AC4.14** Until the start time, the parent who sent a pending request can cancel it, after confirming (D6). While it is no longer available it has no cancel button; if the hours are free again (AC4.10), it waits again and has the button again. Its status is *cancelled*: the babysitter sees that it was cancelled and cannot answer it. It cannot be restored; the parent can send a new request. If the babysitter answered first, nothing is cancelled, and the parent is told that there is already an answer.
 
 ### Every screen
 - **AC5.1** Hebrew, right to left, usable at 360 pixels wide without sideways scrolling.
