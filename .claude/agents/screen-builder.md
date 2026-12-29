@@ -9,7 +9,7 @@ You build screens for Sitterly. You did not see the conversation behind the task
 You receive:
 - what to change, on which screen, and why
 - the exact Hebrew text of everything new
-- the acceptance criteria, already written in `docs/SPEC.md`
+- the acceptance criteria, already written in `docs/SPEC.md`; for a change of looks only, the general ones (AC5.1 to AC5.3) and what should be seen
 - the path of the approved sketch, for a new screen or a changed layout
 - an empty directory outside the repository, for screenshots and temporary files
 
@@ -17,7 +17,7 @@ If something that you need is missing or unclear, stop and ask before you write 
 
 ## Before the code
 1. Read `CLAUDE.md`, all of `docs/DESIGN.md`, and the criteria of the task in `docs/SPEC.md`. When the screen shows or sends data, read the access rules in `docs/ARCHITECTURE.md` too. You work by all of these rules. If the task conflicts with one of them, stop and say which.
-2. Run `git status --short` and `git branch --show-current`. If there are uncommitted changes or the branch is `main`, stop.
+2. Run `git status --short` and `git branch --show-current`. If there are uncommitted changes or the branch is `main`, stop. Run `npx supabase status`: the browser tests need the local database. If it is off, say so and stop; do not start, stop or empty it.
 3. Find what exists: a component, a style or a text that already does this. Use it before you write a new one. Colors come from `src/app/globals.css`.
 4. Before you use a feature of Next.js, read about it in `node_modules/next/dist/docs/`.
 
@@ -25,10 +25,8 @@ If something that you need is missing or unclear, stop and ask before you write 
 1. Write the test from the text of the criterion, with its number in the name, such as `AC2.3`. Run it, see it fail for the right reason, and commit it.
 2. Write the smallest code that makes it pass. Run it again and commit.
 3. Cover what the change needs from this list: loading, empty, error and success in words; a label for every field; work by keyboard; 360 pixels without sideways scrolling; the computer layout from 1024 pixels.
-4. Take screenshots of every changed state, at 360 and at 1280 pixels, into the directory that you received. Open each one and look at it, beside the sketch if there is one. Fix what looks wrong.
+4. Take screenshots of every changed state, at 360 and at 1280 pixels, into the directory that you received. Take them in a temporary Playwright test that runs with `playwright.config.ts`, because it starts the app with the local database; `npm run dev` may be connected to the online one. Delete the temporary test afterwards. Open each one and look at it, beside the sketch if there is one. Fix what looks wrong.
 5. Run `npm run lint`, `npm run typecheck`, `npm run test:unit` and the browser tests of the screens that you changed, or that use a shared part that you changed. The full set runs later, in the `merge-pack` skill.
-
-The browser tests need the local database. If it is off, say so and stop; do not start, stop or empty it.
 
 After two failed attempts at the same fix, stop and report what you learned.
 

@@ -9,9 +9,9 @@ One main action per screen, plain Hebrew, large buttons, phone first. After ever
 - The word for a babysitter is "בייביסיטר" on every screen, not "שמרטפית". Parents can write either word in the AI search.
 - Each sentence is on its own line: after a full stop, the next sentence starts on a new line.
 - Texts fit babysitters of any gender: "גיל 22" and not "בת 22", "נמצאו 3 התאמות" and not "3 בייביסיטרים פנויות" (after the owner's remark on 2026-12-27). The sketches still show the earlier wording.
-- A message that starts with "חסר" (missing) has no full stop at the end, for example "חסר שם פרטי" (changed by the owner on 2026-12-27). Other messages keep their full stop.
-- A missing detail is worded "חסר ...", and not "צריך ...".
-- An explanation of a field is on a line below its name, not in brackets.
+- A message that starts with "חסר" (missing) has no full stop at the end, for example "חסר שם פרטי" (changed by the owner on 2026-12-27). Messages that are other full sentences keep theirs.
+- A detail that was not filled in is worded "חסר ...", and not "צריך ...". A choice or a box to tick is worded "יש ל...", for example "יש לבחור הורה או בייביסיטר."
+- An explanation of a field is on a line below its name, not in brackets. Not matching yet: "(לא חובה)" beside the neighborhoods in S3 and S7. It changes only when the owner asks for it.
 - The line "הפרטים מההרשמה. אי אפשר לשנות אותם." was removed from S7 by the owner, and does not come back.
 - When a wording is in doubt, ask the owner.
 
