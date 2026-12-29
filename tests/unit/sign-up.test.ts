@@ -41,6 +41,11 @@ describe("AC1.1 valid details become the details sent to sign-up", () => {
     expect(checkSignUp({ ...parent, first_name }, today)).toMatchObject({ ok: true, data: { first_name } });
   });
 
+  test.each(["א".repeat(20), "𐐀".repeat(20)])("AC1.1 the longest name, %s", (name) => {
+    const result = checkSignUp({ ...babysitter, first_name: ` ${name} `, last_name: name }, today);
+    expect(result).toMatchObject({ ok: true, data: { first_name: name, last_name: name } });
+  });
+
   test("AC1.1 a babysitter, with spaces trimmed", () => {
     const result = checkSignUp({ ...babysitter, first_name: " Noa ", last_name: " Invented " }, today);
     expect(result).toEqual({
@@ -78,6 +83,9 @@ describe("AC1.2 a missing or wrong detail names the field to fix", () => {
     ["first_name", { ...parent, first_name: "\u034F\uFE0F\u206A\u{E0020}" }],
     ["first_name", { ...parent, first_name: "12-3." }],
     ["last_name", { ...babysitter, last_name: "\u115F" }],
+    ["first_name", { ...parent, first_name: "א".repeat(21) }],
+    ["last_name", { ...babysitter, last_name: "א".repeat(21) }],
+    ["last_name", { ...parent, last_name: "א".repeat(21) }],
     ["role", { ...parent, role: "" }],
     ["first_name", { ...parent, first_name: "  " }],
     ["phone", { ...parent, phone: "0300000001" }],
@@ -138,6 +146,14 @@ describe("AC1.4 a babysitter gives her last name and an adult date of birth", ()
       const result = checkSignUp({ ...parent, last_name }, today);
       expect(result.ok && result.data, String(last_name)).toEqual({ role: "parent", first_name: "Dana", phone: "0500000001", adult: true });
     }
+  });
+});
+
+test("AC1.2 a name that is too long says so, and is not called missing", () => {
+  const long = "א".repeat(21);
+  expect(checkSignUp({ ...babysitter, first_name: long, last_name: long }, today)).toEqual({
+    ok: false,
+    errors: { first_name: "השם הפרטי ארוך מדי: עד 20 תווים.", last_name: "שם המשפחה ארוך מדי: עד 20 תווים." },
   });
 });
 

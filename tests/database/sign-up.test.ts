@@ -77,6 +77,15 @@ describe("AC1.1 a valid sign-up creates the account", () => {
     expect(await must(client.from("contacts").select("last_name").eq("user_id", id).single())).toEqual({ last_name: "בר-לב" });
   });
 
+  test("AC1.1 names of 20 characters, the longest, are accepted", async () => {
+    const name = "א".repeat(20);
+    const { client, data, error } = await signUp({ ...babysitter, first_name: ` ${name} `, last_name: name });
+    expect(error).toBeNull();
+    const id = data.user!.id;
+    expect(await must(client.from("profiles").select("first_name").eq("user_id", id).single())).toEqual({ first_name: name });
+    expect(await must(client.from("contacts").select("last_name").eq("user_id", id).single())).toEqual({ last_name: name });
+  });
+
   test("AC1.4 a parent may give a last name", async () => {
     const { client, data, error } = await signUp({ ...parent, last_name: " Invented " });
     expect(error).toBeNull();
@@ -113,6 +122,9 @@ describe("AC1.2 a missing or invalid detail creates no account", () => {
     ["first name of Hangul fillers", { ...parent, first_name: "\u115F\u1160\u3164\uFFA0" }],
     ["first name of other invisible signs", { ...parent, first_name: "\u034F\uFE0F\u206A\u{E0020}" }],
     ["first name without a letter", { ...parent, first_name: "12-3." }],
+    ["first name of 21 characters", { ...parent, first_name: "א".repeat(21) }],
+    ["babysitter's last name of 21 characters", { ...babysitter, last_name: "א".repeat(21) }],
+    ["parent's last name of 21 characters", { ...parent, last_name: "א".repeat(21) }],
     ["first name that is not text", { ...parent, first_name: { a: 1 } }],
     ["no phone", { ...parent, phone: undefined }],
     ["phone that is not an Israeli mobile", { ...parent, phone: "0312345678" }],

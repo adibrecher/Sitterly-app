@@ -36,12 +36,12 @@ test("AC5.1 an address that does not exist gives a Hebrew screen with a way back
   await expect(page).toHaveURL("/");
 });
 
-test("AC5.1 a very long name without spaces does not make any screen scroll sideways", async ({ page }, info) => {
+test("AC5.1 the longest name, without spaces, does not make any screen scroll sideways", async ({ page }, info) => {
   test.skip(info.project.name !== "phone", "Only the phone width can show sideways scrolling.");
-  const longName = "ש".repeat(40);
+  const longName = "ש".repeat(20);
   const day = 26;
   const sitterEmail = newEmail("sitter", info);
-  const sitter = await freeSitter(info, { name: longName, rate: 299, day, email: sitterEmail });
+  const sitter = await freeSitter(info, { name: longName, lastName: longName, rate: 299, day, email: sitterEmail });
   const sitterId = (await sitter.auth.getUser()).data.user!.id;
   const parent = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
     auth: { persistSession: false, autoRefreshToken: false },
