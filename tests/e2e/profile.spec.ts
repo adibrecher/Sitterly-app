@@ -477,3 +477,17 @@ test("AC2.1 a save pressed before the page is ready keeps what was typed, and ou
   await expect(page.getByLabel("תיאור קצר")).toHaveValue("סבלנית.");
   await expect(page).toHaveURL("/profile");
 });
+
+test("AC2.10 the message that the profile was saved goes away by itself, each time", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  for (let time = 0; time < 2; time++) {
+    if (time > 0) await edit(page);
+    await save(page);
+    await saved(page);
+    await page.waitForTimeout(3000); // long enough to read it
+    await saved(page);
+    await expect(page.getByText("הפרופיל נשמר.")).toHaveCount(0, { timeout: 4000 });
+    await expect(page.getByRole("button", { name: "עריכה" })).toBeFocused();
+  }
+});
