@@ -209,9 +209,9 @@ test("AC2.2 the message that hours were added or deleted goes away by itself", a
   await add(page);
   const goes = async (message: string) => {
     await expect(page.getByText(message)).toBeVisible();
-    await page.waitForTimeout(3000); // long enough to read it
+    await page.waitForTimeout(4000); // long enough to read it
     await expect(page.getByText(message)).toBeVisible();
-    await expect(page.getByText(message)).toHaveCount(0, { timeout: 4000 });
+    await expect(page.getByText(message)).toHaveCount(0, { timeout: 2000 });
   };
   await goes("השעות נוספו.");
   await page.getByRole("button", { name: /^מחיקת / }).click();

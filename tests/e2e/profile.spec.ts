@@ -485,17 +485,17 @@ test("AC2.10 the message that the profile was saved goes away by itself, each ti
     if (time > 0) await edit(page);
     await save(page);
     await saved(page);
-    await page.waitForTimeout(3000); // long enough to read it
+    await page.waitForTimeout(4000); // long enough to read it
     await saved(page);
-    await expect(page.getByText("הפרופיל נשמר.")).toHaveCount(0, { timeout: 4000 });
+    await expect(page.getByText("הפרופיל נשמר.")).toHaveCount(0, { timeout: 2000 });
     await expect(page.getByRole("button", { name: "עריכה" })).toBeFocused();
   }
 });
 
 test("AC2.6 a saved profile shows both names inside the badge, in the center, and the age beside the other details", async ({ page }, info) => {
   await fillBabysitter(page, newEmail("noa", info), { day: "1", month: "1", year: "2000" });
-  await page.getByLabel("שם פרטי").fill("אלכסנדרה");
-  await page.getByLabel("שם משפחה").fill("כהן-רוזנבלום");
+  await page.getByLabel("שם פרטי").fill("אלכסנדרה-מרים");
+  await page.getByLabel("שם משפחה").fill("כהן-רוזנבלום-אברהמי");
   await create(page);
   await expect(page).toHaveURL("/profile");
   await fillProfile(page);
@@ -504,9 +504,13 @@ test("AC2.6 a saved profile shows both names inside the badge, in the center, an
     await page.getByRole("radio", { name: shape, exact: true }).check();
     await save(page);
     await saved(page);
-    const names = page.getByRole("main").getByText("אלכסנדרה כהן-רוזנבלום", { exact: true });
+    const names = page.getByRole("main").getByText("אלכסנדרה-מרים כהן-רוזנבלום-אברהמי", { exact: true });
     await expect(names).toBeVisible();
-    await expect(page.getByText("כהן-רוזנבלום")).toHaveCount(1);
+    await expect(page.getByText("כהן-רוזנבלום-אברהמי", { exact: true })).toHaveCount(1);
+    // No part of a name is cut.
+    for (const name of await names.locator("span").all()) {
+      expect(await name.evaluate((line) => line.scrollWidth - line.clientWidth)).toBeLessThanOrEqual(0);
+    }
     const [text, badge] = [(await names.boundingBox())!, (await page.getByRole("main").locator("svg").boundingBox())!];
     expect(text.x).toBeGreaterThanOrEqual(badge.x);
     expect(text.x + text.width).toBeLessThanOrEqual(badge.x + badge.width);
