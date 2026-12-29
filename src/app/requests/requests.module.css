@@ -81,7 +81,7 @@
   white-space: pre-line;
 }
 
-/* Two equal places. A booking will have a call button in the first one. */
+/* Two equal places: the first one is on the right. */
 .buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -99,4 +99,40 @@
   font-size: 1.0625rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+.accept,
+.call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.125rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 1.625rem;
+  background: var(--pink-strong);
+  color: inherit;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.quiet {
+  min-height: 3.125rem;
+  padding: 0 0.5rem;
+  border: 2px solid #b9a597;
+  border-radius: 1.625rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact {
+  font-size: 1.125rem;
+  font-weight: 600;
 }

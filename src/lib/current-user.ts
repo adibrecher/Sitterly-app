@@ -15,7 +15,7 @@ export async function requireUser(role: "parent" | "babysitter") {
     .eq("user_id", data.user.id)
     .single();
   if (error) throw error;
-  if (profile.role !== role) redirect(profile.role === "parent" ? "/search" : "/profile");
+  if (profile.role !== role) redirect(profile.role === "parent" ? "/search" : "/received");
 
   return { supabase, id: data.user.id, firstName: profile.first_name as string };
 }

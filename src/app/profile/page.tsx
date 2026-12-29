@@ -4,6 +4,7 @@ import { israelToday } from "@/lib/sign-up";
 import { ageOn, type SitterProfile } from "@/lib/sitter-profile";
 import { rangeText } from "@/lib/times";
 import { signOut } from "../sign-in/actions";
+import { SitterScreens } from "../sitter-screens";
 import { FreeHours } from "./free-hours";
 import { ProfileForm } from "./profile-form";
 import form from "../form.module.css";
@@ -35,7 +36,7 @@ export default async function ProfilePage() {
     neighborhoods: neighborhoods.data!,
   };
 
-  return (
+  const page = (
     <>
       <header className={screen.header}>
         <h1>הפרופיל שלי</h1>
@@ -60,5 +61,11 @@ export default async function ProfilePage() {
         </form>
       </main>
     </>
+  );
+  // Until the profile is complete, it is the only screen she can use (AC2.8), so there is no bar.
+  return (
+    <SitterScreens current="/profile" hidden={!saved}>
+      {page}
+    </SitterScreens>
   );
 }
