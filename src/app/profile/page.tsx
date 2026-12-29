@@ -35,7 +35,7 @@ export default async function ProfilePage() {
     neighborhoods: neighborhoods.data!,
   };
 
-  // Until the profile is complete, it is the only screen she can use (AC2.8), so there is no bar.
+  // Until the profile is complete, it is the only screen she can use (AC2.8), so there is no menu.
   return (
     <SitterScreens current="/profile" hidden={!saved}>
       <ProfileScreen

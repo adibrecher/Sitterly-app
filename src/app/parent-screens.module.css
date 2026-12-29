@@ -21,8 +21,11 @@
   background: #fff;
 }
 
-/* A field that gets the focus, or an open list, is not hidden behind the bar. */
-html:has(.bar:not(.withoutMenu)) {
+/*
+ * A field that gets the focus, or an open list, is not hidden behind the bar.
+ * `:where` keeps this weaker than the rule of the profile's save row, which also counts that row.
+ */
+html:has(:where(.bar:not(.withoutMenu))) {
   scroll-padding-bottom: 5rem;
 }
 
@@ -100,8 +103,7 @@ html:has(.bar:not(.withoutMenu)) {
     display: block;
   }
 
-  html:has(.bar),
-  html:has(.bar:not(.withoutMenu)) {
+  html:has(:where(.bar)) {
     scroll-padding: 5.75rem 0 1rem;
   }
 
