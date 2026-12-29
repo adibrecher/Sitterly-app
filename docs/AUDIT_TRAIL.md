@@ -567,7 +567,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Review of both changes: the `reviewer` agent found one thing that must be fixed: a very long name was cut with dots, although a saved profile shows the names only in the badge. The test was changed first to a longer name and to check that nothing is cut, and it failed on both sizes; now a long name continues on the next line. From its suggestions, the tests of the five seconds allow only four to six seconds.
 - Second review: nothing that must be fixed. Left as a known limit: names of about 80 letters together would run past the badge; sign-up sets no limit on the length of a name.
 - Final verification of both changes: `npm run lint` and `npm run typecheck` passed, `npm run test:unit` 81 passed and `npm run test:db` 142 passed (before the fix of long names, which changed only styles and browser tests), and `npm run test:e2e` 184 passed and 8 skipped, after it.
-- Owner review: pending
+- Owner review: the owner said yes to the merge on 2026-12-29, after the GitHub checks passed on `cc682a4`. Pull request 19 was merged as `7cb5ba8`. No migration.
 
 ## 2026-12-29: an agent that tries to break the app
 - Intent and why: the owner asked for a second review agent, after a slide in a course lesson. The `reviewer` agent reads the code of a change; this one uses the running app and tries to break its rules.
