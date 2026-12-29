@@ -1,13 +1,13 @@
 import { describe, expect, test } from "vitest";
 import {
-  canAnswer, canCancel, canCancelReceived, canDelete, checkNote, explain, explainReceived, fullName, type MyRequest, phoneText,
+  canAnswer, canCancel, canCancelBooking, canCancelReceived, canDelete, checkNote, explain, explainReceived, fullName, type MyRequest, phoneText,
   type ReceivedRequest, type RequestState, stateNames,
 } from "@/lib/requests";
 
 const request: MyRequest = {
   id: "1", state: "pending", sitter_id: "2", first_name: "ליאור", badge_shape: "star", badge_color: "pink", area: "holon",
   starts_at: "2026-12-30T18:00:00Z", ends_at: "2026-12-30T21:00:00Z", note: null,
-  cancelled_by_me: false, cancelled_before_answer: false,
+  cancelled_by_me: false, cancelled_before_answer: false, cancelled_new: false,
 };
 
 describe("AC4.1 the note", () => {
@@ -46,6 +46,15 @@ describe("every state is written in words", () => {
   });
 });
 
+describe("AC4.9 which bookings can be cancelled", () => {
+  test("AC4.9 only an accepted booking that has not started", () => {
+    const now = new Date("2026-12-30T17:00:00Z");
+    const states = Object.keys(stateNames) as RequestState[];
+    expect(states.filter((state) => canCancelBooking({ ...request, state }, now))).toEqual(["accepted"]);
+    expect(canCancelBooking({ ...request, state: "accepted" }, new Date("2026-12-30T18:00:00Z"))).toBe(false);
+  });
+});
+
 describe("AC4.15 what can be deleted, and AC4.3 what can be answered", () => {
   const states = Object.keys(stateNames) as RequestState[];
 
@@ -65,7 +74,7 @@ describe("what the babysitter reads about each request", () => {
   const received: ReceivedRequest = {
     id: "1", state: "pending", parent_id: "3", first_name: "עדי", area: "holon",
     starts_at: "2026-12-30T18:00:00Z", ends_at: "2026-12-30T21:00:00Z", note: null,
-    cancelled_by_me: false, cancelled_before_answer: false,
+    cancelled_by_me: false, cancelled_before_answer: false, cancelled_new: false,
   };
 
   test("AC4.4 AC4.13 each state is explained, and a locked request says why", () => {

@@ -75,7 +75,7 @@ describe("what a babysitter sees in Requests received", () => {
     await must(send(dana, "20:00", "23:00", "Two children."));
     const [request] = await received();
     expect(Object.keys(request).sort()).toEqual([
-      "area", "cancelled_before_answer", "cancelled_by_me", "ends_at", "first_name", "id", "note", "parent_id",
+      "area", "cancelled_before_answer", "cancelled_by_me", "cancelled_new", "ends_at", "first_name", "id", "note", "parent_id",
       "starts_at", "state",
     ]);
     expect(request).toMatchObject({ first_name: "Dana", parent_id: dana.id, area: "holon", note: "Two children.", state: "pending" });

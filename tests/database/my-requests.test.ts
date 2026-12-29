@@ -196,7 +196,7 @@ describe("what a parent sees in My requests", () => {
     const id = await sent();
     const [request] = await mine(dana);
     expect(Object.keys(request).sort()).toEqual([
-      "area", "badge_color", "badge_shape", "cancelled_before_answer", "cancelled_by_me",
+      "area", "badge_color", "badge_shape", "cancelled_before_answer", "cancelled_by_me", "cancelled_new",
       "ends_at", "first_name", "id", "note", "sitter_id", "starts_at", "state",
     ]);
     expect(request).toMatchObject({ first_name: "Noa", badge_shape: "heart", badge_color: "green", area: "holon", state: "pending" });
