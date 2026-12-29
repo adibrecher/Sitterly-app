@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-29 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md)). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
+**Status:** APPROVED by the owner on 2026-12-22, last changed on 2026-12-29 (stack and hosting: decisions D7 and D8 in [PRD.md](PRD.md); a parent's optional last name in `contacts`). Free-tier details were checked on 2026-12-22 and can change; check again before creating accounts.
 
 This is the current plan, not a final one. The architecture and its components can change as the work moves forward. The owner decides on each change, and the reason is recorded in [AUDIT_TRAIL.md](AUDIT_TRAIL.md).
 

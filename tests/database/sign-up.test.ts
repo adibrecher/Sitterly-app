@@ -168,6 +168,18 @@ describe("AC1.4 a babysitter's last name and date of birth", () => {
     });
   });
 
+  test("AC1.4 a parent cannot change her last name, or add one later", async () => {
+    for (const details of [{ ...parent, last_name: "Invented" }, parent]) {
+      const { client, data } = await signUp(details);
+      const id = data.user!.id;
+      const before = await must(admin.from("contacts").select("last_name").eq("user_id", id).single());
+      const update = await client.from("contacts").update({ last_name: "Other" }).eq("user_id", id);
+      expect(update.error?.code).toBe("42501");
+      expect((await client.auth.updateUser({ data: { last_name: "Other" } })).error).toBeNull();
+      expect(await must(admin.from("contacts").select("last_name").eq("user_id", id).single())).toEqual(before);
+    }
+  });
+
   test("AC1.4 a parent never reads a babysitter's date of birth, even after a booking", async () => {
     const asker = await signIn("Dana", "parent", "0500000031");
     const sitter = await signIn("Noa", "babysitter", "0500000032", "Invented");

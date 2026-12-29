@@ -467,7 +467,7 @@ Recorded afterwards from the owner's own account, because there was no repositor
 
 ## 2026-12-29: a parent's last name
 - Intent and why: while looking at the sketches of the babysitter's requests screen, the owner asked whether the babysitter sees the parent's last name. Parents did not give one. The agent suggested adding it, because a babysitter goes to the home of someone she does not know, and the owner asked to add it now. The agent first planned it as a required field; the owner decided that it is optional for a parent.
-- Specification / acceptance criteria: AC1.1, AC1.4, AC1.5, AC4.4 and AC4.12 were changed.
+- Specification / acceptance criteria: AC1.4, AC1.5, AC4.4 and AC4.12 were changed.
 - Commit before the run (SHA and message): `c05887f` "Log the merge of pull request 12, and name booking requests as the current stage".
 - Plan, and who approved it: the owner asked for the field and decided that it is optional.
 - Actions, changed files, branch: a new migration, `src/lib/sign-up.ts`, the sign-up form, tests and documents, on `claude/project-thread-87xqz9`.
@@ -476,3 +476,5 @@ Recorded afterwards from the owner's own account, because there was no repositor
   - The field says "לא חובה" on a line below it, like the note field. The confirm window names the last name only when one was filled in.
   - The database refuses an empty or non-text last name from a parent, as it does for a babysitter; the screen sends none when the field is empty.
 - Verification (commands, real output, screenshots): the tests were written first and failed: `npx vitest run tests/unit` 1 failed, 74 passed; `npm run test:db` 2 failed, 104 passed, and `phone-privacy.test.ts` could not start, because the database refused a parent's last name; two of the new browser tests failed. After the code: `npm run lint` and `npm run typecheck` passed, `test:unit` 75 passed, `test:db` 116 passed, `test:e2e` 136 passed and 6 skipped. Screenshot at 360 pixels: `docs/screenshots/S2-sign-up-parent.png`. The babysitter's form did not change, so `S2-sign-up-errors.png` stays.
+- Review: the `reviewer` agent found nothing that must be fixed. Done from its suggestions: the note "לא חובה" shows only once "הורה" is chosen; a test that a parent cannot change or later add a last name; a comment on the `contacts.last_name` column; three wording fixes in the documents. Its suggestion to tell the parent on S5 that her last name is shared after acceptance changes text on a screen, so it is left for the owner.
+- Rule broken on purpose: the `contacts` policy was changed for one run to show contact details for a pending request too. `npm run test:db -- tests/database/phone-privacy.test.ts` gave 2 failed, 8 passed (`expected [ '0500000001', '0500000002' ] to deeply equal [ '0500000001' ]`). The change was then undone, and `npm run test:db` gave 117 passed.

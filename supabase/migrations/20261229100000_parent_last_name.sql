@@ -49,3 +49,6 @@ end;
 $$;
 
 revoke execute on function public.create_profile_from_sign_up() from public, anon, authenticated;
+
+comment on column public.contacts.last_name is
+  'Required for a babysitter, optional for a parent (AC1.4). Seen by the other side only through an accepted booking (AC4.4).';

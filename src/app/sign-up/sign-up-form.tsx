@@ -110,7 +110,7 @@ export function SignUpForm({ today }: { today: string }) {
         label="שם משפחה"
         state={state}
         autoComplete="family-name"
-        help={role === "babysitter" ? undefined : "לא חובה"}
+        help={role === "parent" ? "לא חובה" : undefined}
       />
 
       {role === "babysitter" && (
