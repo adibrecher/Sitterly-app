@@ -5,15 +5,22 @@ import { useActionState, useRef, useState } from "react";
 import { checkSignUp } from "@/lib/sign-up";
 import { signUp, type SignUpState } from "./actions";
 import styles from "../form.module.css";
+import screen from "../screen.module.css";
 
 const months = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
 
 /** Text fields keep what the user typed after a failed attempt, except the password. */
-function Field(props: { name: string; label: string; type?: string; state: SignUpState; autoComplete?: string }) {
+function Field(props: { name: string; label: string; type?: string; state: SignUpState; autoComplete?: string; help?: string }) {
   const error = props.state.errors[props.name as keyof SignUpState["errors"]];
+  const describedBy = [props.help && `${props.name}-help`, error && `${props.name}-error`].filter(Boolean).join(" ");
   return (
     <div className={styles.field}>
       <label htmlFor={props.name}>{props.label}</label>
+      {props.help && (
+        <p id={`${props.name}-help`} className={screen.note}>
+          {props.help}
+        </p>
+      )}
       <input
         id={props.name}
         name={props.name}
@@ -21,7 +28,7 @@ function Field(props: { name: string; label: string; type?: string; state: SignU
         autoComplete={props.autoComplete}
         defaultValue={props.type === "password" ? undefined : props.state.values[props.name]}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${props.name}-error` : undefined}
+        aria-describedby={describedBy || undefined}
       />
       {error && (
         <p id={`${props.name}-error`} className={styles.error}>
@@ -35,6 +42,7 @@ function Field(props: { name: string; label: string; type?: string; state: SignU
 export function SignUpForm({ today }: { today: string }) {
   const [state, action, pending] = useActionState(signUp, { errors: {}, values: {} });
   const [role, setRole] = useState(state.values.role ?? "");
+  const [withLastName, setWithLastName] = useState(false);
   const years = Array.from({ length: 70 }, (_, i) => Number(today.slice(0, 4)) - 14 - i);
   const windowRef = useRef<HTMLDialogElement>(null);
   const backRef = useRef<HTMLButtonElement>(null);
@@ -55,8 +63,10 @@ export function SignUpForm({ today }: { today: string }) {
         }
         // Asks only when the details are valid. Otherwise the server names what to fix.
         const details = Object.fromEntries([...new FormData(event.currentTarget)].map(([key, value]) => [key, String(value)]));
-        if (checkSignUp(details, today).ok) {
+        const check = checkSignUp(details, today);
+        if (check.ok) {
           event.preventDefault();
+          setWithLastName(Boolean(check.data.last_name));
           windowRef.current?.showModal();
           backRef.current?.focus(); // so that pressing Enter twice does not confirm
         }
@@ -94,9 +104,17 @@ export function SignUpForm({ today }: { today: string }) {
 
       <Field name="first_name" label="שם פרטי" state={state} autoComplete="given-name" />
 
+      {/* A parent's last name is optional (AC1.4). */}
+      <Field
+        name="last_name"
+        label="שם משפחה"
+        state={state}
+        autoComplete="family-name"
+        help={role === "babysitter" ? undefined : "לא חובה"}
+      />
+
       {role === "babysitter" && (
         <>
-          <Field name="last_name" label="שם משפחה" state={state} autoComplete="family-name" />
           <fieldset className={styles.date} aria-describedby={birthError ? "birth_date-error" : undefined}>
             <legend>תאריך לידה</legend>
             <label>
@@ -180,7 +198,9 @@ export function SignUpForm({ today }: { today: string }) {
         <p id="confirm-text">
           {role === "babysitter"
             ? "אחרי יצירת החשבון אי אפשר לשנות את השם, שם המשפחה ותאריך הלידה."
-            : "אחרי יצירת החשבון אי אפשר לשנות את השם."}
+            : withLastName
+              ? "אחרי יצירת החשבון אי אפשר לשנות את השם ושם המשפחה."
+              : "אחרי יצירת החשבון אי אפשר לשנות את השם."}
         </p>
         <button type="submit" name="confirmed" value="yes" className={styles.primary}>
           כן, ליצור חשבון

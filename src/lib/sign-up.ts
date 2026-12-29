@@ -73,10 +73,12 @@ export function checkSignUp(form: Record<string, string | undefined>, today: str
 
   const data: SignUpData = { role: role as SignUpData["role"], first_name, phone, adult: true };
 
+  // A babysitter must give a last name. For a parent it is optional, and an empty one is not sent (AC1.4).
+  const last_name = text("last_name");
+  if (last_name) data.last_name = last_name;
+
   if (role === "babysitter") {
-    const last_name = text("last_name");
     if (!last_name) errors.last_name = messages.last_name;
-    data.last_name = last_name;
 
     const [day, month, year] = ["birth_day", "birth_month", "birth_year"].map((name) => Number(text(name)));
     if (!day || !month || !year) {
