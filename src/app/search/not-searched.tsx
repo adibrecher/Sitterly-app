@@ -10,7 +10,7 @@ export function NotSearched({ query, problem }: { query: string; problem: string
         <h1>החיפוש לא הושלם</h1>
       </header>
       <main className={screen.main}>
-        <p className={styles.lines}>{problem}</p>
+        <p className={screen.lines}>{problem}</p>
         <Link href={`/search?${query}`} className={styles.button}>
           לשינוי החיפוש
         </Link>

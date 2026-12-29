@@ -110,3 +110,6 @@ export function ageOn(birthDate: string, date: string): number {
   const years = Number(date.slice(0, 4)) - Number(birthDate.slice(0, 4));
   return date.slice(5) < birthDate.slice(5) ? years - 1 : years;
 }
+
+/** Years of experience in words, for the profile as text (S5, S7). */
+export const yearsText = (years: number) => (years === 0 ? "אין" : years === 1 ? "שנה" : `${years} שנים`);

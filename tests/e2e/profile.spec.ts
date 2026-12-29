@@ -24,6 +24,7 @@ async function fillProfile(page: Page) {
 }
 
 const save = (page: Page) => page.getByRole("button", { name: "שמירה" }).click();
+const edit = (page: Page) => page.getByRole("button", { name: "עריכה" }).click();
 const saved = (page: Page) => expect(page.getByRole("status").filter({ hasText: "הפרופיל נשמר." })).toBeVisible();
 
 test("AC2.6 the profile shows the name and age from sign-up, and they cannot be edited", async ({ page }, info) => {
@@ -41,6 +42,7 @@ test("AC2.1 a saved profile is there after reloading", async ({ page }, info) =>
   await save(page);
   await saved(page);
   await page.reload();
+  await edit(page);
   await expect(page.getByRole("button", { name: "הסרת חולון" })).toBeVisible();
   await expect(page.getByRole("button", { name: "הסרת תל אביב" })).toBeVisible();
   await expect(page.getByLabel("שנות ניסיון")).toHaveValue("5");
@@ -71,6 +73,7 @@ test("AC2.7 neighborhoods are marked for each city, and removing the city remove
   await saved(page);
 
   await page.reload();
+  await edit(page);
   await page.getByText("שכונות בחולון").click();
   await expect(page.getByLabel("קריית שרת")).toBeChecked();
   await expect(page.getByLabel("נאות רחל")).not.toBeChecked();
@@ -82,6 +85,7 @@ test("AC2.7 neighborhoods are marked for each city, and removing the city remove
   await save(page);
   await saved(page);
   await page.reload();
+  await edit(page);
   await addCity(page, "חולון");
   await page.getByText("שכונות בחולון").click();
   await expect(page.getByLabel("קריית שרת")).not.toBeChecked();
@@ -133,6 +137,7 @@ test("AC2.9 the badge starts as a pink star, and her choice is saved", async ({ 
   await save(page);
   await saved(page);
   await page.reload();
+  await edit(page);
   await expect(page.getByLabel("ענן")).toBeChecked();
   await expect(page.getByLabel("תכלת")).toBeChecked();
 });
@@ -190,6 +195,7 @@ test("AC5.2 the whole profile can be filled in and saved with the keyboard", asy
   await page.keyboard.press("Enter");
   await saved(page);
   await page.reload();
+  await edit(page);
   await expect(page.getByLabel("ענן")).toBeChecked();
   await expect(page.getByLabel("תכלת")).toBeChecked();
   await expect(page.getByLabel("קריית שרת")).toBeChecked();
@@ -231,6 +237,7 @@ test("AC2.7 a city that is removed and added again before saving starts without 
   await page.getByLabel("קריית שרת").check();
   await save(page);
   await saved(page);
+  await edit(page);
   await page.getByRole("button", { name: "הסרת חולון" }).click();
   await addCity(page, "חולון");
   await page.getByText("שכונות בחולון").click();
@@ -244,6 +251,7 @@ test("AC2.7 a typed name that is on the list is marked on the list after saving"
   await page.getByLabel("שכונה אחרת בחולון").fill("קריית-שרת");
   await save(page);
   await saved(page);
+  await edit(page);
   await expect(page.getByLabel("קריית שרת")).toBeChecked();
   await expect(page.getByLabel("שכונה אחרת בחולון")).toHaveValue("");
 });
@@ -265,4 +273,207 @@ test("AC2.7 a neighborhood to fix is shown each time, also if its list was close
   await addCity(page, "חולון");
   await page.getByText("שכונות בחולון").click();
   await expect(page.getByLabel("שכונה אחרת בחולון")).toHaveAccessibleDescription("");
+});
+
+test("AC2.10 a saved profile is shown as text, without fields and without a save button", async ({ page }, info) => {
+  await newSitter(page, info);
+  // The first time, there is only the large save button, after the fields.
+  await expect(page.getByRole("button", { name: "עריכה" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "ביטול" })).toHaveCount(0);
+  const large = (await page.getByRole("button", { name: "שמירה" }).boundingBox())!;
+  const last = (await page.getByLabel("תיאור קצר").boundingBox())!;
+  expect(large.width).toBe(last.width);
+  expect(large.y).toBeGreaterThan(last.y);
+  await fillProfile(page);
+  await addCity(page, "בת ים");
+  await page.getByText("שכונות בחולון").click();
+  await page.getByLabel("קריית שרת").check();
+  await page.getByLabel("נאות רחל").check();
+  await save(page);
+  await saved(page);
+  await expect(page.getByRole("button", { name: "עריכה" })).toBeFocused();
+
+  const shown = async () => {
+    await expect(page.getByRole("textbox")).toHaveCount(0);
+    await expect(page.getByRole("radio")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "שמירה" })).toHaveCount(0);
+    await expect(page.getByText("שדות עם * הם חובה.")).toHaveCount(0);
+    const main = page.getByRole("main");
+    await expect(main.locator("dl")).toHaveText(/ערים.*חולון.*ניסיון.*5 שנים.*לשעה.*50 ₪/);
+    await expect(main.locator("dl")).toContainText("בת ים");
+    await expect(main.getByText("סבלנית ואוהבת ילדים.")).toBeVisible();
+    await expect(main.getByText(/^שכונות בחולון: /)).toContainText("קריית שרת");
+    await expect(main.getByText(/^שכונות בחולון: /)).toContainText("נאות רחל");
+    await expect(main.getByText(/^שכונות בבת ים/)).toHaveCount(0);
+    await expect(main.getByText("Noa", { exact: true })).toBeVisible();
+  };
+  await shown();
+  await page.reload();
+  await shown();
+  await expect(page.getByText("הפרופיל נשמר.")).toHaveCount(0);
+});
+
+test("AC2.10 edit becomes save in the same place, away from the name, and saving returns to the text", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  await save(page);
+  await saved(page);
+  await page.reload();
+  const editButton = page.getByRole("button", { name: "עריכה" });
+  const saveButton = page.getByRole("button", { name: "שמירה" });
+  const title = page.getByRole("heading", { name: "הפרטים שלי" });
+  // The left edge and the distance from the title: the header above grows by a line while editing.
+  const place = async (button: Locator) => {
+    const [box, from] = [(await button.boundingBox())!, (await title.boundingBox())!];
+    return { left: Math.round(box.x), height: Math.round(box.height), down: Math.round(box.y - from.y) };
+  };
+  const before = await place(editButton);
+  const name = (await page.getByText(/^Noa Invented, גיל/).boundingBox())!;
+  expect((await editButton.boundingBox())!.y).toBeGreaterThan(name.y + name.height);
+  await edit(page);
+  await expect(editButton).toHaveCount(0);
+  await expect(saveButton).toHaveCount(1);
+  expect(await place(saveButton)).toEqual(before);
+  await expect(page.getByText("שדות עם * הם חובה.")).toBeVisible();
+
+  await page.getByLabel("₪ לשעה").fill("65");
+  await saveButton.click();
+  await saved(page);
+  await expect(page.getByText("65 ₪")).toBeVisible();
+  await expect(page.getByRole("textbox")).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByText("65 ₪")).toBeVisible();
+});
+
+test("AC2.10 cancelling an edit saves nothing, and the old details and messages are gone the next time", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  await save(page);
+  await saved(page);
+  await edit(page);
+  await page.getByLabel("₪ לשעה").fill("999");
+  await page.getByLabel("ענן").check();
+  await page.getByRole("button", { name: "הסרת חולון" }).click();
+  await save(page);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("הפרופיל לא נשמר. יש לתקן את השדות המסומנים.");
+  await expect(page.getByLabel("₪ לשעה")).toHaveValue("999");
+
+  await page.getByRole("button", { name: "ביטול" }).click();
+  await expect(page.getByText("50 ₪")).toBeVisible();
+  await expect(page.getByText("הפרופיל נשמר.")).toHaveCount(0);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "עריכה" })).toBeFocused();
+  await edit(page);
+  await expect(page.getByLabel("₪ לשעה")).toHaveValue("50");
+  await expect(page.getByLabel("₪ לשעה")).toHaveAccessibleDescription("");
+  await expect(page.getByLabel("כוכב")).toBeChecked();
+  await expect(page.getByRole("button", { name: "הסרת חולון" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+
+  // Also a change that could be saved.
+  await page.getByLabel("₪ לשעה").fill("65");
+  await page.getByRole("button", { name: "ביטול" }).click();
+  await expect(page.getByText("50 ₪")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("50 ₪")).toBeVisible();
+});
+
+test("AC2.10 the save button stays in sight while scrolling, and a field to fix is not hidden behind it", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  await save(page);
+  await saved(page);
+  await edit(page);
+  await page.getByText("שכונות בחולון").click();
+  await page.getByLabel("תיאור קצר").fill("");
+  await page.getByLabel("שכונה אחרת בחולון").scrollIntoViewIfNeeded();
+  const saveButton = page.getByRole("button", { name: "שמירה" });
+  await expect(saveButton).toBeInViewport({ ratio: 1 });
+  await saveButton.click();
+  const field = page.getByLabel("תיאור קצר");
+  await expect(field).toBeFocused();
+  await expect(page.getByRole("main").getByRole("alert")).toBeInViewport({ ratio: 1 });
+  // What is drawn at the top edge of the field is the field itself.
+  expect(
+    await field.evaluate((element) => {
+      const { left, top, width } = element.getBoundingClientRect();
+      return document.elementFromPoint(left + width / 2, top + 4) === element;
+    }),
+  ).toBe(true);
+});
+
+test("AC2.10 when the connection is lost while saving an edit, the fields stay open", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  await save(page);
+  await saved(page);
+  await edit(page);
+  await page.getByLabel("₪ לשעה").fill("70");
+  await page.context().setOffline(true);
+  await save(page);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("לא הצלחנו לשמור את הפרופיל. אפשר לנסות שוב.");
+  await expect(page.getByLabel("₪ לשעה")).toHaveValue("70");
+  // The same failure again after cancelling is told again.
+  await page.getByRole("button", { name: "ביטול" }).click();
+  await edit(page);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+  await page.getByLabel("₪ לשעה").fill("70");
+  await save(page);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("לא הצלחנו לשמור את הפרופיל. אפשר לנסות שוב.");
+  await page.context().setOffline(false);
+  await save(page);
+  await saved(page);
+  await expect(page.getByText("70 ₪")).toBeVisible();
+});
+
+test("AC2.10 a double click on edit only opens the fields", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  await save(page);
+  await saved(page);
+  await page.reload();
+  await page.getByRole("button", { name: "עריכה" }).dblclick();
+  await expect(page.getByLabel("₪ לשעה")).toBeVisible();
+  // A save would close the fields after its answer. Free hours wait behind it, so they show when it is over.
+  await page.getByRole("button", { name: "הוספת שעות" }).click();
+  await page.getByRole("button", { name: "הוספה", exact: true }).click();
+  await expect(page.getByText("חסרה שעת סיום")).toBeVisible();
+  await expect(page.getByLabel("₪ לשעה")).toBeVisible();
+});
+
+test("AC5.1 a saved profile and its editing fit a phone without scrolling sideways", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "Only the phone width can show sideways scrolling.");
+  const fits = async () => {
+    const { content, screen } = await page.evaluate(() => ({
+      content: document.documentElement.scrollWidth,
+      screen: document.documentElement.clientWidth,
+    }));
+    expect(content).toBeLessThanOrEqual(screen);
+  };
+  await newSitter(page, info);
+  await fillProfile(page);
+  for (const { name } of cities.filter(({ name }) => name !== "חולון")) await addCity(page, name);
+  await page.getByLabel("תיאור קצר").fill("א".repeat(300));
+  await save(page);
+  await saved(page);
+  await fits();
+  await edit(page);
+  await fits();
+});
+
+test("AC2.1 a save pressed before the page is ready keeps what was typed, and out of the address", async ({ page }, info) => {
+  await newSitter(page, info);
+  let ready = () => {};
+  const wait = new Promise<void>((resolve) => (ready = resolve));
+  await page.route("**/*.js*", async (route) => {
+    await wait;
+    await route.continue();
+  });
+  await page.reload({ waitUntil: "commit" });
+  await page.getByLabel("תיאור קצר").fill("סבלנית.");
+  await save(page);
+  ready();
+  await expect(page.getByText("חסר מחיר לשעה")).toBeVisible();
+  await expect(page.getByLabel("תיאור קצר")).toHaveValue("סבלנית.");
+  await expect(page).toHaveURL("/profile");
 });

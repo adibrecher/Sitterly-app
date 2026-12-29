@@ -66,48 +66,6 @@
   font-weight: 600;
 }
 
-.badge {
-  display: flex;
-  justify-content: center;
-}
-
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1rem 0 0;
-  text-align: center;
-}
-
-.facts div {
-  flex: 1 1 0;
-  padding: 0.625rem 0.5rem;
-  border: 1px solid #e6d6c6;
-  border-radius: 1.375rem;
-  background: #fff;
-}
-
-/* The cities have their own line, because there can be ten of them. */
-.facts div:first-child {
-  flex-basis: 100%;
-}
-
-.facts dt {
-  color: #6e5a50;
-  font-size: 0.875rem;
-}
-
-.facts dd {
-  margin: 0;
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.lines {
-  overflow-wrap: anywhere;
-  white-space: pre-line;
-}
-
 .hours textarea {
   width: 100%;
   padding: 0.75rem 1rem;
