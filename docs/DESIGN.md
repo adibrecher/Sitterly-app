@@ -51,11 +51,11 @@ flowchart TD
 | S3 | Search (parent) | Sentence box, with the regular form below | Search | AI working; AI unavailable; details missing |
 | S4 | Results (parent) | The search in words, then babysitter cards | Open profile | Loading; no results; connection error |
 | S5 | Babysitter profile (parent) | Name, cities, experience, rate, requested hours, an optional note | Send request | Hours just taken; request already sent |
-| S6 | My requests (parent) | Newest first, status in words | Cancel, while waiting; call or cancel, once accepted | No requests; declined; expired; no longer available; cancelled |
+| S6 | My requests (parent) | Newest first, status in words | Cancel, while waiting or no longer available; call or cancel, once accepted; delete from the list, once it can no longer happen | No requests; declined; expired; no longer available; cancelled; ended |
 | S7 | My profile and free hours (babysitter) | First name, last name and age from sign-up, badge shape and color, profile details with required fields marked by an asterisk, then upcoming free hours | Save | Required details missing, other screens locked; overlapping hours; hours with a booking |
-| S8 | Requests received (babysitter) | Waiting requests first | Accept; cancel, once accepted | No requests; hours already booked; expired; cancelled |
+| S8 | Requests received (babysitter) | Waiting requests first | Accept or decline; cancel, when booked or no longer available; call or cancel, once accepted; delete from the list, once it can no longer happen | No requests; hours already booked; no longer available; expired; cancelled; declined; ended |
 
-A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept asks for confirmation, because it shares the phone numbers and last names. Cancel also asks for confirmation, for a waiting request and for an accepted booking, because it takes effect immediately and cannot be undone.
+A request shows the date, hours, first name, area of the search and note. Status is always written in words, never shown by color alone. Accept and decline ask for confirmation, because the answer cannot be changed, and accepting shares the phone numbers and last names. Cancel also asks for confirmation, for a waiting request and for an accepted booking, because it takes effect immediately and cannot be undone. Deleting from the list asks too: it hides the request only from the side that deletes it, and cannot be undone. A request that is no longer available, or whose hours are booked, cannot be answered, because it can still wait again (AC4.10); either side can cancel it.
 
 **Cancellation notice:** the next time the other side opens the app, a message appears over any screen, for example "ההזמנה ל-24.12, 20:00-23:00, בוטלה" ("The booking for 24.12, 20:00-23:00, was cancelled"), with one button to close it.
 
@@ -67,7 +67,7 @@ Sketch S3, S4, S5 and S8 at phone width and walk through the core scenario with 
 
 **Changed on 2026-12-26:** the badge shapes are star, cloud and heart. The sketches still show the earlier circle and rectangle; the real screen is in [S7-my-profile.png](screenshots/S7-my-profile.png), and its free hours are in [S7-free-hours.png](screenshots/S7-free-hours.png) and [S7-free-hours-list.png](screenshots/S7-free-hours-list.png). The parent's screens as built are in [S3-search.png](screenshots/S3-search.png), [S4-results.png](screenshots/S4-results.png), [S4-no-results.png](screenshots/S4-no-results.png), [S5-profile.png](screenshots/S5-profile.png), [S6-my-requests.png](screenshots/S6-my-requests.png) and [S6-cancel.png](screenshots/S6-cancel.png).
 
-**Not built yet (2026-12-27):** the sentence box in S3, and the phone number, call button and cancel button of an accepted booking in S6. S3 has a sign-out button at the bottom. The bar at the bottom stays in sight on all the parent's screens.
+**Not built yet (2026-12-29):** the sentence box in S3, and the button that cancels an accepted booking in S6 and S8. The real S8 is in [S8-requests.png](screenshots/S8-requests.png) and [S8-accept.png](screenshots/S8-accept.png); its sketch below is the earlier one. S3 has a sign-out button at the bottom. The bar at the bottom stays in sight on all the parent's screens.
 
 The texts are in English for the course. The app itself is in Hebrew, right to left (AC5.1), so its screens are the mirror image of these. The two sketches of S6 were added on 2026-12-27. After seeing them, the owner added the button that cancels a waiting request, and chose its size and place: the size of "Cancel booking", at the start of the row, where the call button is on an accepted booking.
 

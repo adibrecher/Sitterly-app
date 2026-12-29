@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, test } from "vitest";
-import { addHours, admin, at, day, must, newRequest, newSitter, type Person, signIn, statusOf, visitor } from "./people";
+import { addHours, admin, at, day, makeFree, must, newRequest, newSitter, type Person, signIn, statusOf, visitor } from "./people";
 
 let dana: Person;
 let gil: Person;
@@ -134,9 +134,11 @@ describe("AC4.14 a parent cancels a request that is still pending", () => {
     expect(await statusOf(id)).toBe("cancelled");
   });
 
-  test("AC4.14 only the parent who sent it can cancel it", async () => {
+  test("AC4.14 only the parent who sent it can cancel it, and not the babysitter, who can still answer it", async () => {
     const id = await sent();
-    for (const person of [gil, sitter]) expect((await cancel(person, id)).error?.message).toBe("request_not_found");
+    expect((await cancel(gil, id)).error?.message).toBe("request_not_found");
+    // The babysitter can cancel only a request that she cannot answer (AC4.13).
+    expect((await cancel(sitter, id)).error?.message).toBe("request_can_be_answered");
     expect((await cancel({ client: visitor }, id)).error?.code).toBe("42501");
     expect(await statusOf(id)).toBe("pending");
   });
@@ -169,6 +171,7 @@ describe("AC4.14 a parent cancels a request that is still pending", () => {
     // Repeated, because the two actions must meet at the right moment.
     for (let i = 1; i <= 20; i++) {
       const id = await newRequest(dana, sitter, at(i, 17), at(i, 20));
+      await makeFree(sitter, at(i, 17), at(i, 20));
       const [cancelled, accepted] = await Promise.all([cancel(dana, id), accept(sitter, id)]);
       const errors = [cancelled.error?.message, accepted.error?.message];
       expect(errors.filter((error) => error === undefined)).toHaveLength(1);
@@ -194,7 +197,7 @@ describe("what a parent sees in My requests", () => {
     const [request] = await mine(dana);
     expect(Object.keys(request).sort()).toEqual([
       "area", "badge_color", "badge_shape", "cancelled_before_answer", "cancelled_by_me",
-      "ends_at", "first_name", "id", "note", "starts_at", "state",
+      "ends_at", "first_name", "id", "note", "sitter_id", "starts_at", "state",
     ]);
     expect(request).toMatchObject({ first_name: "Noa", badge_shape: "heart", badge_color: "green", area: "holon", state: "pending" });
     await must(decline(sitter, id));

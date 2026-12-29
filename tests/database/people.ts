@@ -92,3 +92,22 @@ export async function newSitter(name: string, { cities = ["holon"], rate = 50, n
   );
   return sitter;
 }
+
+/**
+ * Makes sure that free hours cover the given time, joining any free hours that overlap it, so that a
+ * request made with `newRequest` can be accepted (AC4.13).
+ */
+export async function makeFree(sitter: Person, starts_at: string, ends_at: string) {
+  const overlapping = (await must(
+    admin.from("availability").select("id, starts_at, ends_at").eq("sitter_id", sitter.id).lte("starts_at", ends_at).gte("ends_at", starts_at),
+  ))!;
+  const times = [starts_at, ends_at, ...overlapping.flatMap((row) => [row.starts_at, row.ends_at])].map(Date.parse);
+  if (overlapping.length > 0) await must(admin.from("availability").delete().in("id", overlapping.map(({ id }) => id)));
+  await must(
+    admin.from("availability").insert({
+      sitter_id: sitter.id,
+      starts_at: new Date(Math.min(...times)).toISOString(),
+      ends_at: new Date(Math.max(...times)).toISOString(),
+    }),
+  );
+}

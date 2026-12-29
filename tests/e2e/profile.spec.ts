@@ -92,7 +92,7 @@ test("AC2.8 required fields are marked, and until they are saved every screen le
   for (const label of ["עיר לעבודה", "שנות ניסיון", "₪ לשעה", "תיאור קצר"]) {
     await expect(page.getByText(`${label} *`, { exact: true })).toBeVisible();
   }
-  for (const path of ["/", "/search", "/search/results", "/sign-up", "/sign-in"]) {
+  for (const path of ["/", "/search", "/search/results", "/sign-up", "/sign-in", "/received", "/requests"]) {
     await page.goto(path);
     await expect(page, path).toHaveURL("/profile");
   }
