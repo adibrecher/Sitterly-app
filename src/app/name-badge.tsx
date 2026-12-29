@@ -1,8 +1,18 @@
 import type { BadgeColor, BadgeShape } from "@/lib/sitter-profile";
 import styles from "./name-badge.module.css";
 
-/** A babysitter's first name inside the shape and color she chose (AC2.9). */
-export function NameBadge(props: { name: string; shape: BadgeShape; color: BadgeColor; large?: boolean }) {
+/**
+ * A babysitter's first name inside the shape and color she chose (AC2.9).
+ * The last name is only for her own profile (AC2.6): parents see it only after a request is accepted.
+ */
+export function NameBadge(props: {
+  name: string;
+  lastName?: string;
+  shape: BadgeShape;
+  color: BadgeColor;
+  large?: boolean;
+}) {
+  const longest = Math.max(props.name.length, props.lastName?.length ?? 0);
   return (
     <span className={`${styles.badge} ${styles[props.shape]} ${styles[props.color]} ${props.large ? styles.large : ""}`}>
       <svg aria-hidden="true" viewBox="0 0 108 96">
@@ -14,7 +24,13 @@ export function NameBadge(props: { name: string; shape: BadgeShape; color: Badge
           <path d="M54 92C20 68 5 50 5 30C5 14 17 4 31 4C41 4 50 10 54 19C58 10 67 4 77 4C91 4 103 14 103 30C103 50 88 68 54 92Z" />
         )}
       </svg>
-      <span className={props.name.length > 6 ? styles.long : styles.name}>{props.name}</span>
+      {props.lastName ? (
+        <span className={`${styles.both} ${longest > 10 ? styles.smallest : longest > 6 ? styles.smaller : ""}`}>
+          <span>{props.name}</span> <span>{props.lastName}</span>
+        </span>
+      ) : (
+        <span className={longest > 6 ? styles.long : styles.name}>{props.name}</span>
+      )}
     </span>
   );
 }

@@ -305,7 +305,7 @@ test("AC2.10 a saved profile is shown as text, without fields and without a save
     await expect(main.getByText(/^שכונות בחולון: /)).toContainText("קריית שרת");
     await expect(main.getByText(/^שכונות בחולון: /)).toContainText("נאות רחל");
     await expect(main.getByText(/^שכונות בבת ים/)).toHaveCount(0);
-    await expect(main.getByText("Noa", { exact: true })).toBeVisible();
+    await expect(main.getByText("Noa Invented", { exact: true })).toBeVisible();
   };
   await shown();
   await page.reload();
@@ -328,9 +328,9 @@ test("AC2.10 edit becomes save in the same place, away from the name, and saving
     return { left: Math.round(box.x), height: Math.round(box.height), down: Math.round(box.y - from.y) };
   };
   const before = await place(editButton);
-  const name = (await page.getByText(/^Noa Invented, גיל/).boundingBox())!;
-  expect((await editButton.boundingBox())!.y).toBeGreaterThan(name.y + name.height);
   await edit(page);
+  const name = (await page.getByText(/^Noa Invented, גיל/).boundingBox())!;
+  expect((await saveButton.boundingBox())!.y).toBeGreaterThan(name.y + name.height);
   await expect(editButton).toHaveCount(0);
   await expect(saveButton).toHaveCount(1);
   expect(await place(saveButton)).toEqual(before);
@@ -476,4 +476,49 @@ test("AC2.1 a save pressed before the page is ready keeps what was typed, and ou
   await expect(page.getByText("חסר מחיר לשעה")).toBeVisible();
   await expect(page.getByLabel("תיאור קצר")).toHaveValue("סבלנית.");
   await expect(page).toHaveURL("/profile");
+});
+
+test("AC2.10 the message that the profile was saved goes away by itself, each time", async ({ page }, info) => {
+  await newSitter(page, info);
+  await fillProfile(page);
+  for (let time = 0; time < 2; time++) {
+    if (time > 0) await edit(page);
+    await save(page);
+    await saved(page);
+    await page.waitForTimeout(4000); // long enough to read it
+    await saved(page);
+    await expect(page.getByText("הפרופיל נשמר.")).toHaveCount(0, { timeout: 2000 });
+    await expect(page.getByRole("button", { name: "עריכה" })).toBeFocused();
+  }
+});
+
+test("AC2.6 a saved profile shows both names inside the badge, in the center, and the age beside the other details", async ({ page }, info) => {
+  await fillBabysitter(page, newEmail("noa", info), { day: "1", month: "1", year: "2000" });
+  await page.getByLabel("שם פרטי").fill("אלכסנדרה-מרים");
+  await page.getByLabel("שם משפחה").fill("כהן-רוזנבלום-אברהמי");
+  await create(page);
+  await expect(page).toHaveURL("/profile");
+  await fillProfile(page);
+  for (const shape of ["כוכב", "ענן", "לב"]) {
+    if (shape !== "כוכב") await edit(page);
+    await page.getByRole("radio", { name: shape, exact: true }).check();
+    await save(page);
+    await saved(page);
+    const names = page.getByRole("main").getByText("אלכסנדרה-מרים כהן-רוזנבלום-אברהמי", { exact: true });
+    await expect(names).toBeVisible();
+    await expect(page.getByText("כהן-רוזנבלום-אברהמי", { exact: true })).toHaveCount(1);
+    // No part of a name is cut.
+    for (const name of await names.locator("span").all()) {
+      expect(await name.evaluate((line) => line.scrollWidth - line.clientWidth)).toBeLessThanOrEqual(0);
+    }
+    const [text, badge] = [(await names.boundingBox())!, (await page.getByRole("main").locator("svg").boundingBox())!];
+    expect(text.x).toBeGreaterThanOrEqual(badge.x);
+    expect(text.x + text.width).toBeLessThanOrEqual(badge.x + badge.width);
+    expect(text.y).toBeGreaterThanOrEqual(badge.y);
+    expect(text.y + text.height).toBeLessThanOrEqual(badge.y + badge.height);
+    const screen = await page.evaluate(() => document.documentElement.clientWidth);
+    expect(Math.abs(badge.x + badge.width / 2 - screen / 2)).toBeLessThanOrEqual(1);
+  }
+  const year = Number(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }).slice(0, 4));
+  await expect(page.getByRole("main").locator("dl")).toHaveText(new RegExp(`גיל\\s*${year - 2000}`));
 });
