@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useState, type ReactNode } from "react";
 import type { SitterProfile } from "@/lib/sitter-profile";
 import { saveProfile, type ProfileState } from "./actions";
 import { ProfileForm } from "./profile-form";
@@ -43,6 +43,13 @@ export function ProfileScreen(props: {
       setClosed(true);
     }
   }
+
+  // The message that it was saved goes away by itself.
+  useEffect(() => {
+    if (!state.saved) return;
+    const timer = setTimeout(() => setOld(state), 5000);
+    return () => clearTimeout(timer);
+  }, [state]);
 
   function open(fields: boolean) {
     setOld(state);

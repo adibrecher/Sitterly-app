@@ -547,3 +547,9 @@ Recorded afterwards from the owner's own account, because there was no repositor
 - Left as known limits: a save that ends while she already opened the free hours moves the keyboard to the edit button; and the row of the button is lower by one line while editing, because of the line about required fields above it.
 - Final verification: `npm run lint` and `npm run typecheck` passed, `npm run test:e2e` 178 passed and 8 skipped. The unit and database results above still hold, because nothing they test changed after them.
 - Owner review: pending
+
+## 2026-12-29: the message of a saved profile goes away by itself
+- Intent and why: the owner asked that "הפרופיל נשמר." disappears a few seconds after pressing save.
+- Specification / acceptance criteria: AC2.10 changed. The agent chose five seconds.
+- Commit before the run (SHA and message): `f2ebd0a` "Keep what was typed when save is pressed before the page is ready, and log the second review".
+- Verification: the browser test was written first and failed on both sizes. After the code, `npx playwright test profile.spec -g AC2.10` gave 14 passed; lint and type check passed.
