@@ -8,8 +8,8 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 ## 2. Acceptance criteria
 
 ### C1 Sign-up
-- **AC1.1** With a valid email, a password of at least 8 characters, role, first name, Israeli mobile number and the 18+ box ticked, the account is created. A parent lands on search (S3), and a babysitter on her profile (S7).
-- **AC1.2** If a field is missing or invalid, or the box is not ticked, no account is created and the message names the field to fix.
+- **AC1.1** With a valid email, a password of at least 8 characters and at most 72 bytes (72 English letters, or 36 Hebrew ones; the sign-in service keeps no more), role, first name, Israeli mobile number and the 18+ box ticked, the account is created. A parent lands on search (S3), and a babysitter on her profile (S7).
+- **AC1.2** If a field is missing or invalid, or the box is not ticked, no account is created and the message names the field to fix. A name made only of blank or invisible characters is missing. An email has English letters only.
 - **AC1.3** The role cannot be changed after sign-up. A parent cannot open babysitter screens or perform babysitter actions, and the reverse, even by calling the server directly.
 - **AC1.4** A babysitter also gives her last name and date of birth at sign-up. If the date makes her younger than 18, no account is created and the message says why. The app does not verify that the date is true. A parent may also give a last name; it is optional. None of these details can be changed after the account is created.
 - **AC1.5** When all the details are valid, and before the account is created, a window says which details cannot be changed later, and asks to confirm them: the first name, the last name when one was given, and for a babysitter also her date of birth. Only confirming creates the account. Going back closes the window, creates nothing and keeps what was filled in.
@@ -112,12 +112,12 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.8 | database | `tests/database/requests.test.ts`, `tests/database/my-requests.test.ts` |
 | AC4.10 | database | `tests/database/requests.test.ts`, `tests/database/my-requests.test.ts`, `tests/database/search.test.ts` |
 | AC4.11 | database, browser | `tests/database/cancel-notice.test.ts`, `tests/e2e/cancel-booking.spec.ts` |
-| AC4.12 | database, browser | `tests/database/phone-privacy.test.ts`, `tests/e2e/received.spec.ts` |
+| AC4.12 | database, browser | `tests/database/phone-privacy.test.ts`, `tests/e2e/received.spec.ts`, `tests/e2e/cancel-booking.spec.ts` (after Back) |
 | AC4.13 | database, browser | `tests/database/my-requests.test.ts`, `tests/database/received.test.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` |
 | AC4.14 | unit (words), database, browser | `tests/unit/requests.test.ts`, `tests/database/my-requests.test.ts`, `tests/e2e/requests.spec.ts` |
 | AC4.15 | unit (when), database, browser | `tests/unit/requests.test.ts`, `tests/database/received.test.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` |
 | AC4.16 | browser | `tests/e2e/received.spec.ts` |
-| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (all the screens so far) |
+| AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (all the screens so far), `tests/e2e/every-screen.spec.ts` (an unknown address, and a very long name on every screen that shows one) |
 | AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (the profile, free hours, search and both lists of requests so far; the loading and error states of the search and request screens have no test) |
 
 ### AI evaluation set
