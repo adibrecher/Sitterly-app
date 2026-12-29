@@ -2,7 +2,7 @@
 
 A web app that helps parents find and book available babysitters.
 
-> **Status, 29 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in, the babysitter's profile with her free hours, the parent's regular search, sending a request, and the babysitter's screen of requests received, where she accepts or declines. Either side can cancel an accepted booking, and the other side sees it marked as new in its list, with a dot in the bar at the bottom. It is online at https://sitterly-app.vercel.app, for invented data only. This page describes the planned product and is updated as the work moves forward.
+> **Status, 29 December 2026:** the documents and the screen sketches are ready, and the project is set up with automatic checks. The app has a welcome screen, sign-up, sign-in, the babysitter's profile with her free hours, the parent's regular search, sending a request, and the babysitter's screen of requests received, where she accepts or declines. Either side can cancel an accepted booking, and the other side sees it marked as new in its list, with a dot in the menu. The screens fit a phone and a computer. It is online at https://sitterly-app.vercel.app, for invented data only. This page describes the planned product and is updated as the work moves forward.
 
 Sitterly is a personal project for the Vibe Coding course. Submission date: 18 January 2027.
 

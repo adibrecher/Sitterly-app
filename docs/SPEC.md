@@ -60,7 +60,7 @@ Let a parent find a babysitter who is free for specific hours, ask them, and get
 ### Every screen
 - **AC5.1** Hebrew, right to left, usable at 360 pixels wide without sideways scrolling.
 - **AC5.2** Loading, empty, error and success states are shown in words. Every field has a label, and all actions work with a keyboard.
-- **AC5.3** In a window at least 1024 pixels wide, the screens use the width of a computer: the menu, the name Sitterly and the sign-out button are in a bar at the top; the welcome, sign-up and sign-in screens have the drawing on the left; the search fields are in one wide card; results are three in a row and requests two in a row; and on the profile screens the details are on the right, with the request (S5) or the free hours (S7) on the left. In a narrower window, the phone layout stays. Every screen has the same content and actions in both.
+- **AC5.3** In a window at least 1024 pixels wide, the screens use the width of a computer: the menu, the name Sitterly and the sign-out button are in a bar at the top; the welcome, sign-up and sign-in screens have the drawing on the left; the search fields are in one wide card; results are three in a row and requests two in a row; and on the profile screens the details are on the right, with the request (S5) or the free hours (S7) on the left. In a narrower window, the phone layout stays. Every screen has the same content and actions in both, except that on a phone the sign-out button is only at the end of S3 and S7.
 
 ## 3. Architectural guidance
 See [ARCHITECTURE.md](ARCHITECTURE.md). Rules that must hold: access rules are enforced in the database, not only on screens; the AI is called only from the server, behind one replaceable function; times are stored in UTC and shown in Israel time.
@@ -120,7 +120,7 @@ Every test has the criterion number in its name. The test column is filled in wh
 | AC4.16 | browser | `tests/e2e/received.spec.ts` |
 | AC5.1 | browser at 360 pixels, owner's walk-through | `tests/e2e/welcome.spec.ts`, `tests/e2e/sign-up.spec.ts`, `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (all the screens so far) |
 | AC5.2 | browser, owner's walk-through | `tests/e2e/profile.spec.ts`, `tests/e2e/free-hours.spec.ts`, `tests/e2e/search.spec.ts`, `tests/e2e/requests.spec.ts`, `tests/e2e/received.spec.ts` (the profile, free hours, search and both lists of requests so far; the loading and error states of the search and request screens have no test) |
-| AC5.3 | browser at 1280, 1024 and 1023 pixels, owner's walk-through | `tests/e2e/wide-screen.spec.ts` |
+| AC5.3 | browser, owner's walk-through | `tests/e2e/wide-screen.spec.ts` (the places at 1280 pixels, no sideways scrolling at 1024 except on S8, the phone layout at 1023 on S3; two requests in a row on S6, which shares its list with S8) |
 
 ### AI evaluation set
 **Why the sentences are in Hebrew:** parents will write to the app in Hebrew, so the AI has to be tested on real Hebrew. Only the Hebrew sentence is sent to the AI. The English translation is there for the reader.
