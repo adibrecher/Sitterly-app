@@ -93,3 +93,61 @@
     padding-top: 2rem;
   }
 }
+
+/* On a computer: the sentences and the buttons on the right, the drawing on the left (AC5.3). */
+@media (min-width: 64rem) {
+  .main {
+    display: grid;
+    grid-template: "space drawing" 1fr "sentences drawing" auto "actions drawing" auto "end drawing" 1.4fr "name name" auto / minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 3rem;
+    text-align: start;
+  }
+
+  .sentences {
+    grid-area: sentences;
+    justify-self: end;
+    width: 100%;
+    max-width: 38rem;
+    padding: 0 2rem 2.25rem;
+  }
+
+  .sentences h1 {
+    max-width: none;
+    margin: 0 0 1.25rem;
+    font-size: clamp(3.25rem, 4.6vw, 4.125rem);
+  }
+
+  .sentences p {
+    font-size: 1.5rem;
+  }
+
+  .actions {
+    grid-area: actions;
+    flex-direction: row;
+    justify-self: end;
+    max-width: 38rem;
+    padding: 0 2rem;
+  }
+
+  .actions a {
+    flex: 0 1 14.5rem;
+    min-height: 3.75rem;
+    border-radius: 1.875rem;
+  }
+
+  .drawing {
+    grid-area: drawing;
+    align-self: end;
+    width: auto;
+    max-width: 100%;
+    height: calc(100% - 2rem);
+    max-height: 43rem;
+    margin: 0;
+  }
+
+  .name {
+    grid-area: name;
+    text-align: center;
+  }
+}

@@ -65,39 +65,41 @@ export function ProfileScreen(props: {
         {editing && <p>שדות עם * הם חובה.</p>}
         {!profile && <p>אחרי שהם יישמרו, אפשר יהיה להמשיך לשאר המסכים.</p>}
       </header>
-      <main className={screen.main}>
-        {editing || !profile ? (
-          <>
-            <section className={styles.card}>
-              <p className={styles.name}>
-                {firstName} {lastName}, גיל {age}
-              </p>
-            </section>
-            <ProfileForm
+      <main className={`${screen.main} ${screen.two}`}>
+        <div className={`${screen.panel} ${styles.about}`}>
+          {editing || !profile ? (
+            <>
+              <section className={styles.card}>
+                <p className={styles.name}>
+                  {firstName} {lastName}, גיל {age}
+                </p>
+              </section>
+              <ProfileForm
+                firstName={firstName}
+                profile={profile}
+                answer={answer}
+                pending={pending}
+                action={action}
+                onChange={() => setChanged(true)}
+                onSave={(details) => {
+                  setChanged(false);
+                  startTransition(() => action(details));
+                }}
+                onCancel={() => open(false)}
+              />
+            </>
+          ) : (
+            <ProfileText
               firstName={firstName}
+              lastName={lastName}
+              age={age}
               profile={profile}
-              answer={answer}
-              pending={pending}
-              action={action}
-              onChange={() => setChanged(true)}
-              onSave={(details) => {
-                setChanged(false);
-                startTransition(() => action(details));
-              }}
-              onCancel={() => open(false)}
+              saved={answer.saved === true}
+              focus={closed}
+              onEdit={() => open(true)}
             />
-          </>
-        ) : (
-          <ProfileText
-            firstName={firstName}
-            lastName={lastName}
-            age={age}
-            profile={profile}
-            saved={answer.saved === true}
-            focus={closed}
-            onEdit={() => open(true)}
-          />
-        )}
+          )}
+        </div>
         {props.children}
       </main>
     </>

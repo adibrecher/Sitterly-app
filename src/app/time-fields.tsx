@@ -30,7 +30,7 @@ export function TimeFields(props: {
 
   return (
     <>
-      <div className={screen.numbers}>
+      <div className={`${screen.numbers} ${screen.times}`}>
         <PickList {...pick("month", "חודש")} options={monthOptions(today)} autoFocus={props.autoFocus} />
         <PickList
           {...pick("day", "יום")}

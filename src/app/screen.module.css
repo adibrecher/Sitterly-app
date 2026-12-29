@@ -42,6 +42,11 @@
   gap: 0.625rem;
 }
 
+/* The four lists of a date and hours. A wide card can put them in one row. */
+.times {
+  grid-template-columns: repeat(var(--times-in-row, 2), minmax(0, 1fr));
+}
+
 .signOut {
   margin-top: 1.125rem;
 }
@@ -91,4 +96,50 @@
 .lines {
   overflow-wrap: anywhere;
   white-space: pre-line;
+}
+
+/* On a computer (AC5.3). */
+@media (min-width: 64rem) {
+  .header {
+    padding: 2rem;
+    border-radius: 0 0 2.75rem 2.75rem;
+  }
+
+  .header h1,
+  .header p {
+    max-width: 71rem;
+  }
+
+  .header h1 {
+    font-size: 2.5rem;
+  }
+
+  .main {
+    max-width: 75rem;
+    padding: 2rem 2rem 3rem;
+  }
+
+  /* Two parts: the details, and what is done with them. */
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .panel {
+    padding: 2rem;
+    border: 1px solid #e6d6c6;
+    border-radius: 1.75rem;
+    background: #fff;
+  }
+
+  .facts div:first-child {
+    flex: 2 1 0;
+  }
+
+  /* It is in the bar at the top. */
+  .signOut {
+    display: none;
+  }
 }

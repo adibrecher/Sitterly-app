@@ -9,13 +9,27 @@ import screen from "../screen.module.css";
 
 const months = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
 
+const Required = () => <span className={screen.required}> *</span>;
+
 /** Text fields keep what the user typed after a failed attempt, except the password. */
-function Field(props: { name: string; label: string; type?: string; state: SignUpState; autoComplete?: string; help?: string; maxLength?: number }) {
+function Field(props: {
+  name: string;
+  label: string;
+  type?: string;
+  state: SignUpState;
+  autoComplete?: string;
+  help?: string;
+  maxLength?: number;
+  optional?: boolean;
+}) {
   const error = props.state.errors[props.name as keyof SignUpState["errors"]];
   const describedBy = [props.help && `${props.name}-help`, error && `${props.name}-error`].filter(Boolean).join(" ");
   return (
     <div className={styles.field}>
-      <label htmlFor={props.name}>{props.label}</label>
+      <label htmlFor={props.name}>
+        {props.label}
+        {!props.optional && <Required />}
+      </label>
       {props.help && (
         <p id={`${props.name}-help`} className={screen.note}>
           {props.help}
@@ -28,6 +42,7 @@ function Field(props: { name: string; label: string; type?: string; state: SignU
         autoComplete={props.autoComplete}
         maxLength={props.maxLength}
         defaultValue={props.type === "password" ? undefined : props.state.values[props.name]}
+        aria-required={!props.optional}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
       />
@@ -77,7 +92,10 @@ export function SignUpForm({ today }: { today: string }) {
         className={styles.choice}
         aria-describedby={state.errors.role ? "role-error" : undefined}
       >
-        <legend>נרשמים בתור</legend>
+        <legend>
+          נרשמים בתור
+          <Required />
+        </legend>
         <label>
           <input
             type="radio"
@@ -105,7 +123,7 @@ export function SignUpForm({ today }: { today: string }) {
 
       <Field name="first_name" label="שם פרטי" state={state} autoComplete="given-name" maxLength={longestName} />
 
-      {/* A parent's last name is optional (AC1.4). */}
+      {/* Only a babysitter must give a last name (AC1.4). */}
       <Field
         name="last_name"
         label="שם משפחה"
@@ -113,15 +131,19 @@ export function SignUpForm({ today }: { today: string }) {
         autoComplete="family-name"
         maxLength={longestName}
         help={role === "parent" ? "לא חובה" : undefined}
+        optional={role !== "babysitter"}
       />
 
       {role === "babysitter" && (
         <>
           <fieldset className={styles.date} aria-describedby={birthError ? "birth_date-error" : undefined}>
-            <legend>תאריך לידה</legend>
+            <legend>
+              תאריך לידה
+              <Required />
+            </legend>
             <label>
               <span>יום</span>
-              <select name="birth_day" defaultValue={state.values.birth_day ?? ""} aria-label="יום">
+              <select name="birth_day" defaultValue={state.values.birth_day ?? ""} aria-label="יום" aria-required="true">
                 <option value="">יום</option>
                 {Array.from({ length: 31 }, (_, i) => (
                   <option key={i} value={i + 1}>
@@ -132,7 +154,7 @@ export function SignUpForm({ today }: { today: string }) {
             </label>
             <label>
               <span>חודש</span>
-              <select name="birth_month" defaultValue={state.values.birth_month ?? ""} aria-label="חודש">
+              <select name="birth_month" defaultValue={state.values.birth_month ?? ""} aria-label="חודש" aria-required="true">
                 <option value="">חודש</option>
                 {months.map((month, i) => (
                   <option key={month} value={i + 1}>
@@ -143,7 +165,7 @@ export function SignUpForm({ today }: { today: string }) {
             </label>
             <label>
               <span>שנה</span>
-              <select name="birth_year" defaultValue={state.values.birth_year ?? ""} aria-label="שנה">
+              <select name="birth_year" defaultValue={state.values.birth_year ?? ""} aria-label="שנה" aria-required="true">
                 <option value="">שנה</option>
                 {years.map((year) => (
                   <option key={year} value={year}>
@@ -183,10 +205,14 @@ export function SignUpForm({ today }: { today: string }) {
           <input
             type="checkbox"
             name="adult"
+            aria-required="true"
             defaultChecked={state.values.adult === "on"}
             aria-describedby={state.errors.adult ? "adult-error" : undefined}
           />
-          מלאו לי 18
+          <span>
+            מלאו לי 18
+            <Required />
+          </span>
         </label>
         {state.errors.adult && (
           <p id="adult-error" className={styles.error}>
