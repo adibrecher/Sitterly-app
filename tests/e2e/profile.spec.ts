@@ -460,3 +460,20 @@ test("AC5.1 a saved profile and its editing fit a phone without scrolling sidewa
   await edit(page);
   await fits();
 });
+
+test("AC2.1 a save pressed before the page is ready keeps what was typed, and out of the address", async ({ page }, info) => {
+  await newSitter(page, info);
+  let ready = () => {};
+  const wait = new Promise<void>((resolve) => (ready = resolve));
+  await page.route("**/*.js*", async (route) => {
+    await wait;
+    await route.continue();
+  });
+  await page.reload({ waitUntil: "commit" });
+  await page.getByLabel("תיאור קצר").fill("סבלנית.");
+  await save(page);
+  ready();
+  await expect(page.getByText("חסר מחיר לשעה")).toBeVisible();
+  await expect(page.getByLabel("תיאור קצר")).toHaveValue("סבלנית.");
+  await expect(page).toHaveURL("/profile");
+});
