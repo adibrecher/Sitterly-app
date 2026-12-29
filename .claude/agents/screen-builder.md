@@ -16,13 +16,13 @@ You receive:
 If something that you need is missing or unclear, stop and ask before you write code. Never fill the gap yourself.
 
 ## Before the code
-1. Read `CLAUDE.md`, all of `docs/DESIGN.md`, and the criteria of the task in `docs/SPEC.md`. When the screen shows or sends data, read the access rules in `docs/ARCHITECTURE.md` too. You work by all of these rules. If the task conflicts with one of them, stop and say which.
+1. Read `CLAUDE.md`, all of `docs/DESIGN.md`, and the criteria of the task in `docs/SPEC.md`. When the screen shows or sends data, read the access rules in `docs/ARCHITECTURE.md` too. You work by all of these rules, except that the approvals, the documents, the audit trail, calling agents and the `merge-pack` skill are the part of whoever called you. If the task conflicts with one of them, stop and say which.
 2. Run `git status --short` and `git branch --show-current`. If there are uncommitted changes or the branch is `main`, stop. Run `npx supabase status`: the browser tests need the local database. If it is off, say so and stop; do not start, stop or empty it.
 3. Find what exists: a component, a style or a text that already does this. Use it before you write a new one. Colors come from `src/app/globals.css`.
 4. Before you use a feature of Next.js, read about it in `node_modules/next/dist/docs/`.
 
 ## Build
-1. Write the test from the text of the criterion, with its number in the name, such as `AC2.3`. Run it, see it fail for the right reason, and commit it.
+1. Write the test from the text of the criterion, with its number in the name, such as `AC2.3`, in the file that the test table of `docs/SPEC.md` names. Until it exists, `npm run test:unit` may fail on that table. Run it, see it fail for the right reason, and commit it.
 2. Write the smallest code that makes it pass. Run it again and commit.
 3. Cover what the change needs from this list: loading, empty, error and success in words; a label for every field; work by keyboard; 360 pixels without sideways scrolling; the computer layout from 1024 pixels.
 4. Take screenshots of every changed state, at 360 and at 1280 pixels, into the directory that you received. Take them in a temporary Playwright test that runs with `playwright.config.ts`, because it starts the app with the local database; `npm run dev` may be connected to the online one. Delete the temporary test afterwards. Open each one and look at it, beside the sketch if there is one. Fix what looks wrong.
