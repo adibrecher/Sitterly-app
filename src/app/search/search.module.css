@@ -90,3 +90,73 @@
 .hours .note {
   margin-top: 0.75rem;
 }
+
+.drawing {
+  display: none;
+}
+
+/* On a computer (AC5.3). */
+@media (min-width: 64rem) {
+  .back {
+    max-width: 71rem;
+  }
+
+  main > .button {
+    width: fit-content;
+    min-width: 15rem;
+  }
+
+  .search {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .fields {
+    --times-in-row: 4;
+  }
+
+  .drawing {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid #e6d6c6;
+    border-radius: 1.75rem;
+    background: #fff;
+  }
+
+  .drawing img {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: calc(100% - 1.25rem);
+    max-height: 30rem;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .results li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* The request is one card, with its button inside. */
+  .request {
+    padding: 1.75rem;
+    border: 1px solid #e6d6c6;
+    border-radius: 1.75rem;
+    background: #fff;
+  }
+
+  .request .hours {
+    padding: 0;
+    border: 0;
+  }
+}

@@ -9,9 +9,10 @@
   min-height: 0;
 }
 
-/* It stays in sight while the screen scrolls. */
+/* It stays in sight while the screen scrolls. On a phone it is below the screen. */
 .bar {
   position: sticky;
+  order: 1;
   z-index: 2;
   bottom: 0;
   margin-top: auto;
@@ -21,7 +22,7 @@
 }
 
 /* A field that gets the focus, or an open list, is not hidden behind the bar. */
-html:has(.bar) {
+html:has(.bar:not(.withoutMenu)) {
   scroll-padding-bottom: 5rem;
 }
 
@@ -71,4 +72,75 @@ html:has(.bar) {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* These are only in the bar of a computer. On a phone the sign-out button is at the end of a screen. */
+.logo,
+.signOut,
+.withoutMenu {
+  display: none;
+}
+
+/* On a computer the bar is at the top (AC5.3). */
+@media (min-width: 64rem) {
+  .bar {
+    top: 0;
+    bottom: auto;
+    order: 0;
+    height: 4.75rem;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+    border-bottom: 1px solid #e6d6c6;
+  }
+
+  .withoutMenu,
+  .logo,
+  .signOut {
+    display: block;
+  }
+
+  html:has(.bar),
+  html:has(.bar:not(.withoutMenu)) {
+    scroll-padding: 5.75rem 0 1rem;
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    max-width: 75rem;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .logo {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  .bar li {
+    flex: none;
+  }
+
+  .bar a {
+    padding: 0 1.5rem;
+    white-space: nowrap;
+  }
+
+  .signOut {
+    margin-inline-start: auto;
+  }
+
+  .signOut button {
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border: 2px solid var(--pink-strong);
+    border-radius: 1.5rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
 }

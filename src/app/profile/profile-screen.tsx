@@ -58,33 +58,35 @@ export function ProfileScreen(props: {
         {editing && <p>שדות עם * הם חובה.</p>}
         {!profile && <p>אחרי שהם יישמרו, אפשר יהיה להמשיך לשאר המסכים.</p>}
       </header>
-      <main className={screen.main}>
-        <section className={styles.card}>
-          <p className={styles.name}>{props.who}</p>
-        </section>
-        {editing || !profile ? (
-          <ProfileForm
-            firstName={firstName}
-            profile={profile}
-            answer={answer}
-            pending={pending}
-            action={action}
-            onChange={() => setChanged(true)}
-            onSave={(details) => {
-              setChanged(false);
-              startTransition(() => action(details));
-            }}
-            onCancel={() => open(false)}
-          />
-        ) : (
-          <ProfileText
-            firstName={firstName}
-            profile={profile}
-            saved={answer.saved === true}
-            focus={closed}
-            onEdit={() => open(true)}
-          />
-        )}
+      <main className={`${screen.main} ${screen.two}`}>
+        <div className={`${screen.panel} ${styles.about}`}>
+          <section className={styles.card}>
+            <p className={styles.name}>{props.who}</p>
+          </section>
+          {editing || !profile ? (
+            <ProfileForm
+              firstName={firstName}
+              profile={profile}
+              answer={answer}
+              pending={pending}
+              action={action}
+              onChange={() => setChanged(true)}
+              onSave={(details) => {
+                setChanged(false);
+                startTransition(() => action(details));
+              }}
+              onCancel={() => open(false)}
+            />
+          ) : (
+            <ProfileText
+              firstName={firstName}
+              profile={profile}
+              saved={answer.saved === true}
+              focus={closed}
+              onEdit={() => open(true)}
+            />
+          )}
+        </div>
         {props.children}
       </main>
     </>

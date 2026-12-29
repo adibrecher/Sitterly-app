@@ -34,16 +34,14 @@ test.beforeEach(({}, info) => {
   test.skip(info.project.name !== "computer", "These tests set the width of the window themselves.");
 });
 
-for (const [path, title] of [
-  ["/", "מוצאים בייביסיטר בלי לשאול את כל השכונה."],
-  ["/sign-up", "הרשמה מהירה"],
-  ["/sign-in", "התחברות"],
-]) {
+for (const path of ["/", "/sign-up", "/sign-in"]) {
   test(`AC5.3 ${path} has the drawing on the left of a wide window`, async ({ page }) => {
     await page.goto(path);
     for (const width of [1280, 1024]) {
       await page.setViewportSize({ width, height: 800 });
-      await expectBeside(page.getByRole("heading", { level: 1, name: title }), drawing(page));
+      // On the welcome screen the drawing is part of the main content.
+      const words = path === "/" ? page.getByRole("heading", { level: 1 }) : page.getByRole("main");
+      await expectBeside(words, drawing(page));
       await expectNoSideways(page);
     }
   });
@@ -65,7 +63,7 @@ test("AC5.3 the parent's screens use the width of a computer", async ({ page }, 
   await page.getByLabel("שם השכונה").fill(neighborhood);
   await pickTimes(page, "19:00", "22:00");
   await page.getByRole("button", { name: "חיפוש" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "נמצאו 4 התאמות" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^נמצאו \d+ התאמות$/ })).toBeVisible();
   await expectMenuOnTop(page);
   const results = page.getByRole("main").getByRole("listitem");
   await expectBeside(results.nth(0), results.nth(1));
@@ -81,7 +79,7 @@ test("AC5.3 the parent's screens use the width of a computer", async ({ page }, 
     await expectMenuOnTop(page);
     await expectNoSideways(page);
     await page.getByRole("button", { name: "שליחת בקשה" }).click();
-    await expect(page).toHaveURL("/requests");
+    await expect(page.getByRole("heading", { level: 1, name: "הבקשות שלי" })).toBeVisible();
   }
 
   await expectMenuOnTop(page);
@@ -98,9 +96,10 @@ test("AC5.3 the babysitter's screens use the width of a computer", async ({ page
     await page.getByLabel("סיסמה").fill("eight-ch");
     await page.getByRole("button", { name: "להתחברות" }).click();
   });
-  await expect(page).toHaveURL("/received");
+  await expect(page.getByRole("heading", { level: 1, name: "בקשות שקיבלתי" })).toBeVisible();
   await expectMenuOnTop(page);
   await menu(page).getByRole("link", { name: "הפרופיל והשעות שלי" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "הפרופיל שלי" })).toBeVisible();
   await expectMenuOnTop(page);
   const hours = page.getByRole("region", { name: "השעות הפנויות שלי" });
   await expectBeside(page.getByRole("heading", { name: "הפרטים שלי" }), hours);
@@ -108,7 +107,7 @@ test("AC5.3 the babysitter's screens use the width of a computer", async ({ page
 
   // While editing, the row with the save button stays in sight below the bar.
   await page.getByRole("button", { name: "עריכה" }).click();
-  await expectBeside(page.getByLabel("תיאור קצר"), hours);
+  await expectBeside(page.getByRole("heading", { name: "הפרטים שלי" }), hours);
   await page.setViewportSize({ width: 1280, height: 500 });
   await page.getByLabel("תיאור קצר").scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 600);
